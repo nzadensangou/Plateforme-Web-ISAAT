@@ -62,7 +62,24 @@ Les 18 cas d'utilisation sont recensés dans `diagrammes/cas_dutilisation/liste-
 | Conteneurs | Docker, Docker Compose |
 | Intégration et déploiement | à confirmer (GitLab CI/CD ou GitHub Actions) |
 | Conception | Figma, draw.io |
-| Vérification | Vitest, JUnit, Playwright, Lighthouse, WAVE |
+| Vérification | JUnit, build TypeScript/Vite, parcours manuels dans le navigateur |
+
+## État de la version d'essai
+
+Le prototype exécutable se trouve dans `site/`. Il inclut la vitrine publique,
+la recherche, l'espace étudiant (notes de démonstration et emploi du temps PDF),
+les écrans d'administration (publications, FAQ, emplois du temps, départements,
+formations et comptes étudiants), ainsi que la demande et la consommation d'un
+lien de réinitialisation de mot de passe.
+
+Les contenus et coordonnées de l'école restent des exemples. Les notes utilisent
+le simulateur local par défaut. Les courriels d'invitation et de réinitialisation
+sont capturés localement par Mailpit ; aucun service d'envoi réel n'est configuré.
+
+## Démarrer en local
+
+La procédure complète (prérequis, configuration des ports, comptes de démonstration,
+dépannage) est dans [site/README.md](site/README.md).
 
 ## Exigences de qualité
 
@@ -94,16 +111,14 @@ Paiement en ligne, application mobile native, visioconférence et plateforme de 
 ## Organisation du dépôt
 
 ```text
-├── .agents/    historique des décisions et des interventions des agents
-├── diagrammes/ classes métier, cas d'utilisation, séquences
-├── docs/       cahier des charges, UML, base de données, maquettes, API, tests, rapports
-├── frontend/   application React
-├── backend/    API Spring Boot
-├── infra/      Nginx, scripts de sauvegarde
-└── tests/      tests de charge
+├── .agents/     historique des décisions et des interventions des agents
+├── diagrammes/  classes métier, cas d'utilisation et séquences
+├── docs/        cahier des charges, base de données, maquettes et rapports
+└── site/
+    ├── frontend/ application React
+    ├── backend/  API Spring Boot et migrations Flyway
+    └── docker-compose.yml (PostgreSQL et Mailpit)
 ```
-
-> Le projet est en phase de mise en place : le code n'est pas encore écrit.
 
 ## Planning
 

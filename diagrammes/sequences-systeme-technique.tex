@@ -1,0 +1,61 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[a3paper,landscape,margin=15mm]{geometry}
+\usepackage{pdfpages}
+\usepackage[hidelinks]{hyperref}
+
+\title{Diagrammes de séquence du site vitrine de l'ISAAT}
+\author{Groupe 5}
+\date{15 décembre 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\includepdf[
+  pages=1-34,
+  fitpaper=true,
+  addtotoc={
+    1,section,1,DSS -- Consulter la présentation de l'école,dss-presentation-ecole,
+    2,section,1,DSS -- Consulter l'offre de formation,dss-offre-formation,
+    3,section,1,DSS -- Consulter les publications,dss-publications,
+    4,section,1,DSS -- Consulter la FAQ,dss-faq,
+    5,section,1,DSS -- Choisir la langue,dss-langue,
+    6,section,1,DSS -- Rechercher,dss-rechercher,
+    7,section,1,DSS -- Se connecter,dss-connexion,
+    8,section,1,DSS -- Se déconnecter,dss-deconnexion,
+    9,section,1,DSS -- Consulter ses notes,dss-notes,
+    10,section,1,DSS -- Consulter son emploi du temps,dss-emploi-du-temps,
+    11,section,1,DSS -- Changer ou réinitialiser son mot de passe,dss-mot-de-passe,
+    12,section,1,DSS -- Gérer les publications,dss-gerer-publications,
+    13,section,1,DSS -- Gérer la FAQ,dss-gerer-faq,
+    14,section,1,DSS -- Mettre à jour l'emploi du temps,dss-mettre-a-jour-emploi-du-temps,
+    15,section,1,DSS -- Gérer l'offre de formation,dss-gerer-formation,
+    16,section,1,DSS -- Gérer les comptes étudiants,dss-gerer-comptes,
+    17,section,1,DSS -- Fournir les notes d'un étudiant,dss-fournir-notes,
+    18,section,1,DST -- Consulter la présentation de l'école,dst-presentation-ecole,
+    19,section,1,DST -- Consulter l'offre de formation,dst-offre-formation,
+    20,section,1,DST -- Consulter les publications,dst-publications,
+    21,section,1,DST -- Consulter la FAQ,dst-faq,
+    22,section,1,DST -- Choisir la langue,dst-langue,
+    23,section,1,DST -- Rechercher,dst-rechercher,
+    24,section,1,DST -- Se connecter,dst-connexion,
+    25,section,1,DST -- Se déconnecter,dst-deconnexion,
+    26,section,1,DST -- Consulter ses notes,dst-notes,
+    27,section,1,DST -- Consulter son emploi du temps,dst-emploi-du-temps,
+    28,section,1,DST -- Changer ou réinitialiser son mot de passe,dst-mot-de-passe,
+    29,section,1,DST -- Gérer les publications,dst-gerer-publications,
+    30,section,1,DST -- Gérer la FAQ,dst-gerer-faq,
+    31,section,1,DST -- Mettre à jour l'emploi du temps,dst-mettre-a-jour-emploi-du-temps,
+    32,section,1,DST -- Gérer l'offre de formation,dst-gerer-formation,
+    33,section,1,DST -- Gérer les comptes étudiants,dst-gerer-comptes,
+    34,section,1,DST -- Fournir les notes d'un étudiant,dst-fournir-notes
+  }
+]{sequences-rendus.pdf}
+
+\end{document}

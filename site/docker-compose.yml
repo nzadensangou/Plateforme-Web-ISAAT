@@ -1,0 +1,30 @@
+# Base de données de l'essai. Conteneur dédié au projet, sur le port DB_PORT
+# (voir .env.example) pour ne pas entrer en conflit avec les autres bases de la machine.
+# Lancer avec : docker compose --env-file .env.local up -d  (ou ./dev.sh db)
+# Mot de passe de développement uniquement : ne jamais réutiliser en production.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: isaat_pg
+    environment:
+      POSTGRES_DB: isaat
+      POSTGRES_USER: isaat
+      POSTGRES_PASSWORD: isaat_dev
+    ports:
+      - "127.0.0.1:${DB_PORT:?DB_PORT manquant, voir .env.example}:5432"
+    volumes:
+      - isaat_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U isaat -d isaat"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: isaat_mailpit
+    ports:
+      - "127.0.0.1:${SMTP_PORT:?SMTP_PORT manquant}:1025"
+      - "127.0.0.1:${MAILPIT_UI_PORT:?MAILPIT_UI_PORT manquant}:8025"
+
+volumes:
+  isaat_pg_data:

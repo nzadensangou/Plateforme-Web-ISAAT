@@ -62,6 +62,28 @@ source à ces diagrammes.
 - `diagrammes/sequence_technique/*.drawio.svg`
 - `diagrammes/cas_dutilisation/liste-des-cas-d-utilisation.md`
 
+# Audit du 2026-12-15-03
+
+## Sujet
+Compilation des diagrammes de séquence en un document unique.
+
+## Tâches réalisées
+- Assemblage des 17 diagrammes système (DSS) et des 17 diagrammes techniques
+  (DST), dans cet ordre, en suivant l'ordre des cas d'utilisation.
+- Création du document LaTeX
+  `diagrammes/sequences-systeme-technique.tex`, avec table des matières.
+- Rendu vectoriel des SVG en un PDF intermédiaire de 34 pages pour l'inclusion
+  LaTeX.
+- Compilation avec `cd diagrammes && latexmk -pdf -interaction=nonstopmode
+  -halt-on-error -file-line-error sequences-systeme-technique.tex`.
+- Vérification : PDF final de 36 pages, dont 34 pages de diagrammes A3 et
+  34 entrées dans la table des matières.
+
+## Fichiers concernés
+- `diagrammes/sequences-systeme-technique.tex`
+- `diagrammes/sequences-rendus.pdf`
+- `diagrammes/sequences-systeme-technique.pdf`
+
 # Audit du 2026-12-15-02
 
 ## Agent

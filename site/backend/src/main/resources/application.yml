@@ -1,0 +1,59 @@
+spring:
+  config:
+    # Ports et réglages locaux : site/.env.local (modèle : site/.env.example).
+    import:
+      - optional:file:../.env.local[.properties]
+      - optional:file:./.env.local[.properties]
+  application:
+    name: isaat-site
+  mail:
+    host: ${SMTP_HOST:127.0.0.1}
+    port: ${SMTP_PORT}
+    properties:
+      mail.smtp.auth: false
+      mail.smtp.starttls.enable: false
+      mail.smtp.connectiontimeout: 3000
+      mail.smtp.timeout: 3000
+      mail.smtp.writetimeout: 3000
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:${DB_PORT}/isaat}
+    username: ${DB_USER:isaat}
+    password: ${DB_PASSWORD:isaat_dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: ${API_PORT}
+
+isaat:
+  # Informations de l'école : configuration du site, modifiée par l'équipe.
+  ecole:
+    nom: ISAAT
+    presentation: "Un établissement d'enseignement supérieur qui forme les cadres de demain en informatique et en gestion, au plus près des besoins des entreprises : enseignants engagés, projets concrets et stages dès la deuxième année."
+    adresse: BP 1234, Yaoundé, Cameroun
+    email: contact@isaat.test
+    telephone: "+237 6 00 00 00 00"
+  jwt:
+    # Valeur de développement : à remplacer par un secret d'au moins 32 caractères en production.
+    secret: ${JWT_SECRET:dev-secret-isaat-ne-pas-utiliser-en-production-0123456789}
+    duree-minutes: 120
+    cookie-secure: ${COOKIE_SECURE:false}
+  notes:
+    # Système de notes externe. Par défaut, le simulateur intégré à l'application.
+    url: ${NOTES_URL:http://localhost:${API_PORT}/simulateur-notes}
+    simulateur: ${NOTES_SIMULATEUR:true}
+    delai-ms: 2000
+  stockage:
+    dossier: ${STOCKAGE:./stockage}
+  seed:
+    # Crée un étudiant et un administrateur de démonstration au premier démarrage.
+    demo: ${SEED_DEMO:true}
+  mail:
+    base-url: ${SITE_URL:http://localhost:${SITE_PORT}}
+    expediteur: ${MAIL_FROM:no-reply@isaat.test}
