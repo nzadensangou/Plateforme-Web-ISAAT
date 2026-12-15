@@ -1,0 +1,43 @@
+% Cas d'utilisation : Rechercher
+\subsection{Rechercher}
+
+\bigskip
+
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Nom}{Rechercher}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Objectif / Brève description}{%
+    Permettre à un visiteur de retrouver rapidement une formation ou une publication.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Acteurs}{Visiteur (l'étudiant et l'administrateur en héritent)}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Préconditions}{%
+    Aucune.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+\textbf{Scénario nominal}
+
+\begin{enumerate}
+    \item Le visiteur saisit un terme dans le champ de recherche.
+    \item Le système cherche dans les formations et dans les publications publiées, jamais dans les brouillons.
+    \item Le système affiche les résultats, groupés par formations puis par publications.
+    \item Le visiteur ouvre un résultat.
+\end{enumerate}
+\noindent\rule{\linewidth}{0.4pt}
+\textbf{Scénario alternatif}
+
+\begin{enumerate}
+    \item[2a.] Le terme est vide. Le système ne lance pas de recherche.
+    \textit{Retour à l'étape 1 du scénario nominal.}
+
+    \item[3a.] Aucun résultat. Le système l'indique et propose de consulter l'offre de formation et les publications.
+    \textit{Fin du cas d'utilisation.}
+\end{enumerate}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Post-conditions}{%
+    Les résultats de la recherche sont affichés.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+
+\bigskip
