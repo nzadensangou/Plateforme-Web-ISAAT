@@ -95,7 +95,7 @@ Paiement en ligne, application mobile native, visioconférence et plateforme de 
 
 ```text
 ├── .agents/    historique des décisions et des interventions des agents
-├── diagrammes/ classes métier, cas d'utilisation, séquences
+├── diagrammes/ classes métier, cas d'utilisation, séquences, états-transitions
 ├── docs/       cahier des charges, UML, base de données, maquettes, API, tests, rapports
 ├── frontend/   application React
 ├── backend/    API Spring Boot

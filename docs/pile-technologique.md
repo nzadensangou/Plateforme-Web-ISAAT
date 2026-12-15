@@ -122,7 +122,6 @@ Deux briques, React pour l'interface et Spring Boot pour l'API, et le strict né
 - Pas d'auto-inscription : l'administrateur crée les comptes étudiants, avec leur matricule ; l'étudiant choisit son mot de passe grâce à un lien reçu par email.
 - Mots de passe hachés avec BCrypt, dans `Utilisateur.motDePasseHache`. Jamais en clair.
 - Jeton JWT conservé dans un cookie inaccessible au JavaScript (`HttpOnly`, `Secure`, `SameSite`), qui expire après une durée d'inactivité.
-- Blocage temporaire après plusieurs échecs de connexion : compteur d'échecs conservé côté serveur.
 - Réinitialisation du mot de passe par un lien à durée limitée et à usage unique, envoyé par Spring Mail ; la réponse est la même que l'email existe ou non.
 - Après connexion, envoyer l'étudiant sur son espace (notes, emploi du temps) et l'administrateur sur l'administration.
 - Autoriser le collage et les gestionnaires de mots de passe (WCAG 2.2, authentification accessible).
