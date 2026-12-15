@@ -1,0 +1,6 @@
+import { redirect } from 'next/navigation';
+import { espaces } from '@/lib/espaces';
+
+export default function Index() {
+  redirect(espaces.etudiant.items[0].href);
+}

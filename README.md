@@ -63,7 +63,7 @@ Paiement en ligne, application mobile native, branchement automatique au systèm
 └── tests/      tests de charge
 ```
 
-> Le projet est en phase de mise en place : le code n'est pas encore écrit.
+> Les maquettes interactives du front-end sont dans `frontend/` (voir `frontend/README.md`). L’API, la base de données et l’authentification ne sont pas encore développées.
 
 ## Planning
 
