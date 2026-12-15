@@ -11,11 +11,18 @@ export async function SiteFooter() {
   const locale = await getLocale();
 
   return (
-    <footer className="sur-fonce mt-16 bg-vert text-white">
+    <footer className="sur-fonce mt-16 bg-bleu text-white">
       <Conteneur className="grid gap-8 py-10 md:grid-cols-3">
         <div>
-          <p className="font-serif text-2xl font-bold tracking-wide">{ecole.nom}</p>
-          <p className="mt-1 text-[0.9375rem] text-white/85">{tr(ecole.descripteur, locale)}</p>
+          <div className="flex items-center gap-3">
+            <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-white">
+              <img src="/emblem-issat.png" alt="" width={120} height={118} className="h-10 w-auto" />
+            </span>
+            <div className="leading-tight">
+              <p className="font-serif text-2xl font-bold tracking-wide">{ecole.nom}</p>
+              <p className="text-[0.9375rem] text-white/85">{tr(ecole.descripteur, locale)}</p>
+            </div>
+          </div>
           <address className="mt-4 space-y-2 text-[0.9875rem] not-italic">
             <p className="flex items-start gap-2">
               <MapPin aria-hidden className="mt-1 size-4 shrink-0" />

@@ -17,10 +17,10 @@ export default function Page() {
           const nb = s.notes.filter((n) => estAnomalie(n, st.moyenne)).length;
           return (
             <li key={s.id}>
-              <Link href={`/administration/validation-notes/${s.id}`} className="group flex min-h-20 items-center justify-between gap-4 px-4 py-3 hover:bg-vert-pale/60">
+              <Link href={`/administration/validation-notes/${s.id}`} className="group flex min-h-20 items-center justify-between gap-4 px-4 py-3 hover:bg-bleu-pale/60">
                 <span className="min-w-0">
                   <span className="block text-sm text-discret">{s.type} · {s.classe} · {s.enseignant}</span>
-                  <span className="block text-lg font-semibold text-vert underline-offset-4 group-hover:underline">{s.matiere}</span>
+                  <span className="block text-lg font-semibold text-bleu underline-offset-4 group-hover:underline">{s.matiere}</span>
                   <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9375rem]">
                     <span>Soumis le {dateAvecAnnee(s.soumisLe)}</span>
                     <span>Moyenne {fmt(st.moyenne)}</span>
@@ -28,7 +28,7 @@ export default function Page() {
                     {nb > 0 && s.statut === 'attente' && <Statut ton="refus">{nb} note à vérifier</Statut>}
                   </span>
                 </span>
-                <ChevronRight aria-hidden className="size-6 shrink-0 text-vert" />
+                <ChevronRight aria-hidden className="size-6 shrink-0 text-bleu" />
               </Link>
             </li>
           );

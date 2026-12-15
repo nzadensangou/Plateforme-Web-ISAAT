@@ -12,12 +12,13 @@
   --color-ligne: #d8d0c2;
   --color-ligne-forte: #8c8578;
 
-  --color-vert: #0f4c3a;
-  --color-vert-fonce: #0a3528;
-  --color-vert-pale: #e7f0eb;
+  --color-bleu: #003088; /* bleu du logo */
+  --color-bleu-fonce: #001f5c;
+  --color-bleu-pale: #e8eef9;
 
-  --color-terre: #b4531f;
-  --color-terre-pale: #f8e9df;
+  --color-orange: #a85200; /* orange du logo, assombri pour rester lisible en texte */
+  --color-orange-vif: #f09000; /* orange exact du logo : décoratif uniquement */
+  --color-orange-pale: #fdebd3;
 
   --color-ocre-pale: #fbf0d4;
   --color-ocre-texte: #6b4300;
@@ -62,24 +63,24 @@
 
   /* Focus toujours visible, jamais supprimé */
   :focus-visible {
-    outline: 3px solid var(--color-terre);
+    outline: 3px solid var(--color-orange);
     outline-offset: 2px;
     border-radius: 2px;
   }
   .sur-fonce :focus-visible { outline-color: #ffffff; }
 
-  ::selection { background: var(--color-vert); color: #fff; }
+  ::selection { background: var(--color-bleu); color: #fff; }
 }
 
 @layer components {
   /* Un lien se reconnaît : il est souligné. */
   .lien {
-    color: var(--color-vert);
+    color: var(--color-bleu);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
-  .lien:hover { color: var(--color-vert-fonce); text-decoration-thickness: 2px; }
+  .lien:hover { color: var(--color-bleu-fonce); text-decoration-thickness: 2px; }
   .sur-fonce .lien { color: #fff; }
 
   .texte-courant { max-width: 70ch; }
@@ -92,7 +93,7 @@
     left: .75rem;
     top: -4rem;
     z-index: 100;
-    background: var(--color-vert);
+    background: var(--color-bleu);
     color: #fff;
     padding: .75rem 1rem;
     border-radius: var(--radius-md);
@@ -101,7 +102,7 @@
   .skip-link:focus { top: .75rem; }
 
   .etiquette-photo {
-    background-image: repeating-linear-gradient(135deg, transparent 0 10px, rgba(15, 76, 58, .06) 10px 11px);
+    background-image: repeating-linear-gradient(135deg, transparent 0 10px, rgba(0, 48, 136, .06) 10px 11px);
   }
 }
 

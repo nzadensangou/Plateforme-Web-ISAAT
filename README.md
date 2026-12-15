@@ -1,4 +1,4 @@
-# Plateforme-Web-ISAAT
+# Plateforme web ISSAT
 
 Plateforme web unifiée et bilingue pour une école supérieure : une vitrine publique pour informer, et des espaces sécurisés par rôle pour travailler.
 

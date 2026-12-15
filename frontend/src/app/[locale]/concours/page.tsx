@@ -59,7 +59,7 @@ export default async function Concours({ params }: { params: Promise<{ locale: s
         <div className="min-w-0 space-y-12">
           <section id="eligibilite" aria-labelledby="h-eligibilite">
             <h2 id="h-eligibilite">{t('eligibilite')}</h2>
-            <ul className="texte-courant mt-3 space-y-2 border-l-2 border-vert pl-5">
+            <ul className="texte-courant mt-3 space-y-2 border-l-2 border-bleu pl-5">
               {concours.eligibilite.map((e, i) => (
                 <li key={i}>{tr(e, locale)}</li>
               ))}

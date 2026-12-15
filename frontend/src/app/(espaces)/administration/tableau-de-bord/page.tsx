@@ -22,13 +22,13 @@ export default function Page() {
         <ul className="divide-y divide-ligne rounded-md border border-ligne bg-surface">
           {taches.map((t) => (
             <li key={t.href}>
-              <Link href={t.href} className="group flex min-h-20 items-center gap-4 px-4 py-3 hover:bg-vert-pale/60">
-                <span className="w-12 text-center font-serif text-4xl font-semibold text-terre">{t.n}</span>
+              <Link href={t.href} className="group flex min-h-20 items-center gap-4 px-4 py-3 hover:bg-bleu-pale/60">
+                <span className="w-12 text-center font-serif text-4xl font-semibold text-orange">{t.n}</span>
                 <span className="flex-1">
-                  <span className="block text-lg font-semibold text-vert underline-offset-4 group-hover:underline">{t.titre}</span>
+                  <span className="block text-lg font-semibold text-bleu underline-offset-4 group-hover:underline">{t.titre}</span>
                   <span className="text-[0.9375rem] text-discret">{t.detail}</span>
                 </span>
-                <ArrowRight aria-hidden className="size-6 text-vert" />
+                <ArrowRight aria-hidden className="size-6 text-bleu" />
               </Link>
             </li>
           ))}

@@ -21,7 +21,7 @@ export default function Page() {
     <>
       <PageTitre titre="Bonjour Dr Atangana" intro="Vos évaluations et l’état de chaque saisie de notes." />
       {aSaisir.length > 0 && (
-        <div className="mb-8 rounded-lg border border-ligne border-l-4 border-l-terre bg-surface p-5">
+        <div className="mb-8 rounded-lg border border-ligne border-l-4 border-l-orange bg-surface p-5">
           <p className="font-serif text-xl font-semibold">{aSaisir.length} saisie de notes à faire</p>
           <p className="mt-1 text-discret">{aSaisir[0].type} — {aSaisir[0].matiere} ({aSaisir[0].classe}), à rendre avant le {dateAvecAnnee(aSaisir[0].echeance)}.</p>
           <Link href="/enseignant/saisie-notes" className={buttonClasses('primary', 'mt-3')}>Saisir les notes</Link>

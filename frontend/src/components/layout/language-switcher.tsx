@@ -26,8 +26,8 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           className={cn(
             'inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border-2 px-2 text-sm font-bold',
             l === locale
-              ? 'border-vert bg-vert text-white'
-              : 'border-transparent text-vert underline underline-offset-4 hover:bg-vert-pale',
+              ? 'border-bleu bg-bleu text-white'
+              : 'border-transparent text-bleu underline underline-offset-4 hover:bg-bleu-pale',
           )}
         >
           <span aria-hidden>{l.toUpperCase()}</span>

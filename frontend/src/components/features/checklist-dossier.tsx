@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 
-const CLE = 'isaat-dossier-pieces';
+const CLE = 'issat-dossier-pieces';
 
 /** Liste à cocher des pièces du dossier. La progression est gardée dans le navigateur. */
 export function ChecklistDossier({ pieces }: { pieces: { id: string; texte: string }[] }) {
@@ -40,7 +40,7 @@ export function ChecklistDossier({ pieces }: { pieces: { id: string; texte: stri
               <label className="flex min-h-12 cursor-pointer items-start gap-3 py-2.5 hover:bg-fond">
                 <input
                   type="checkbox"
-                  className="mt-0.5 size-6 shrink-0 accent-vert"
+                  className="mt-0.5 size-6 shrink-0 accent-bleu"
                   checked={coches.includes(p.id)}
                   onChange={() => enregistrer(coches.includes(p.id) ? coches.filter((x) => x !== p.id) : [...coches, p.id])}
                 />
@@ -54,7 +54,7 @@ export function ChecklistDossier({ pieces }: { pieces: { id: string; texte: stri
         <p aria-live="polite" className="font-semibold">
           {t('dossierProgres', { n, total: pieces.length })}
         </p>
-        <progress value={n} max={pieces.length} className="h-2 w-40 accent-vert" aria-hidden />
+        <progress value={n} max={pieces.length} className="h-2 w-40 accent-bleu" aria-hidden />
         {n > 0 && (
           <Button variant="quiet" className="ml-auto" onClick={() => enregistrer([])}>
             {t('dossierReinit')}

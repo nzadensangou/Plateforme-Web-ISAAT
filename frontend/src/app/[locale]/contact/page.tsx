@@ -33,25 +33,25 @@ export default async function Contact({ params }: { params: Promise<{ locale: st
           <h2 id="coordonnees">{t('coordonnees')}</h2>
           <address className="space-y-4 not-italic">
             <p className="flex gap-3">
-              <MapPin aria-hidden className="mt-1 size-5 shrink-0 text-vert" />
+              <MapPin aria-hidden className="mt-1 size-5 shrink-0 text-bleu" />
               <span><span className="block font-semibold">{t('adresse')}</span>{ecole.adresse}</span>
             </p>
             <p className="flex gap-3">
-              <Phone aria-hidden className="mt-1 size-5 shrink-0 text-vert" />
+              <Phone aria-hidden className="mt-1 size-5 shrink-0 text-bleu" />
               <span>
                 <span className="block font-semibold">{t('telephoneLabel')}</span>
                 <a className="lien" href={`tel:${ecole.telephone.replace(/\s/g, '')}`}>{ecole.telephone}</a>
               </span>
             </p>
             <p className="flex gap-3">
-              <Mail aria-hidden className="mt-1 size-5 shrink-0 text-vert" />
+              <Mail aria-hidden className="mt-1 size-5 shrink-0 text-bleu" />
               <span>
                 <span className="block font-semibold">{t('emailLabel')}</span>
                 <a className="lien" href={`mailto:${ecole.email}`}>{ecole.email}</a>
               </span>
             </p>
             <p className="flex gap-3">
-              <Clock aria-hidden className="mt-1 size-5 shrink-0 text-vert" />
+              <Clock aria-hidden className="mt-1 size-5 shrink-0 text-bleu" />
               <span><span className="block font-semibold">{t('horaires')}</span>{tr(ecole.horaires, locale)}</span>
             </p>
           </address>

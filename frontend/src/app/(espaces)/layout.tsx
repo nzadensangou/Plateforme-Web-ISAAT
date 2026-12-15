@@ -3,7 +3,7 @@ import '@/styles/globals.css';
 import { sans, serif } from '@/lib/fonts';
 
 export const metadata: Metadata = {
-  title: { default: 'Espace connecté — ISAAT', template: '%s — ISAAT' },
+  title: { default: 'Espace connecté — ISSAT', template: '%s — ISSAT' },
   robots: { index: false },
 };
 

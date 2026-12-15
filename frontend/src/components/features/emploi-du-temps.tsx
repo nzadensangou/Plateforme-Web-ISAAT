@@ -18,7 +18,7 @@ function Carte({ c }: { c: Cours }) {
       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.9375rem]">
         <Statut ton={c.type === 'Rattrapage' ? 'cours' : 'neutre'} sansIcone>{c.type}</Statut>
       </p>
-      <p className="mt-2 flex items-center gap-1.5 text-[0.9375rem]"><MapPin aria-hidden className="size-4 text-vert" /> {c.salle}</p>
+      <p className="mt-2 flex items-center gap-1.5 text-[0.9375rem]"><MapPin aria-hidden className="size-4 text-bleu" /> {c.salle}</p>
       <p className="mt-0.5 flex items-center gap-1.5 text-[0.9375rem] text-discret"><User aria-hidden className="size-4" /> {c.enseignant}</p>
       {c.changement && (
         <p className="mt-2"><Statut ton="attente">Salle changée (avant : {c.changement.ancienneSalle})</Statut></p>
@@ -50,7 +50,7 @@ export function EmploiDuTemps() {
             onClick={() => setJour(i)}
             className={cn(
               'flex min-h-14 flex-col items-center justify-center rounded-md border-2 text-sm font-semibold leading-tight',
-              jour === i ? 'border-vert bg-vert text-white' : 'border-ligne bg-surface text-encre hover:border-vert',
+              jour === i ? 'border-bleu bg-bleu text-white' : 'border-ligne bg-surface text-encre hover:border-bleu',
             )}
           >
             <span>{j.slice(0, 3)}.</span>
@@ -64,9 +64,9 @@ export function EmploiDuTemps() {
           const duJour = cours.filter((c) => c.jour === i);
           return (
             <section key={j} aria-labelledby={`jour-${i}`} className={cn(jour === i ? 'block' : 'hidden', 'md:block')}>
-              <h3 id={`jour-${i}`} className="mb-2 flex items-baseline justify-between border-b-2 border-vert pb-1 font-sans text-base font-bold">
+              <h3 id={`jour-${i}`} className="mb-2 flex items-baseline justify-between border-b-2 border-bleu pb-1 font-sans text-base font-bold">
                 <span>{j} {datesSemaine[i]}</span>
-                {i === maintenant.jour && <span className="text-sm font-semibold text-terre">Aujourd’hui</span>}
+                {i === maintenant.jour && <span className="text-sm font-semibold text-orange">Aujourd’hui</span>}
               </h3>
               {duJour.length > 0 ? (
                 <ul className="space-y-2">{duJour.map((c) => <Carte key={c.id} c={c} />)}</ul>

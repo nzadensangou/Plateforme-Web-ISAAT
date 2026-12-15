@@ -43,7 +43,7 @@ export function OffresListe({ deposer }: { deposer?: boolean }) {
         <div role="group" aria-label="Type d’offre" className="mt-4 flex flex-wrap gap-2">
           {types.map((t) => (
             <button key={t} type="button" aria-pressed={type === t} onClick={() => setType(t)}
-              className={cn('min-h-11 rounded-md border-2 px-3 font-semibold', type === t ? 'border-vert bg-vert text-white' : 'border-vert bg-surface text-vert hover:bg-vert-pale')}>
+              className={cn('min-h-11 rounded-md border-2 px-3 font-semibold', type === t ? 'border-bleu bg-bleu text-white' : 'border-bleu bg-surface text-bleu hover:bg-bleu-pale')}>
               {t}
             </button>
           ))}
@@ -70,8 +70,8 @@ export function OffresListe({ deposer }: { deposer?: boolean }) {
           {visibles.map((o) => (
             <li key={o.id}>
               <details className="group">
-                <summary className="flex min-h-20 cursor-pointer list-none items-start gap-3 px-4 py-3 hover:bg-vert-pale/50 [&::-webkit-details-marker]:hidden">
-                  <ChevronRight aria-hidden className="mt-1.5 size-5 shrink-0 text-vert transition-transform group-open:rotate-90" />
+                <summary className="flex min-h-20 cursor-pointer list-none items-start gap-3 px-4 py-3 hover:bg-bleu-pale/50 [&::-webkit-details-marker]:hidden">
+                  <ChevronRight aria-hidden className="mt-1.5 size-5 shrink-0 text-bleu transition-transform group-open:rotate-90" />
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <Statut ton={o.type === 'Emploi' ? 'ok' : o.type === 'Stage' ? 'cours' : 'neutre'} sansIcone>{o.type}</Statut>

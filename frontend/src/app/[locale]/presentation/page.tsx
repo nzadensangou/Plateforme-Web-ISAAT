@@ -40,7 +40,7 @@ export default async function Presentation({ params }: { params: Promise<{ local
           <PhotoPlaceholder legende={t('photoDirection')} className="order-2 md:order-1" />
           <div className="order-1 md:order-2">
             <h2 id="directeur">{t('directeurTitre')}</h2>
-            <div className="texte-courant mt-3 border-l-4 border-terre pl-5 font-serif text-lg">
+            <div className="texte-courant mt-3 border-l-4 border-orange pl-5 font-serif text-lg">
               <p>{t('directeur1')}</p>
               <p>{t('directeur2')}</p>
             </div>
@@ -54,7 +54,7 @@ export default async function Presentation({ params }: { params: Promise<{ local
           <ul className="mt-4 divide-y divide-ligne border-y border-ligne bg-surface">
             {formations.map((f) => (
               <li key={f.slug}>
-                <Link href={`/formations/${f.slug}`} className="flex min-h-14 items-center justify-between gap-4 px-3 py-3 hover:bg-vert-pale/60 md:px-5">
+                <Link href={`/formations/${f.slug}`} className="flex min-h-14 items-center justify-between gap-4 px-3 py-3 hover:bg-bleu-pale/60 md:px-5">
                   <span className="font-semibold">{t('departementDe', { nom: tr(f.nom, locale) })}</span>
                   <span className="lien whitespace-nowrap">{t('voirFiliere')}</span>
                 </Link>
@@ -67,7 +67,7 @@ export default async function Presentation({ params }: { params: Promise<{ local
           <h2 id="vision">{t('visionTitre')}</h2>
           <dl className="mt-4 grid gap-6 md:grid-cols-3">
             {(['1', '2', '3'] as const).map((n) => (
-              <div key={n} className="border-t-2 border-vert pt-3">
+              <div key={n} className="border-t-2 border-bleu pt-3">
                 <dt className="font-serif text-xl font-semibold">{t(`vision${n}Titre`)}</dt>
                 <dd className="mt-1 text-discret">{t(`vision${n}`)}</dd>
               </div>

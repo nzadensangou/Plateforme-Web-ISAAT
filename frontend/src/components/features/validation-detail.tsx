@@ -36,7 +36,7 @@ export function ValidationDetail({ id }: { id: string }) {
           {etat === 'renvoyee' && <Statut ton="refus">Renvoyée à l’enseignant</Statut>}
         </div>
         <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-ligne pt-4 sm:grid-cols-4">
-          <div><dt className="text-sm text-discret">Moyenne</dt><dd className="font-serif text-2xl font-semibold text-vert">{fmt(st.moyenne)}</dd></div>
+          <div><dt className="text-sm text-discret">Moyenne</dt><dd className="font-serif text-2xl font-semibold text-bleu">{fmt(st.moyenne)}</dd></div>
           <div><dt className="text-sm text-discret">Plus basse</dt><dd className="font-serif text-2xl font-semibold">{fmt(st.min)}</dd></div>
           <div><dt className="text-sm text-discret">Plus haute</dt><dd className="font-serif text-2xl font-semibold">{fmt(st.max)}</dd></div>
           <div><dt className="text-sm text-discret">Absents</dt><dd className="font-serif text-2xl font-semibold">{st.absents}</dd></div>

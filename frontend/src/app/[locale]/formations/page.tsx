@@ -28,10 +28,10 @@ export default async function Formations({ params }: { params: Promise<{ locale:
             <li key={f.slug}>
               <Link
                 href={`/formations/${f.slug}`}
-                className="group grid gap-3 px-3 py-5 hover:bg-vert-pale/60 md:grid-cols-[1fr_auto] md:items-center md:px-5"
+                className="group grid gap-3 px-3 py-5 hover:bg-bleu-pale/60 md:grid-cols-[1fr_auto] md:items-center md:px-5"
               >
                 <span>
-                  <span className="block font-serif text-2xl font-semibold text-vert underline-offset-4 group-hover:underline">
+                  <span className="block font-serif text-2xl font-semibold text-bleu underline-offset-4 group-hover:underline">
                     {tr(f.nom, locale)}
                   </span>
                   <span className="mt-1 block max-w-2xl">{tr(f.resume, locale)}</span>
@@ -39,7 +39,7 @@ export default async function Formations({ params }: { params: Promise<{ locale:
                     {t('duree')} · {t('scolarite', { montant: fcfa(f.fraisScolarite, locale) })}
                   </span>
                 </span>
-                <span className="inline-flex items-center gap-2 font-semibold text-vert">
+                <span className="inline-flex items-center gap-2 font-semibold text-bleu">
                   {t('voirFiliere')}
                   <ArrowRight aria-hidden className="size-5 transition-transform group-hover:translate-x-1" />
                 </span>

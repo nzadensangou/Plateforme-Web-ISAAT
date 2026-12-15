@@ -28,7 +28,7 @@ export function ListeCommuniques() {
             onClick={() => setFiltre(id)}
             className={cn(
               'min-h-11 rounded-md border-2 px-4 font-semibold',
-              filtre === id ? 'border-vert bg-vert text-white' : 'border-vert bg-surface text-vert hover:bg-vert-pale',
+              filtre === id ? 'border-bleu bg-bleu text-white' : 'border-bleu bg-surface text-bleu hover:bg-bleu-pale',
             )}
           >
             {label}
@@ -38,7 +38,7 @@ export function ListeCommuniques() {
 
       {visibles.length === 0 ? (
         <div className="rounded-md border border-ligne bg-surface p-6">
-          <p className="flex items-center gap-2 font-serif text-xl font-semibold"><MailOpen aria-hidden className="size-6 text-vert" /> Tout est lu.</p>
+          <p className="flex items-center gap-2 font-serif text-xl font-semibold"><MailOpen aria-hidden className="size-6 text-bleu" /> Tout est lu.</p>
           <p className="mt-1 text-discret">Vous n’avez aucun communiqué non lu. Les nouveaux apparaîtront ici.</p>
         </div>
       ) : (
@@ -53,7 +53,7 @@ export function ListeCommuniques() {
                     if ((e.currentTarget as HTMLDetailsElement).open && !lu) setLus((l) => [...l, c.id]);
                   }}
                 >
-                  <summary className="flex min-h-16 cursor-pointer list-none flex-col gap-1 px-4 py-3 hover:bg-vert-pale/50 [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-16 cursor-pointer list-none flex-col gap-1 px-4 py-3 hover:bg-bleu-pale/50 [&::-webkit-details-marker]:hidden">
                     <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-discret">
                       <time dateTime={c.date}>{dateAvecAnnee(c.date)}</time>
                       <Statut ton="neutre" sansIcone>{c.categorie}</Statut>

@@ -46,7 +46,7 @@ export function BoiteReception({ mode }: { mode: Mode }) {
       <div role="group" aria-label="Filtrer" className="mb-4 flex flex-wrap gap-2">
         {([['a_traiter', `À traiter (${lignes.filter((l) => aTraiter.includes(l.statut)).length})`], ['tous', `Tous (${lignes.length})`]] as const).map(([id, label]) => (
           <button key={id} type="button" aria-pressed={filtre === id} onClick={() => setFiltre(id)}
-            className={cn('min-h-11 rounded-md border-2 px-4 font-semibold', filtre === id ? 'border-vert bg-vert text-white' : 'border-vert bg-surface text-vert hover:bg-vert-pale')}>
+            className={cn('min-h-11 rounded-md border-2 px-4 font-semibold', filtre === id ? 'border-bleu bg-bleu text-white' : 'border-bleu bg-surface text-bleu hover:bg-bleu-pale')}>
             {label}
           </button>
         ))}
@@ -63,8 +63,8 @@ export function BoiteReception({ mode }: { mode: Mode }) {
           {visibles.map((l) => (
             <li key={l.id}>
               <details className="group">
-                <summary className="flex min-h-20 cursor-pointer list-none items-start gap-3 px-4 py-3 hover:bg-vert-pale/50 [&::-webkit-details-marker]:hidden">
-                  <ChevronRight aria-hidden className="mt-1.5 size-5 shrink-0 text-vert transition-transform group-open:rotate-90" />
+                <summary className="flex min-h-20 cursor-pointer list-none items-start gap-3 px-4 py-3 hover:bg-bleu-pale/50 [&::-webkit-details-marker]:hidden">
+                  <ChevronRight aria-hidden className="mt-1.5 size-5 shrink-0 text-bleu transition-transform group-open:rotate-90" />
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-discret">
                       <time dateTime={l.date}>{dateAvecAnnee(l.date)}</time>
@@ -80,7 +80,7 @@ export function BoiteReception({ mode }: { mode: Mode }) {
 
                   <div className="mt-3 flex flex-wrap gap-2">
                     {mode === 'messages' && l.email && (
-                      <a href={`mailto:${l.email}?subject=Re : ${encodeURIComponent(l.sujet)}`} className="inline-flex min-h-10 items-center gap-2 rounded-md border-2 border-vert bg-surface px-3 font-semibold text-vert hover:bg-vert-pale"><Mail aria-hidden className="size-4" /> Répondre par e-mail</a>
+                      <a href={`mailto:${l.email}?subject=Re : ${encodeURIComponent(l.sujet)}`} className="inline-flex min-h-10 items-center gap-2 rounded-md border-2 border-bleu bg-surface px-3 font-semibold text-bleu hover:bg-bleu-pale"><Mail aria-hidden className="size-4" /> Répondre par e-mail</a>
                     )}
                     {(l.statut === 'nouveau' || l.statut === 'envoyee') && (
                       <Button variant="secondary" className="min-h-10" onClick={() => maj(l.id, 'en_cours', 'Pris en charge : l’expéditeur voit maintenant « En cours ».')}>Prendre en charge</Button>

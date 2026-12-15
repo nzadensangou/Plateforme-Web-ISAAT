@@ -31,7 +31,7 @@ export default async function Filiere({ params }: { params: Promise<{ locale: st
   const liste = (titre: string, id: string, items: typeof f.objectifs) => (
     <section aria-labelledby={id}>
       <h2 id={id}>{titre}</h2>
-      <ul className="texte-courant mt-3 space-y-1.5 border-l-2 border-vert pl-5">
+      <ul className="texte-courant mt-3 space-y-1.5 border-l-2 border-bleu pl-5">
         {items.map((o, i) => (
           <li key={i}>{tr(o, locale)}</li>
         ))}
@@ -67,14 +67,14 @@ export default async function Filiere({ params }: { params: Promise<{ locale: st
           </h2>
           <dl className="mt-4 space-y-4">
             <div className="flex gap-3">
-              <Clock aria-hidden className="mt-1 size-5 shrink-0 text-vert" />
+              <Clock aria-hidden className="mt-1 size-5 shrink-0 text-bleu" />
               <div>
                 <dt className="text-sm text-discret">{t('dureeLabel')}</dt>
                 <dd className="font-semibold">{t('duree')}</dd>
               </div>
             </div>
             <div className="flex gap-3">
-              <Wallet aria-hidden className="mt-1 size-5 shrink-0 text-vert" />
+              <Wallet aria-hidden className="mt-1 size-5 shrink-0 text-bleu" />
               <div>
                 <dt className="text-sm text-discret">{t('scolariteLabel')}</dt>
                 <dd className="font-semibold">{fcfa(f.fraisScolarite, locale)}</dd>
@@ -86,7 +86,7 @@ export default async function Filiere({ params }: { params: Promise<{ locale: st
               </div>
             </div>
             <div className="flex gap-3">
-              <CalendarDays aria-hidden className="mt-1 size-5 shrink-0 text-vert" />
+              <CalendarDays aria-hidden className="mt-1 size-5 shrink-0 text-bleu" />
               <div>
                 <dt className="text-sm text-discret">{t('prochainConcours')}</dt>
                 <dd className="font-semibold">

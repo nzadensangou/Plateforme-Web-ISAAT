@@ -69,7 +69,7 @@ export function Annuaire() {
           <legend className="sr-only">Informations visibles</legend>
           {([['ville', 'Ma ville'], ['poste', 'Mon poste'], ['employeur', 'Mon employeur']] as const).map(([cle, label]) => (
             <label key={cle} className="flex min-h-11 cursor-pointer items-center gap-3">
-              <input type="checkbox" className="size-6 accent-vert" checked={visible[cle]} onChange={(e) => setVisible({ ...visible, [cle]: e.target.checked })} />
+              <input type="checkbox" className="size-6 accent-bleu" checked={visible[cle]} onChange={(e) => setVisible({ ...visible, [cle]: e.target.checked })} />
               {label}
             </label>
           ))}

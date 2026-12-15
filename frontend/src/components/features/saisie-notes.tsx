@@ -23,7 +23,7 @@ function lire(brut: string): number | null | 'invalide' {
 }
 
 export function SaisieNotes() {
-  const { valeur, maj, heure, effacer } = useBrouillon<Etat>('isaat-saisie-e1', vide);
+  const { valeur, maj, heure, effacer } = useBrouillon<Etat>('issat-saisie-e1', vide);
   const [confirmer, setConfirmer] = useState(false);
   const [soumise, setSoumise] = useState(false);
   const liste = useRef<HTMLUListElement>(null);
@@ -77,7 +77,7 @@ export function SaisieNotes() {
                 </div>
                 <div className="flex items-center gap-3">
                   <label className="flex min-h-11 cursor-pointer items-center gap-2 text-[0.9375rem]">
-                    <input type="checkbox" className="size-5 accent-vert" checked={l.absent}
+                    <input type="checkbox" className="size-5 accent-bleu" checked={l.absent}
                       onChange={(e) => maj({ notes: { ...valeur.notes, [l.matricule]: '' }, absents: e.target.checked ? [...valeur.absents, l.matricule] : valeur.absents.filter((m) => m !== l.matricule) })} />
                     Absent
                   </label>

@@ -17,13 +17,13 @@ export default function Page() {
               href={`https://moodle.example/course/view.php?id=${r.id}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex min-h-16 items-center justify-between gap-4 px-4 py-3 hover:bg-vert-pale/60"
+              className="group flex min-h-16 items-center justify-between gap-4 px-4 py-3 hover:bg-bleu-pale/60"
             >
               <span>
                 <span className="block text-sm text-discret">{r.matiere}</span>
-                <span className="block text-lg font-semibold text-vert underline-offset-4 group-hover:underline">{r.titre}</span>
+                <span className="block text-lg font-semibold text-bleu underline-offset-4 group-hover:underline">{r.titre}</span>
               </span>
-              <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-vert">
+              <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-bleu">
                 Moodle <ExternalLink aria-hidden className="size-4" />
                 <span className="sr-only">(s’ouvre dans un nouvel onglet)</span>
               </span>

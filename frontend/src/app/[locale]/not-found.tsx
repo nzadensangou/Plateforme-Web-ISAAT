@@ -6,7 +6,7 @@ export default async function NotFound() {
   const t = await getTranslations('introuvable');
   return (
     <Conteneur className="py-16 md:py-24">
-      <p className="text-sm font-bold uppercase tracking-wider text-terre">{t('code')}</p>
+      <p className="text-sm font-bold uppercase tracking-wider text-orange">{t('code')}</p>
       <h1 className="mt-2 max-w-2xl">{t('titre')}</h1>
       <p className="mt-3 max-w-xl text-lg text-discret">{t('texte')}</p>
       <div className="mt-6 flex flex-wrap gap-3">

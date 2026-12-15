@@ -27,7 +27,7 @@ export default async function Frais({ params }: { params: Promise<{ locale: stri
         <section aria-labelledby="concours-frais">
           <h2 id="concours-frais">{t('concoursTitre')}</h2>
           <p className="mt-2">
-            <strong className="font-serif text-2xl text-vert">{fcfa(concours.fraisConcours, locale)}</strong>{' '}
+            <strong className="font-serif text-2xl text-bleu">{fcfa(concours.fraisConcours, locale)}</strong>{' '}
             <span className="text-discret">{t('concoursTexte')}</span>
           </p>
         </section>

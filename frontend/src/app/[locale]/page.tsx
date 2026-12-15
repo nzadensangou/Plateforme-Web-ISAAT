@@ -58,13 +58,13 @@ export default async function Accueil({ params }: { params: Promise<{ locale: st
 
           <aside
             aria-labelledby="titre-echeance"
-            className="self-start rounded-lg border border-ligne border-l-4 border-l-terre bg-fond p-5 md:p-6"
+            className="self-start rounded-lg border border-ligne border-l-4 border-l-orange bg-fond p-5 md:p-6"
           >
-            <p className="text-sm font-bold uppercase tracking-wider text-terre">{t('echeanceLabel')}</p>
+            <p className="text-sm font-bold uppercase tracking-wider text-orange">{t('echeanceLabel')}</p>
             <h2 id="titre-echeance" className="mt-1 text-xl">
               {t('echeanceTitre', { annee: concours.annee })}
             </h2>
-            <p className="mt-3 flex items-center gap-2 font-serif text-3xl font-semibold text-vert">
+            <p className="mt-3 flex items-center gap-2 font-serif text-3xl font-semibold text-bleu">
               <CalendarDays aria-hidden className="size-7 shrink-0" />
               <time dateTime={concours.ouverture}>{dateLongue(concours.ouverture, locale)}</time>
             </p>
@@ -89,15 +89,15 @@ export default async function Accueil({ params }: { params: Promise<{ locale: st
               <li key={r.href}>
                 <Link
                   href={r.href}
-                  className="group flex min-h-20 items-center justify-between gap-4 px-3 py-4 hover:bg-vert-pale/60 md:px-5"
+                  className="group flex min-h-20 items-center justify-between gap-4 px-3 py-4 hover:bg-bleu-pale/60 md:px-5"
                 >
                   <span>
-                    <span className="block font-serif text-xl font-semibold text-vert underline-offset-4 group-hover:underline">
+                    <span className="block font-serif text-xl font-semibold text-bleu underline-offset-4 group-hover:underline">
                       {r.titre}
                     </span>
                     <span className="mt-0.5 block text-discret">{r.texte}</span>
                   </span>
-                  <ArrowRight aria-hidden className="size-6 shrink-0 text-vert transition-transform group-hover:translate-x-1" />
+                  <ArrowRight aria-hidden className="size-6 shrink-0 text-bleu transition-transform group-hover:translate-x-1" />
                 </Link>
               </li>
             ))}

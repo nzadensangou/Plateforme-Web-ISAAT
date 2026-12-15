@@ -96,7 +96,7 @@ export function GestionActualites() {
             {(p) => <textarea {...p} rows={5} value={form.texte} onChange={(e) => setForm({ ...form, texte: e.target.value })} />}
           </Field>
           <label className="flex min-h-11 cursor-pointer items-center gap-3">
-            <input type="checkbox" className="size-6 accent-vert" checked={form.urgent} onChange={(e) => setForm({ ...form, urgent: e.target.checked })} />
+            <input type="checkbox" className="size-6 accent-bleu" checked={form.urgent} onChange={(e) => setForm({ ...form, urgent: e.target.checked })} />
             <span><strong>Avis urgent</strong> <span className="text-discret">— affiché en haut du site</span></span>
           </label>
 

@@ -27,7 +27,7 @@ export default function Notes() {
               titre={s.titre}
               action={
                 moy !== null ? (
-                  <p className="font-semibold">Moyenne du semestre : <span className="font-serif text-2xl text-vert">{fmt(moy)}</span> /20</p>
+                  <p className="font-semibold">Moyenne du semestre : <span className="font-serif text-2xl text-bleu">{fmt(moy)}</span> /20</p>
                 ) : undefined
               }
             >

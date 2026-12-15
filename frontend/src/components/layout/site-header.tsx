@@ -40,7 +40,7 @@ export function SiteHeader() {
         <Conteneur className="flex items-center justify-end gap-2">
           <Link
             href="/recherche"
-            className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-[0.9375rem] font-semibold text-vert underline underline-offset-4 hover:bg-vert-pale"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-[0.9375rem] font-semibold text-bleu underline underline-offset-4 hover:bg-bleu-pale"
           >
             <Search aria-hidden className="size-4" />
             {t('recherche')}
@@ -54,9 +54,12 @@ export function SiteHeader() {
       </div>
 
       <Conteneur className="flex min-h-16 items-center justify-between gap-4">
-        <Link href="/" className="group flex min-h-11 flex-col justify-center leading-tight">
-          <span className="font-serif text-2xl font-bold tracking-wide text-vert">{ecole.nom}</span>
-          <span className="text-[0.8125rem] text-discret">{tr(ecole.descripteur, locale)}</span>
+        <Link href="/" className="flex min-h-11 items-center gap-3">
+          <img src="/emblem-issat.png" alt="" width={120} height={118} className="h-11 w-auto" />
+          <span className="flex flex-col leading-tight">
+            <span className="font-serif text-2xl font-bold tracking-wide text-bleu">{ecole.nom}</span>
+            <span className="text-[0.8125rem] text-discret">{tr(ecole.descripteur, locale)}</span>
+          </span>
         </Link>
 
         {/* Navigation ordinateur */}
@@ -70,7 +73,7 @@ export function SiteHeader() {
                   className={cn(
                     'inline-flex min-h-11 items-center rounded-md px-3 text-base font-semibold',
                     actif(l.href)
-                      ? 'bg-vert-pale text-vert underline decoration-2 underline-offset-8'
+                      ? 'bg-bleu-pale text-bleu underline decoration-2 underline-offset-8'
                       : 'text-encre hover:bg-fond hover:underline hover:underline-offset-8',
                   )}
                 >
@@ -122,7 +125,7 @@ export function SiteHeader() {
                     aria-current={actif(l.href) ? 'page' : undefined}
                     className={cn(
                       'flex min-h-12 items-center px-1 text-lg',
-                      actif(l.href) ? 'font-bold text-vert underline underline-offset-4' : 'font-semibold',
+                      actif(l.href) ? 'font-bold text-bleu underline underline-offset-4' : 'font-semibold',
                     )}
                   >
                     {t(l.cle)}

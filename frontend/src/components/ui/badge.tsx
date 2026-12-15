@@ -9,7 +9,7 @@ const tons = {
   cours: { classe: 'bg-info-pale text-[#08324f] border-[#9fc1dc]', icone: CircleDot },
   refus: { classe: 'bg-danger-pale text-[#6e1519] border-[#e2a4a6]', icone: XCircle },
   neutre: { classe: 'bg-[#efebe3] text-[#3d3a35] border-ligne', icone: FileEdit },
-  verrou: { classe: 'bg-vert-pale text-vert border-[#a9c9bb]', icone: Lock },
+  verrou: { classe: 'bg-bleu-pale text-bleu border-[#a9bde6]', icone: Lock },
   archive: { classe: 'bg-[#efebe3] text-[#3d3a35] border-ligne', icone: Archive },
 } satisfies Record<string, { classe: string; icone: LucideIcon }>;
 

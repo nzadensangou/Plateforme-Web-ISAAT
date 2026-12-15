@@ -23,7 +23,8 @@ export function EspaceShell({ role, children }: { role: Role; children: ReactNod
       <header className="sticky top-0 z-40 border-b border-ligne bg-surface">
         <div className="flex min-h-14 items-center justify-between gap-3 px-4 md:px-6">
           <a href="/fr" className="flex min-h-11 items-baseline gap-2">
-            <span className="font-serif text-xl font-bold tracking-wide text-vert">ISAAT</span>
+            <img src="/emblem-issat.png" alt="" width={120} height={118} className="size-8 self-center" />
+            <span className="font-serif text-xl font-bold tracking-wide text-bleu">ISSAT</span>
             <span className="hidden text-sm text-discret sm:inline">· {cfg.titre}</span>
           </a>
           <div className="flex items-center gap-3">

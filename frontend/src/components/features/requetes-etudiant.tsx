@@ -42,7 +42,7 @@ const vide = { type: '', objet: '', details: '' };
 
 export function RequetesEtudiant() {
   const [liste, setListe] = useState<Requete[]>(initial);
-  const { valeur, maj, heure, effacer } = useBrouillon('isaat-requete-brouillon', vide);
+  const { valeur, maj, heure, effacer } = useBrouillon('issat-requete-brouillon', vide);
   const [erreurs, setErreurs] = useState<Partial<Record<'type' | 'objet' | 'details' | 'piece', string>>>({});
   const [resultat, setResultat] = useState<'envoyee' | 'horsligne' | null>(null);
 
@@ -121,7 +121,7 @@ export function RequetesEtudiant() {
             {(p) => <textarea {...p} rows={5} value={valeur.details} onChange={(e) => maj({ ...valeur, details: e.target.value })} />}
           </Field>
           <Field id="rq-piece" label="Pièce jointe" optional hint="PDF, JPG ou PNG, 5 Mo au maximum." error={erreurs.piece}>
-            {(p) => <input {...p} name="piece" type="file" accept=".pdf,.jpg,.jpeg,.png" className={cn(p.className, 'file:mr-3 file:rounded file:border-0 file:bg-vert-pale file:px-3 file:py-1.5 file:font-semibold file:text-vert')} />}
+            {(p) => <input {...p} name="piece" type="file" accept=".pdf,.jpg,.jpeg,.png" className={cn(p.className, 'file:mr-3 file:rounded file:border-0 file:bg-bleu-pale file:px-3 file:py-1.5 file:font-semibold file:text-bleu')} />}
           </Field>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

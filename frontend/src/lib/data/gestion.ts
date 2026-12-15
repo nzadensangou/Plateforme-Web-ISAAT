@@ -104,11 +104,11 @@ export const salles = ['Amphi 1', 'Amphi 2', 'A05', 'A12', 'B03', 'Labo 1', 'Lab
 export type Utilisateur = { id: string; nom: string; email: string; role: string; self?: boolean };
 export const roles = ['Étudiant', 'Enseignant', 'Administration', 'Ancien diplômé', 'Entreprise'];
 export const utilisateurs: Utilisateur[] = [
-  { id: 'u1', nom: 'Solange Eyenga', email: 's.eyenga@isaat.example', role: 'Administration', self: true },
-  { id: 'u2', nom: 'Paul Atangana', email: 'p.atangana@isaat.example', role: 'Enseignant' },
-  { id: 'u3', nom: 'Raoul Tchoumi', email: 'r.tchoumi@isaat.example', role: 'Enseignant' },
-  { id: 'u4', nom: 'Aïcha Mballa', email: 'a.mballa@isaat.example', role: 'Étudiant' },
-  { id: 'u5', nom: 'Brice Nkoulou', email: 'b.nkoulou@isaat.example', role: 'Étudiant' },
+  { id: 'u1', nom: 'Solange Eyenga', email: 's.eyenga@issat.example', role: 'Administration', self: true },
+  { id: 'u2', nom: 'Paul Atangana', email: 'p.atangana@issat.example', role: 'Enseignant' },
+  { id: 'u3', nom: 'Raoul Tchoumi', email: 'r.tchoumi@issat.example', role: 'Enseignant' },
+  { id: 'u4', nom: 'Aïcha Mballa', email: 'a.mballa@issat.example', role: 'Étudiant' },
+  { id: 'u5', nom: 'Brice Nkoulou', email: 'b.nkoulou@issat.example', role: 'Étudiant' },
   { id: 'u6', nom: 'Marie-Claire Ebogo', email: 'mc.ebogo@exemple.com', role: 'Ancien diplômé' },
   { id: 'u7', nom: 'Atelier Numérique du Centre', email: 'stages@atelier-numerique.example', role: 'Entreprise' },
 ];

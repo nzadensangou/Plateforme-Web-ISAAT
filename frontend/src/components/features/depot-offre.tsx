@@ -15,7 +15,7 @@ const vide = { type: '', titre: '', entreprise: '', ville: '', filiere: '', desc
 const etapes = ['Votre offre', 'Détails', 'Aperçu et envoi'];
 
 export function DepotOffre() {
-  const { valeur: v, maj, heure, effacer } = useBrouillon('isaat-offre-brouillon', vide);
+  const { valeur: v, maj, heure, effacer } = useBrouillon('issat-offre-brouillon', vide);
   const [etape, setEtape] = useState(0);
   const [errs, setErrs] = useState<Record<string, string>>({});
   const [envoye, setEnvoye] = useState(false);
@@ -56,8 +56,8 @@ export function DepotOffre() {
     <div className="max-w-2xl">
       <ol aria-label="Étapes" className="mb-6 flex flex-wrap gap-x-6 gap-y-2">
         {etapes.map((nom, i) => (
-          <li key={nom} aria-current={i === etape ? 'step' : undefined} className={cn('flex items-center gap-2', i === etape ? 'font-bold text-vert' : i < etape ? 'text-ok' : 'text-discret')}>
-            <span className={cn('flex size-7 items-center justify-center rounded-full border-2 text-sm', i === etape ? 'border-vert bg-vert text-white' : i < etape ? 'border-ok bg-ok-pale' : 'border-ligne-forte')}>{i + 1}</span>
+          <li key={nom} aria-current={i === etape ? 'step' : undefined} className={cn('flex items-center gap-2', i === etape ? 'font-bold text-bleu' : i < etape ? 'text-ok' : 'text-discret')}>
+            <span className={cn('flex size-7 items-center justify-center rounded-full border-2 text-sm', i === etape ? 'border-bleu bg-bleu text-white' : i < etape ? 'border-ok bg-ok-pale' : 'border-ligne-forte')}>{i + 1}</span>
             {nom}
           </li>
         ))}

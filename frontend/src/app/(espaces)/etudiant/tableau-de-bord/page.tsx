@@ -47,16 +47,16 @@ export default function TableauDeBord() {
         <div className="min-w-0 space-y-8">
           <Panneau titre="Prochain cours" id="prochain" action={<Link href="/etudiant/emploi-du-temps" className="lien inline-flex min-h-11 items-center">Voir tout l’emploi du temps</Link>}>
             {prochain ? (
-              <div className="rounded-lg border border-ligne border-l-4 border-l-vert bg-surface p-5">
-                <p className="font-serif text-3xl font-semibold text-vert">
+              <div className="rounded-lg border border-ligne border-l-4 border-l-bleu bg-surface p-5">
+                <p className="font-serif text-3xl font-semibold text-bleu">
                   {heureFr(prochain.debut)} – {heureFr(prochain.fin)}
                 </p>
                 <p className="mt-1 text-xl font-semibold">{prochain.matiere} <span className="text-base font-normal text-discret">({prochain.type})</span></p>
                 <ul className="mt-3 space-y-1.5">
-                  <li className="flex items-center gap-2"><MapPin aria-hidden className="size-5 text-vert" /> Salle <strong>{prochain.salle}</strong>
+                  <li className="flex items-center gap-2"><MapPin aria-hidden className="size-5 text-bleu" /> Salle <strong>{prochain.salle}</strong>
                     {prochain.changement && <Statut ton="attente">Salle changée — avant : {prochain.changement.ancienneSalle}</Statut>}
                   </li>
-                  <li className="flex items-center gap-2"><User aria-hidden className="size-5 text-vert" /> {prochain.enseignant}</li>
+                  <li className="flex items-center gap-2"><User aria-hidden className="size-5 text-bleu" /> {prochain.enseignant}</li>
                 </ul>
               </div>
             ) : (
@@ -68,7 +68,7 @@ export default function TableauDeBord() {
             <ul className="divide-y divide-ligne rounded-md border border-ligne bg-surface">
               {nonLus.map((c) => (
                 <li key={c.id}>
-                  <Link href="/etudiant/communiques" className="block px-4 py-3 hover:bg-vert-pale/60">
+                  <Link href="/etudiant/communiques" className="block px-4 py-3 hover:bg-bleu-pale/60">
                     <span className="block text-sm text-discret">{dateCourte(c.date)} · {c.categorie}</span>
                     <span className="block font-semibold">{c.titre}</span>
                   </Link>
@@ -87,7 +87,7 @@ export default function TableauDeBord() {
                     <span className="block font-semibold">{l.matiere}</span>
                     <span className="text-sm text-discret">Contrôle continu · coefficient {l.coef}</span>
                   </span>
-                  <span className="font-serif text-2xl font-semibold text-vert">{fmt(l.cc!)}<span className="text-base text-discret"> /20</span></span>
+                  <span className="font-serif text-2xl font-semibold text-bleu">{fmt(l.cc!)}<span className="text-base text-discret"> /20</span></span>
                 </li>
               ))}
             </ul>

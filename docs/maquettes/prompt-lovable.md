@@ -1,12 +1,12 @@
 # Prompts Lovable — maquettes de la plateforme
 
-Avant de coller : remplacez `[NOM DE L'ÉCOLE]` et joignez, si vous les avez, le logo et de vraies photos.
+Avant de coller : joignez le logo de l'école (`frontend/public/logo-issat.png`) et, si vous en avez, de vraies photos.
 Envoyez les prompts **un par un**, dans l'ordre, après avoir vérifié le résultat précédent.
 
 ## Prompt 1 — Fondations et vitrine publique
 
 ```text
-Tu es designer d'interfaces et développeur front-end. Crée les maquettes interactives de la plateforme web de ISAAT, une école supérieure d'ingénieurs au Cameroun.
+Tu es designer d'interfaces et développeur front-end. Crée les maquettes interactives de la plateforme web de ISSAT, une école supérieure d'ingénieurs au Cameroun.
 
 PÉRIMÈTRE TECHNIQUE
 - Maquettes front-end uniquement, avec des données fictives dans des fichiers séparés.
@@ -24,7 +24,7 @@ Aujourd'hui les informations sont dispersées, tardives, enfermées dans des PDF
 DIRECTION ARTISTIQUE
 Le site doit ressembler à celui d'une vraie institution, conçu à la main par une équipe qui connaît ses étudiants : sobre, éditorial, chaleureux, crédible.
 - Fond blanc cassé #FAF7F2, surfaces blanches, texte #1C1B19.
-- Couleur principale vert profond #0F4C3A ; accent terre cuite #B4531F, utilisé avec parcimonie.
+- Couleur principale : le bleu du logo de l'école, #003088 ; accent : l'orange du logo (#F09000 pour les décors, assombri en #A85200 quand il sert à écrire du texte), utilisé avec parcimonie.
 - Titres en Source Serif 4, texte en Source Sans 3, corps de 16 px minimum, lignes de 75 caractères maximum.
 - Mise en page alignée à gauche, hiérarchie portée par la typographie et l'espacement, bordures fines, coins peu arrondis (4 à 8 px), ombres rares.
 - Listes et tableaux quand le contenu est une liste ou un tableau.
