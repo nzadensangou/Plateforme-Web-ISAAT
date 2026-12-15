@@ -1,0 +1,49 @@
+% Cas d'utilisation : Se connecter
+\subsection{Se connecter}
+
+\bigskip
+
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Nom}{Se connecter}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Objectif / Brève description}{%
+    Permettre à un utilisateur disposant d'un compte actif de prouver son identité afin d'accéder à son espace.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Acteurs}{Étudiant, Administrateur}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Préconditions}{%
+    L'utilisateur possède un compte actif, créé par l'administrateur.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+\textbf{Scénario nominal}
+
+\begin{enumerate}
+    \item L'utilisateur ouvre la page de connexion.
+    \item L'utilisateur saisit son email et son mot de passe.
+    \item Le système vérifie les identifiants.
+    \item Le système ouvre une session et envoie l'étudiant vers son espace (notes, emploi du temps) ou l'administrateur vers l'administration.
+\end{enumerate}
+\noindent\rule{\linewidth}{0.4pt}
+\textbf{Scénario alternatif}
+
+\begin{enumerate}
+    \item[2a.] L'utilisateur a oublié son mot de passe. Il est renvoyé vers \og Changer ou réinitialiser son mot de passe\fg{}.
+    \textit{Fin du cas d'utilisation.}
+
+    \item[3a.] Les identifiants sont incorrects. Le système affiche un message d'erreur sans préciser si l'email ou le mot de passe est faux.
+    \textit{Retour à l'étape 2 du scénario nominal.}
+
+    \item[3b.] Le compte est désactivé. Le système affiche un message invitant à contacter l'administration.
+    \textit{Fin du cas d'utilisation (erreur).}
+
+    \item[3c.] Plusieurs échecs de suite. Le système bloque temporairement la connexion et en informe l'utilisateur.
+    \textit{Fin du cas d'utilisation (erreur).}
+\end{enumerate}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Post-conditions}{%
+    Une session est ouverte avec les droits correspondant à son rôle.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+
+\bigskip

@@ -1,0 +1,39 @@
+% Cas d'utilisation : Se déconnecter
+\subsection{Se déconnecter}
+
+\bigskip
+
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Nom}{Se déconnecter}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Objectif / Brève description}{%
+    Permettre à l'étudiant de fermer sa session, surtout sur un poste partagé.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Acteurs}{Étudiant}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Préconditions}{%
+    L'étudiant est connecté.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+\textbf{Scénario nominal}
+
+\begin{enumerate}
+    \item L'étudiant choisit \og Se déconnecter\fg{}.
+    \item Le système ferme la session.
+    \item Le système affiche la page d'accueil.
+\end{enumerate}
+\noindent\rule{\linewidth}{0.4pt}
+\textbf{Scénario alternatif}
+
+\begin{enumerate}
+    \item[1a.] La session a déjà expiré. Le système affiche la page de connexion, sans erreur.
+    \textit{Fin du cas d'utilisation.}
+\end{enumerate}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Post-conditions}{%
+    Plus aucune donnée personnelle (notes, emploi du temps) n'est accessible sans nouvelle connexion.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+
+\bigskip

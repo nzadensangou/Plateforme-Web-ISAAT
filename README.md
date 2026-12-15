@@ -1,29 +1,55 @@
 # Plateforme-Web-ISAAT
 
-Plateforme web unifiée et bilingue pour une école supérieure : une vitrine publique pour informer, et des espaces sécurisés par rôle pour travailler.
+Plateforme web unifiée et bilingue pour une école supérieure : une vitrine publique pour informer, et un espace sécurisé où l'étudiant consulte son emploi du temps et ses notes.
 
 Projet de l'unité d'enseignement **IHM** — École Nationale Supérieure Polytechnique de Yaoundé, département de génie informatique, 4GI, groupe 5.
 Maître d'ouvrage : **Pr. BATCHAKUI** — année académique 2026 / 2027.
 
 ## Contexte
 
-Au Cameroun, les informations sur les écoles supérieures (concours, filières, frais) sont souvent dispersées, tardives ou enfermées dans des PDF lourds. Dans l'établissement, les emplois du temps, les notes et les démarches passent par des canaux éparpillés.
+Au Cameroun, les informations sur les écoles supérieures (concours, filières, frais) sont souvent dispersées, tardives ou enfermées dans des PDF lourds. Dans l'établissement, les emplois du temps et les notes passent par des canaux éparpillés.
 
 La plateforme répond à trois besoins :
 
 - centraliser l'information ;
 - valoriser l'offre de formation et rendre les conditions d'admission compréhensibles ;
-- simplifier les échanges entre l'école, les candidats, les étudiants et les enseignants.
+- donner à chaque étudiant un accès simple à son emploi du temps et à ses notes.
 
 ## Profils et fonctionnalités
 
+Le site est une **vitrine** : il informe, il ne gère pas la scolarité. Il comporte trois profils.
+
 | Profil | Accès | Fonctionnalités |
 |---|---|---|
-| Visiteurs, parents, futurs bacheliers | Libre | Présentation de l'école, formations, concours, grille des frais, brochures, FAQ, contact, recherche |
-| Étudiants | Connecté | Tableau de bord, emploi du temps et examens, notes, communiqués, liens Moodle, requêtes, recherche |
-| Enseignants | Connecté | Saisie des notes de leur matière |
-| Administration | Connecté | Actualités et avis, concours, emplois du temps, validation des notes, requêtes et messages |
-| Alumni et entreprises | Connecté | Annuaire, offres de stage et d'emploi, événements, partenariats |
+| Visiteurs, parents, futurs bacheliers | Libre | Présentation de l'école, formations par département, conditions d'admission et frais, informations pour s'inscrire, publications (actualités, communiqués, événements, offres, informations), FAQ, recherche, choix de la langue |
+| Étudiants | Connecté (compte propre au site) | Consultation de ses notes, emploi du temps de sa formation (PDF), changement du mot de passe, et tout ce que font les visiteurs |
+| Administration | Connecté, un seul rôle administrateur | Gestion des publications (brouillon ou publié), de la FAQ, des départements et formations, des comptes étudiants, mise à jour du PDF d'emploi du temps de chaque formation, et tout ce que font les visiteurs |
+
+Précisions :
+
+- **Notes :** elles viennent d'un autre système. Le site ne les stocke pas : il interroge ce système avec le matricule de l'étudiant et affiche le résultat. Personne ne saisit ni ne valide de note sur le site.
+- **Publications :** une seule notion, distinguée par un champ `type` (actualité, communiqué, événement, offre, information). L'administrateur choisit le type pour séparer les rubriques.
+- **Inscription :** le site donne les informations pour s'inscrire. Il n'inscrit ni ne préinscrit personne.
+- **Comptes :** seuls les étudiants et l'administration ont un compte. L'administrateur crée les comptes étudiants, il n'y a pas d'auto-inscription. Les enseignants, les alumni et les entreprises n'en ont pas.
+
+## Modèle métier
+
+Le diagramme de classes est dans `diagrammes/classe_metier/`. Il compte 8 classes :
+
+| Classe | Rôle |
+|---|---|
+| `Utilisateur` (abstraite) | Compte : nom, prénom, email, mot de passe haché, langue préférée, actif |
+| `Etudiant` | Utilisateur identifié par son matricule, inscrit à une formation |
+| `Administrateur` | Utilisateur qui publie et met à jour les contenus |
+| `Departement` | Regroupe des formations |
+| `Formation` | Fiche : niveau, durée, langue, programme, conditions d'admission, frais |
+| `EmploiDuTemps` | PDF de la formation et sa date de mise à jour |
+| `Publication` | Contenu publié : titre, contenu, date, type, état |
+| `FAQ` | Question, réponse, thème |
+
+L'établissement étant unique, ses informations (nom, adresse, contacts) sont dans un fichier de configuration modifié par l'équipe, et non une classe.
+
+Les 18 cas d'utilisation sont recensés dans `diagrammes/cas_dutilisation/liste-des-cas-d-utilisation.md` et dessinés dans `diagrammes/cas_dutilisation/diagramme_cas_dutilisation.drawio.svg`.
 
 ## Technologies
 
@@ -45,17 +71,31 @@ La plateforme répond à trois besoins :
 - **Ergonomie :** tâches principales en 3 clics au plus.
 - **Accessibilité :** WCAG 2.2 niveau AA.
 - **Sécurité :** HTTPS, mots de passe protégés, accès limités selon le rôle.
-- **Notes :** chaque modification est tracée ; une note validée est verrouillée.
+- **Notes :** affichées uniquement à l'étudiant concerné, jamais conservées par le site.
 - **Conservation des données :** sauvegarde quotidienne selon la règle 3-2-1, remise en service en moins de 4 heures.
 - **Disponibilité :** 99 % visée.
 
 ## Hors périmètre de la version 1
 
-Paiement en ligne, application mobile native, branchement automatique au système de gestion existant, visioconférence et plateforme de cours complète. Les assistants ACNO-Public et ACNO-Interne sont prévus pour la V2.
+Paiement en ligne, application mobile native, visioconférence et plateforme de cours complète. Les assistants ACNO-Public et ACNO-Interne sont prévus pour la V2.
+
+Écartés du site, car il ne fait que présenter et consulter :
+
+- saisie et validation des notes (elles viennent d'un autre système, interrogé en lecture seule) ;
+- préinscription et inscription en ligne ;
+- formulaire de contact avec suivi des requêtes ;
+- newsletter ;
+- annuaire des alumni et témoignages ;
+- page des entreprises partenaires et leur espace ;
+- laboratoires de recherche ;
+- bibliothèque de documents téléchargeables ;
+- comptes pour les enseignants, les alumni et les entreprises.
 
 ## Organisation du dépôt
 
 ```text
+├── .agents/    historique des décisions et des interventions des agents
+├── diagrammes/ classes métier, cas d'utilisation, séquences
 ├── docs/       cahier des charges, UML, base de données, maquettes, API, tests, rapports
 ├── frontend/   application Next.js
 ├── backend/    API Spring Boot

@@ -1,0 +1,78 @@
+% Descriptions textuelles des cas d'utilisation.
+% Un module par cas dans le sous-dossier cas/ ; ce fichier les assemble.
+% Structure reprise du rapport de référence (fiche encadrée par cas).
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\arraystretch}{1.5}
+\setlength{\parindent}{0pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.}, leftmargin=2em, itemsep=3pt}
+\setlist[itemize]{leftmargin=2em, itemsep=2pt}
+
+\newcommand{\ucfield}[2]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{>{\bfseries}p{4.5cm} X}
+    #1 & #2 \\
+  \end{tabularx}%
+  \par\vspace{2pt}%
+}
+
+\title{Site vitrine de l'ISAAT}
+\author{}
+\date{15 décembre 2026}
+
+\begin{document}
+\maketitle
+
+\section{Descriptions textuelles des cas d'utilisation}
+\textbf{Rappel :}
+Une description textuelle (ou fiche de cas d'utilisation) explicite, en langage naturel, le déroulement complet d'un cas d'utilisation : acteurs impliqués, préconditions, scénario nominal, scénarios alternatifs, postconditions.
+
+\bigskip
+
+\input{cas/consulter-la-presentation-de-l-ecole}
+
+\input{cas/consulter-l-offre-de-formation}
+
+\input{cas/consulter-les-publications}
+
+\input{cas/consulter-la-faq}
+
+\input{cas/choisir-la-langue}
+
+\input{cas/rechercher}
+
+\input{cas/se-connecter}
+
+\input{cas/se-deconnecter}
+
+\input{cas/consulter-ses-notes}
+
+\input{cas/consulter-son-emploi-du-temps}
+
+\input{cas/changer-ou-reinitialiser-son-mot-de-passe}
+
+\input{cas/gerer-les-publications}
+
+\input{cas/gerer-la-faq}
+
+\input{cas/mettre-a-jour-l-emploi-du-temps}
+
+\input{cas/gerer-l-offre-de-formation}
+
+\input{cas/gerer-les-comptes-etudiants}
+
+\input{cas/fournir-les-notes-d-un-etudiant}
+
+\end{document}

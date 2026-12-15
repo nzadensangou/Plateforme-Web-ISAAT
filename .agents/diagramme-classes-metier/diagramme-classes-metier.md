@@ -115,3 +115,83 @@ clôt le point « Formation » qui y restait ouvert.
 ## Fichiers concernés
 - `diagrammes/classe_metier/diagramme_classes_metier.drawio.svg` (inchangé)
 - `.agents/diagramme-classes-metier/diagramme-classes-metier.md`
+
+# Audit du 2026-12-15-03
+
+## Agent
+Claude Code (claude-sonnet-5-5)
+
+## Sujet
+Diagramme de classes métier — `.agents/diagramme-classes-metier/`
+
+Cette entrée complète les audits 2026-12-15 et 2026-12-15-02 ci-dessus, sans les
+modifier. Elle résout le point « contradiction avec le dépôt » de l'audit du
+2026-12-15, pour le README seulement.
+
+## Tâches réalisées
+- Mise à jour de `README.md` d'après les décisions de l'audit du 2026-12-15 :
+  3 profils au lieu de 5 (enseignants, alumni et entreprises retirés), notes
+  consultées depuis un autre système, tableau des 8 classes, liste des fonctions
+  écartées, arborescence complétée avec `.agents/` et `diagrammes/`.
+- Création du recensement des cas d'utilisation (voir
+  `.agents/cas-d-utilisation/cas-d-utilisation.md`).
+
+## Décisions et résultats
+- Le README n'annonce plus « branchement automatique au système de gestion
+  existant » comme hors périmètre : la lecture des notes depuis l'autre système
+  est désormais dans le périmètre, en lecture seule.
+- L'exigence « note validée verrouillée, modifications tracées » est remplacée par
+  « notes jamais conservées par le site ».
+- Dans le README, la ligne « Contact » des visiteurs n'apparaît plus : seule la
+  suppression de `Requete` a été décidée, pas le sort d'un éventuel formulaire.
+
+## Points restant à traiter
+- `docs/pile-technologique.md` n'a pas été modifié et contredit les décisions :
+  rôles « étudiant, enseignant, administration, alumni, entreprise », notes
+  verrouillées après validation, module enseignant, formulaire de contact.
+- Le README conserve les technologies (Keycloak, Redis, etc.) sans les avoir
+  réexaminées au regard du périmètre réduit.
+- Les cas d'utilisation de recherche, de tableau de bord et de Moodle, annoncés par
+  l'ancien README, ne sont plus dans le README et restent à confirmer.
+
+## Fichiers concernés
+- `README.md`
+- `diagrammes/cas_dutilisation/liste-des-cas-d-utilisation.md`
+- `.agents/diagramme-classes-metier/diagramme-classes-metier.md`
+
+# Audit du 2026-12-15-04
+
+## Agent
+Claude Code (claude-sonnet-5-5)
+
+## Sujet
+Diagramme de classes métier — `.agents/diagramme-classes-metier/`
+
+Cette entrée complète les audits ci-dessus, sans les modifier. Elle résout le point
+« `docs/pile-technologique.md` contredit les décisions » de l'audit 2026-12-15-03.
+
+## Tâches réalisées
+- Mise à jour de `docs/pile-technologique.md` d'après les décisions du sujet.
+
+## Décisions et résultats
+- Rôles Keycloak réduits à étudiant et administrateur ; pas d'auto-inscription.
+- Plus de notes stockées : historique et verrouillage des notes supprimés ;
+  connecteur de lecture seule vers le système de notes, avec délai maximal et
+  message d'erreur ; jamais de notes dans Redis.
+- Modules, formulaires et exemples d'interface alignés sur le périmètre : publication,
+  FAQ, emploi du temps, compte ; plus de requêtes, de formulaire de contact, de
+  brochures, d'enseignant, d'alumni ni d'entreprise.
+- Deux lignes ajoutées au tableau des vérifications (accès aux notes, panne du
+  système de notes).
+- La pile technique elle-même (Next.js, Spring Boot, PostgreSQL, Keycloak, Redis...)
+  n'a pas été remise en cause.
+
+## Points restant à traiter
+- Ajoutés à la section « Points à confirmer » de `docs/pile-technologique.md` :
+  système de notes, stockage des mots de passe (Keycloak ou `motDePasseHache`),
+  envoi d'email, stockage des PDF, langue des contenus.
+- Keycloak et Redis restent peut-être trop lourds pour un site vitrine aussi réduit ;
+  non examiné.
+
+## Fichiers concernés
+- `docs/pile-technologique.md`

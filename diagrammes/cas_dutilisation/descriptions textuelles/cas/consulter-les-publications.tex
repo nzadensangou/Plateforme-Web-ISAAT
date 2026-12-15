@@ -1,0 +1,44 @@
+% Cas d'utilisation : Consulter les publications
+\subsection{Consulter les publications}
+
+\bigskip
+
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Nom}{Consulter les publications}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Objectif / Brève description}{%
+    Permettre à un visiteur de lire les actualités, communiqués, événements, offres et informations de l'école.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Acteurs}{Visiteur (l'étudiant et l'administrateur en héritent)}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Préconditions}{%
+    Aucune.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+\textbf{Scénario nominal}
+
+\begin{enumerate}
+    \item Le visiteur ouvre la rubrique des publications.
+    \item Le système affiche les publications publiées, jamais les brouillons, les plus récentes d'abord, par pages.
+    \item Le visiteur filtre par type : actualité, communiqué, événement, offre ou information.
+    \item Le visiteur ouvre une publication.
+    \item Le système affiche son titre, son contenu et sa date de publication.
+\end{enumerate}
+\noindent\rule{\linewidth}{0.4pt}
+\textbf{Scénario alternatif}
+
+\begin{enumerate}
+    \item[3a.] Aucune publication n'existe pour le type choisi. Le système l'indique par un message.
+    \textit{Retour à l'étape 3 du scénario nominal.}
+
+    \item[5a.] La publication demandée n'existe plus ou n'est plus publiée. Le système affiche un message clair.
+    \textit{Retour à l'étape 2 du scénario nominal.}
+\end{enumerate}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Post-conditions}{%
+    La publication choisie est affichée.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+
+\bigskip
