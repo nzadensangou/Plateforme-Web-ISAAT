@@ -280,3 +280,42 @@ Essai du site — refonte de l'interface, ports dans `.env.local`, notes simulé
 - `site/backend/src/main/resources/application.yml`, `site/frontend/vite.config.ts`
 - `site/frontend/src/{index.css,components/*,admin/*,pages/Accueil.tsx}`
 - `README.md`
+
+# Audit du 2026-12-15-06
+
+## Agent
+Claude Code
+
+## Sujet
+Essai du site — retrait du blocage temporaire après échecs de connexion
+
+## Tâches réalisées
+- Décision de l'utilisateur : le verrouillage du compte après 3 échecs de
+  connexion est abandonné.
+- `AuthController` : plus de compteur, de blocage ni de code `COMPTE_BLOQUE` (423) ;
+  une erreur d'identifiants renvoie toujours 401. La méthode n'a plus besoin de
+  transaction en écriture.
+- `Utilisateur` : champs `echecsConnexion` et `bloqueJusqua` retirés.
+- Migration `V4__retrait_blocage_connexion.sql` : suppression des colonnes
+  `echecs_connexion` et `bloque_jusqua` (la migration `V1` n'est pas modifiée,
+  pour garder son checksum).
+- Message `COMPTE_BLOQUE` retiré de `i18n.ts` (français et anglais).
+
+## Vérifications
+- `mvn package` (tests unitaires) : réussi.
+- Instance temporaire sur une base vierge `isaat_v4` (supprimée ensuite) : les
+  4 migrations s'appliquent, 5 mots de passe faux de suite donnent 5 fois 401, puis
+  le bon mot de passe donne 200. Les colonnes ont bien disparu de la table.
+- La base de développement `isaat` n'a pas été migrée : l'instance en cours reste
+  sur l'ancien jar. La migration V4 s'appliquera au prochain démarrage du nouveau
+  jar.
+
+## Points restant à traiter
+- Sans blocage, rien ne limite les essais de mots de passe : à compenser plus tard
+  si besoin (limitation de débit au niveau du serveur web, par exemple).
+
+## Fichiers concernés
+- `site/backend/src/main/java/com/isaat/site/api/AuthController.java`
+- `site/backend/src/main/java/com/isaat/site/domain/Utilisateur.java`
+- `site/backend/src/main/resources/db/migration/V4__retrait_blocage_connexion.sql`
+- `site/frontend/src/i18n.ts`

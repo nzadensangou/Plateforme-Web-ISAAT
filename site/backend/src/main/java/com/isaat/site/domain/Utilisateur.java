@@ -1,7 +1,6 @@
 package com.isaat.site.domain;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
 
 /** Compte du site. Les classes Etudiant et Administrateur en héritent. */
 @Entity
@@ -18,10 +17,6 @@ public abstract class Utilisateur {
     @Column(name = "langue_preferee")
     public String languePreferee = "fr";
     public boolean actif = true;
-    @Column(name = "echecs_connexion")
-    public int echecsConnexion;
-    @Column(name = "bloque_jusqua")
-    public LocalDateTime bloqueJusqua;
 
     public abstract String role();
 }
