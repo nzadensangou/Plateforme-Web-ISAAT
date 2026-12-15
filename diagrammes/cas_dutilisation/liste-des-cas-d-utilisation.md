@@ -6,6 +6,7 @@ Recensement établi à partir du diagramme de classes métier simplifié
 
 Diagramme : `diagramme_cas_dutilisation.drawio.svg`.
 Descriptions textuelles : `descriptions textuelles/descriptions-textuelles.tex` (document LaTeX à compiler), qui assemble un module par cas dans `descriptions textuelles/cas/`.
+Séquences : `../sequence_systeme/` et `../sequence_technique/`, un fichier `<cas>.drawio.svg` par cas, nommé comme le module de `descriptions textuelles/cas/`.
 
 ## Acteurs
 
