@@ -61,3 +61,46 @@ source à ces diagrammes.
 - `diagrammes/sequence_systeme/*.drawio.svg`
 - `diagrammes/sequence_technique/*.drawio.svg`
 - `diagrammes/cas_dutilisation/liste-des-cas-d-utilisation.md`
+
+# Audit du 2026-12-15-02
+
+## Agent
+Claude Code (claude-sonnet-5-5)
+
+## Sujet
+Diagrammes de séquence — `.agents/diagrammes-de-sequence/`
+
+Cette entrée complète l'audit 2026-12-15 ci-dessus, sans le modifier : les séquences
+techniques ne passent plus par Keycloak, retiré de la pile (voir
+`.agents/pile-technologique/`).
+
+## Tâches réalisées
+- Régénération de 4 diagrammes de séquence technique : `se-connecter`,
+  `se-deconnecter`, `changer-ou-reinitialiser-son-mot-de-passe`,
+  `gerer-les-comptes-etudiants`. Les 13 autres n'ont pas été touchés.
+- Correction d'un défaut d'affichage dans le générateur : un cadre contenant un
+  autre cadre à appel interne dépassait son parent. Seul `se-connecter` était
+  concerné et il a été régénéré.
+
+## Décisions et résultats
+- La connexion passe par `:Contrôleur` (`POST /api/auth/connexion`) et
+  `:Table utilisateur` : recherche par email, vérification du hash, compteur
+  d'échecs, cookie JWT.
+- Le mot de passe oublié et la création de compte passent par un jeton à durée
+  limitée stocké en base et un email envoyé par `:Messagerie`.
+- Plus aucun diagramme ne mentionne Keycloak (vérifié par recherche dans les 34
+  fichiers). Les messages des autres séquences techniques désignent déjà le jeton
+  de façon générique (`(jeton)`) et restent valables.
+- Validation : XML des 4 fichiers valide, rendu de `se-connecter` vérifié dans
+  Chromium. Non ouverts dans draw.io.
+
+## Points restant à traiter
+- Les points ouverts de l'audit 2026-12-15 restent ouverts, sauf le stockage des mots
+  de passe, résolu.
+- Les 3 autres diagrammes régénérés n'ont pas été regardés dans un navigateur.
+
+## Fichiers concernés
+- `diagrammes/sequence_technique/se-connecter.drawio.svg`
+- `diagrammes/sequence_technique/se-deconnecter.drawio.svg`
+- `diagrammes/sequence_technique/changer-ou-reinitialiser-son-mot-de-passe.drawio.svg`
+- `diagrammes/sequence_technique/gerer-les-comptes-etudiants.drawio.svg`

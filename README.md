@@ -55,14 +55,14 @@ Les 18 cas d'utilisation sont recensés dans `diagrammes/cas_dutilisation/liste-
 
 | Besoin | Outil |
 |---|---|
-| Front-end | Next.js, React, TypeScript, Tailwind CSS |
+| Front-end | React, TypeScript, Vite, Tailwind CSS |
 | Back-end (API) | Spring Boot |
-| Base de données | PostgreSQL, Redis (cache) |
-| Authentification et rôles | Keycloak, OAuth2, JWT |
+| Base de données | PostgreSQL, Flyway |
+| Authentification et rôles | Spring Security, JWT |
 | Conteneurs | Docker, Docker Compose |
-| Intégration et déploiement | GitLab CI/CD |
-| Conception | Figma, Storybook, draw.io ou StarUML |
-| Vérification | Vitest ou Jest, Playwright ou Cypress, Lighthouse, WAVE, k6 |
+| Intégration et déploiement | à confirmer (GitLab CI/CD ou GitHub Actions) |
+| Conception | Figma, draw.io |
+| Vérification | Vitest, JUnit, Playwright, Lighthouse, WAVE |
 
 ## Exigences de qualité
 
@@ -97,9 +97,9 @@ Paiement en ligne, application mobile native, visioconférence et plateforme de 
 ├── .agents/    historique des décisions et des interventions des agents
 ├── diagrammes/ classes métier, cas d'utilisation, séquences
 ├── docs/       cahier des charges, UML, base de données, maquettes, API, tests, rapports
-├── frontend/   application Next.js
+├── frontend/   application React
 ├── backend/    API Spring Boot
-├── infra/      Keycloak, Nginx, scripts de sauvegarde
+├── infra/      Nginx, scripts de sauvegarde
 └── tests/      tests de charge
 ```
 
