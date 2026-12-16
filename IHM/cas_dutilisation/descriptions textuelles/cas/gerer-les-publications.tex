@@ -1,0 +1,50 @@
+% Cas d'utilisation : Gérer les publications
+\subsection{Gérer les publications}
+
+\bigskip
+
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Nom}{Gérer les publications}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Objectif / Brève description}{%
+    Permettre à l'administrateur de publier et de tenir à jour les actualités, communiqués, événements, offres et informations.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Acteurs}{Administrateur}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Préconditions}{%
+    L'administrateur est connecté.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+\textbf{Scénario nominal}
+
+\begin{enumerate}
+    \item L'administrateur ouvre la gestion des publications.
+    \item L'administrateur crée une publication : titre, contenu et type (actualité, communiqué, événement, offre ou information).
+    \item Le système vérifie les champs.
+    \item L'administrateur l'enregistre comme brouillon ou la publie.
+    \item Le système l'enregistre et, si elle est publiée, l'affiche dans la rubrique correspondante.
+\end{enumerate}
+\noindent\rule{\linewidth}{0.4pt}
+\textbf{Scénario alternatif}
+
+\begin{enumerate}
+    \item[1a.] L'administrateur modifie une publication existante depuis la liste.
+    \textit{Reprise à l'étape 2 du scénario nominal.}
+
+    \item[1b.] L'administrateur supprime une publication depuis la liste. Le système demande une confirmation, puis la supprime définitivement.
+    \textit{Fin du cas d'utilisation.}
+
+    \item[3a.] Un champ obligatoire est manquant. Le système affiche un message à côté du champ et conserve la saisie.
+    \textit{Retour à l'étape 2 du scénario nominal.}
+
+    \item[4a.] L'administrateur passe une publication de brouillon à publiée, ou l'inverse. Elle apparaît ou disparaît du site.
+    \textit{Fin du cas d'utilisation.}
+\end{enumerate}
+\noindent\rule{\linewidth}{0.4pt}
+\ucfield{Post-conditions}{%
+    La publication est créée, modifiée ou supprimée ; son état est brouillon ou publié.%
+}
+\noindent\rule{\linewidth}{0.4pt}
+
+\bigskip
