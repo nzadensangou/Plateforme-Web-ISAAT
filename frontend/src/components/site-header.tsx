@@ -50,24 +50,67 @@ function SiteHeaderInner() {
 
   return (
     <header className="site-header">
-      <Link aria-label="ISAAT - Accueil" className="brand" href="/" onClick={() => setOpen(false)}>
-        <span aria-hidden="true" className="brand-mark">I</span>
-        <span>
-          <strong>{t.brand}</strong>
-          <small>{t.brandTagline}</small>
-        </span>
-      </Link>
+      <div className="masthead-top">
+        <Link aria-label="ISAAT - Accueil" className="brand" href="/" onClick={() => setOpen(false)}>
+          <span aria-hidden="true" className="brand-mark">I</span>
+          <span>
+            <strong>{t.brand}</strong>
+            <small>{t.brandTagline}</small>
+          </span>
+        </Link>
 
-      <button
-        type="button"
-        className="menu-toggle"
-        aria-expanded={open}
-        aria-controls="main-nav"
-        onClick={() => setOpen((v) => !v)}
-      >
-        <span aria-hidden="true">{open ? "✕" : "☰"}</span>
-        {fr ? (open ? "Fermer" : "Menu") : (open ? "Close" : "Menu")}
-      </button>
+        <div className="masthead-utility">
+          <Link className="utility-link" href="/admission#resultats">{t.nav.results}</Link>
+          <form
+            className="header-search"
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const q = query.trim();
+              if (q) {
+                router.push(`/recherche?q=${encodeURIComponent(q)}`);
+                setOpen(false);
+              }
+            }}
+          >
+            <label className="sr-only" htmlFor="site-search">{fr ? "Rechercher sur le site" : "Search the site"}</label>
+            <input
+              id="site-search"
+              name="q"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={fr ? "Rechercher..." : "Search..."}
+            />
+            <button type="submit" className="search-btn" aria-label={fr ? "Lancer la recherche" : "Search"}>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8"/><path d="M20 20l-3.5-3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
+            </button>
+          </form>
+
+          <label className="lang-switch">
+            <span className="sr-only">{t.common.language}</span>
+            <select value={locale} onChange={(e) => setLocale(e.target.value as "fr" | "en")} aria-label={t.common.language}>
+              <option value="fr">FR</option>
+              <option value="en">EN</option>
+            </select>
+          </label>
+
+          <Link className="button button-primary header-cta" href="/connexion" onClick={() => setOpen(false)}>
+            {t.nav.login}
+          </Link>
+
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={open}
+            aria-controls="main-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span aria-hidden="true">{open ? "✕" : "☰"}</span>
+            {open ? t.nav.close : t.nav.menu}
+          </button>
+        </div>
+      </div>
 
       <nav aria-label={fr ? "Navigation principale" : "Main navigation"} className={`main-nav${open ? " is-open" : ""}`} id="main-nav">
         {navItems(t).map((item) => (
@@ -81,46 +124,6 @@ function SiteHeaderInner() {
           </Link>
         ))}
       </nav>
-
-      <div className="header-actions">
-        <form
-          className="header-search"
-          role="search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const q = query.trim();
-            if (q) {
-              router.push(`/recherche?q=${encodeURIComponent(q)}`);
-              setOpen(false);
-            }
-          }}
-        >
-          <label className="sr-only" htmlFor="site-search">{fr ? "Rechercher sur le site" : "Search the site"}</label>
-          <input
-            id="site-search"
-            name="q"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={fr ? "Rechercher..." : "Search..."}
-          />
-          <button type="submit" className="button button-outline" style={{ minHeight: 44, padding: "0 14px" }}>
-            {fr ? "Rechercher" : "Search"}
-          </button>
-        </form>
-
-        <label className="lang-switch">
-          <span className="sr-only">{t.common.language}</span>
-          <select value={locale} onChange={(e) => setLocale(e.target.value as "fr" | "en")} aria-label={t.common.language}>
-            <option value="fr">FR</option>
-            <option value="en">EN</option>
-          </select>
-        </label>
-
-        <Link className="button button-primary" href="/connexion" onClick={() => setOpen(false)} style={{ minHeight: 44 }}>
-          {t.nav.login}
-        </Link>
-      </div>
     </header>
   );
 }

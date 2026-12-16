@@ -30,7 +30,7 @@ export function SpaceShell({
 
   return (
     <>
-      <header className="site-header">
+      <header className="site-header site-header-simple">
         <Link className="brand" href="/">
           <span aria-hidden="true" className="brand-mark">I</span>
           <span><strong>{t.brand}</strong><small>{title}</small></span>

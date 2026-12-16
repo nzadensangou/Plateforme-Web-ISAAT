@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -8,6 +9,7 @@ import { useI18n } from "@/components/language-provider";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ph } from "@/lib/placeholders";
 
 export default function RecherchePage() {
   return (
@@ -42,13 +44,18 @@ function SearchContent() {
     <>
       <SiteHeader />
       <main id="contenu">
-        <div className="page-hero">
+        <section className="page-hero-visual" style={{ minHeight: 300 }}>
+          <div className="hero-media" aria-hidden="true">
+            <Image src={ph.library} alt="" fill priority sizes="100vw" />
+            <div className="hero-scrim" />
+          </div>
           <div className="page-hero-inner">
+            <Breadcrumbs home={fr ? "Accueil" : "Home"} items={[{ label: fr ? "Recherche" : "Search" }]} />
             <p className="eyebrow">ISAAT</p>
             <h1>{fr ? "Recherche" : "Search"}</h1>
-            <p className="page-lead">{fr ? "Annonces, filières, FAQ, concours, pages et documents." : "Announcements, programs, FAQ, exam, pages and documents."}</p>
+            <p className="page-lead">{fr ? "Trouvez une filière, une annonce, un document ou une réponse." : "Find a program, announcement, document or answer."}</p>
           </div>
-        </div>
+        </section>
         <div className="page-shell">
           <form
             className="filter-bar"
@@ -60,7 +67,7 @@ function SearchContent() {
           >
             <label className="field">
               <span>{fr ? "Votre recherche" : "Your search"}</span>
-              <input value={query} onChange={(e) => setQuery(e.target.value)} type="search" placeholder={fr ? "Ex. génie informatique, concours, stage..." : "E.g. computer engineering, exam, internship..."} />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} type="search" placeholder={fr ? "Ex. génie, concours, stage..." : "E.g. engineering, exam, internship..."} />
             </label>
             <div>
               <button type="submit" className="button button-primary" style={{ marginTop: 22 }}>{fr ? "Rechercher" : "Search"}</button>
@@ -68,7 +75,7 @@ function SearchContent() {
           </form>
 
           {error && <div className="form-error" style={{ maxWidth: 860, marginTop: 16 }}>{fr ? "La recherche a échoué." : "Search failed."}</div>}
-          {!error && initial && visible.length === 0 && <div className="dash-card" style={{ maxWidth: 860, marginTop: 16 }}><p className="muted">{fr ? `Aucun résultat pour « ${initial} ».` : `No results for "${initial}".`}</p></div>}
+          {!error && initial && visible.length === 0 && <div className="empty-note" style={{ maxWidth: 860, marginTop: 16 }}><p className="muted">{fr ? `Aucun résultat pour « ${initial} ».` : `No results for "${initial}".`}</p></div>}
 
           <div style={{ display: "grid", gap: 12, maxWidth: 980, marginTop: 20 }}>
             {visible.map((r, index) => (

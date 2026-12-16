@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { useI18n } from "@/components/language-provider";
-import { Breadcrumbs } from "@/components/breadcrumbs";
 import { authApi } from "@/lib/api";
 import { roleHome, saveAuth } from "@/lib/auth";
 
