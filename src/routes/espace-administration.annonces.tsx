@@ -48,7 +48,7 @@ export const Route = createFileRoute("/espace-administration/annonces")({
     meta: [
       ...pageMeta(
         "Espace administration : gestion des annonces",
-        "Sending announcements and notifications to ISSAT students, teachers and staff.",
+        "Sending announcements and notifications to ISSAT students and administrative staff.",
       ),
       { name: "robots", content: "noindex" },
     ],
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/espace-administration/annonces")({
   component: AnnoncesPage,
 });
 
-const destinataires = ["Tous", "Étudiants", "Enseignants", "Administration"] as const;
+const destinataires = ["Tous", "Étudiants", "Administration"] as const;
 const canaux = ["Tous", "Email", "Notification in-app", "SMS"] as const;
 
 const MOCK_ANNONCES = [
@@ -71,18 +71,6 @@ const MOCK_ANNONCES = [
     dateEnvoi: "25/09/2027 09:00",
     lu: 756,
     total: 847,
-  },
-  {
-    id: "ANN002",
-    titre: "Réunion pédagogique - préparation rentrée",
-    contenu:
-      "Tous les enseignants sont convoqués pour la réunion de rentrée le 29 septembre à 10h en amphithéâtre Turing. Ordre du jour : nouveaux programmes, répartition des cours, projets transversaux.",
-    destinataire: "Enseignants",
-    canal: "Email",
-    statut: "Envoyé",
-    dateEnvoi: "20/09/2027 14:30",
-    lu: 38,
-    total: 42,
   },
   {
     id: "ANN003",
@@ -182,8 +170,6 @@ function AnnoncesPage() {
     switch (dest) {
       case "Étudiants":
         return <GraduationCap className="size-3" aria-hidden="true" />;
-      case "Enseignants":
-        return <Users className="size-3" aria-hidden="true" />;
       case "Administration":
         return <Briefcase className="size-3" aria-hidden="true" />;
       default:

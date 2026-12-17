@@ -25,7 +25,7 @@ export const Route = createFileRoute("/connexion")({
   head: () => ({
     meta: pageMeta(
       "Connexion — ISSAT",
-      "Access your student, teacher or admin space. Demo credentials provided.",
+      "Access your student or administration space. Demo credentials provided.",
     ),
   }),
   component: ConnexionPage,

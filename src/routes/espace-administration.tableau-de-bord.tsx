@@ -19,14 +19,7 @@ import { Logo } from "@/components/site/Logo";
 import { Container, DemoNotice } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  DEMO_ADMIN,
-  DEMO_STUDENT,
-  DEMO_TEACHER,
-  DEMO_GRADES,
-  PROGRAMMES,
-  NEWS,
-} from "@/data/content";
+import { DEMO_ADMIN, DEMO_STUDENT, DEMO_GRADES, PROGRAMMES, NEWS } from "@/data/content";
 import { DEMO_SESSION_KEY } from "@/lib/demo-auth";
 import { pageMeta } from "@/lib/seo";
 import { useLanguage } from "@/lib/language-context";
@@ -72,7 +65,6 @@ function DashboardPage() {
 
   // Stats
   const totalEtudiants = DEMO_ADMIN.statistiques.etudiantsInscrits;
-  const totalEnseignants = DEMO_ADMIN.statistiques.enseignants;
   const totalFormations = DEMO_ADMIN.statistiques.formations;
   const inscriptionsEnCours = DEMO_ADMIN.statistiques.inscriptionsEnCours;
 
@@ -104,12 +96,6 @@ function DashboardPage() {
       href: "/espace-administration/formations",
       icon: BookOpen,
       description: t("Modifier les programmes", "Edit programs"),
-    },
-    {
-      label: t("Enseignants", "Teachers"),
-      href: "/espace-administration/enseignants",
-      icon: GraduationCap,
-      description: t("Gérer le corps enseignant", "Manage teaching staff"),
     },
     {
       label: t("Paramètres", "Settings"),
@@ -174,7 +160,7 @@ function DashboardPage() {
           <h2 id="stats-title" className="sr-only">
             {t("Statistiques clés", "Key statistics")}
           </h2>
-          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className={statCardClass}>
               <dt className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Users aria-hidden="true" className="size-4 text-brand-ink" />{" "}
@@ -186,16 +172,6 @@ function DashboardPage() {
               <dd className="mt-1 flex items-center gap-1 text-sm text-green-600">
                 <TrendingUp className="size-3" aria-hidden="true" />{" "}
                 {t("+12% vs 2025", "+12% vs 2025")}
-              </dd>
-            </div>
-            <div className={statCardClass}>
-              <dt className="flex items-center gap-2 text-sm text-muted-foreground">
-                <GraduationCap aria-hidden="true" className="size-4 text-brand-ink" />{" "}
-                {t("Enseignants", "Teachers")}
-              </dt>
-              <dd className="mt-2 font-display text-3xl font-medium">{totalEnseignants}</dd>
-              <dd className="mt-1 text-sm text-muted-foreground">
-                {t("Dont 8 vacataires", "Including 8 adjuncts")}
               </dd>
             </div>
             <div className={statCardClass}>

@@ -25,7 +25,6 @@ import { Route as EspaceAdministrationIndexRouteImport } from './routes/espace-a
 import { Route as EspaceAdministrationActualitesRouteImport } from './routes/espace-administration.actualites'
 import { Route as EspaceAdministrationAnnoncesRouteImport } from './routes/espace-administration.annonces'
 import { Route as EspaceAdministrationComptesRouteImport } from './routes/espace-administration.comptes'
-import { Route as EspaceAdministrationEnseignantsRouteImport } from './routes/espace-administration.enseignants'
 import { Route as EspaceAdministrationEtudiantsRouteImport } from './routes/espace-administration.etudiants'
 import { Route as EspaceAdministrationFormationsRouteImport } from './routes/espace-administration.formations'
 import { Route as EspaceAdministrationTableauDeBordRouteImport } from './routes/espace-administration.tableau-de-bord'
@@ -118,12 +117,6 @@ const EspaceAdministrationComptesRoute =
     path: '/espace-administration/comptes',
     getParentRoute: () => rootRouteImport,
   } as any)
-const EspaceAdministrationEnseignantsRoute =
-  EspaceAdministrationEnseignantsRouteImport.update({
-    id: '/espace-administration/enseignants',
-    path: '/espace-administration/enseignants',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const EspaceAdministrationEtudiantsRoute =
   EspaceAdministrationEtudiantsRouteImport.update({
     id: '/espace-administration/etudiants',
@@ -179,7 +172,6 @@ export interface FileRoutesByFullPath {
   '/espace-administration/actualites': typeof EspaceAdministrationActualitesRoute
   '/espace-administration/annonces': typeof EspaceAdministrationAnnoncesRoute
   '/espace-administration/comptes': typeof EspaceAdministrationComptesRoute
-  '/espace-administration/enseignants': typeof EspaceAdministrationEnseignantsRoute
   '/espace-administration/etudiants': typeof EspaceAdministrationEtudiantsRoute
   '/espace-administration/formations': typeof EspaceAdministrationFormationsRoute
   '/espace-administration/tableau-de-bord': typeof EspaceAdministrationTableauDeBordRoute
@@ -205,7 +197,6 @@ export interface FileRoutesByTo {
   '/espace-administration/actualites': typeof EspaceAdministrationActualitesRoute
   '/espace-administration/annonces': typeof EspaceAdministrationAnnoncesRoute
   '/espace-administration/comptes': typeof EspaceAdministrationComptesRoute
-  '/espace-administration/enseignants': typeof EspaceAdministrationEnseignantsRoute
   '/espace-administration/etudiants': typeof EspaceAdministrationEtudiantsRoute
   '/espace-administration/formations': typeof EspaceAdministrationFormationsRoute
   '/espace-administration/tableau-de-bord': typeof EspaceAdministrationTableauDeBordRoute
@@ -232,7 +223,6 @@ export interface FileRoutesById {
   '/espace-administration/actualites': typeof EspaceAdministrationActualitesRoute
   '/espace-administration/annonces': typeof EspaceAdministrationAnnoncesRoute
   '/espace-administration/comptes': typeof EspaceAdministrationComptesRoute
-  '/espace-administration/enseignants': typeof EspaceAdministrationEnseignantsRoute
   '/espace-administration/etudiants': typeof EspaceAdministrationEtudiantsRoute
   '/espace-administration/formations': typeof EspaceAdministrationFormationsRoute
   '/espace-administration/tableau-de-bord': typeof EspaceAdministrationTableauDeBordRoute
@@ -260,7 +250,6 @@ export interface FileRouteTypes {
     | '/espace-administration/actualites'
     | '/espace-administration/annonces'
     | '/espace-administration/comptes'
-    | '/espace-administration/enseignants'
     | '/espace-administration/etudiants'
     | '/espace-administration/formations'
     | '/espace-administration/tableau-de-bord'
@@ -286,7 +275,6 @@ export interface FileRouteTypes {
     | '/espace-administration/actualites'
     | '/espace-administration/annonces'
     | '/espace-administration/comptes'
-    | '/espace-administration/enseignants'
     | '/espace-administration/etudiants'
     | '/espace-administration/formations'
     | '/espace-administration/tableau-de-bord'
@@ -312,7 +300,6 @@ export interface FileRouteTypes {
     | '/espace-administration/actualites'
     | '/espace-administration/annonces'
     | '/espace-administration/comptes'
-    | '/espace-administration/enseignants'
     | '/espace-administration/etudiants'
     | '/espace-administration/formations'
     | '/espace-administration/tableau-de-bord'
@@ -339,7 +326,6 @@ export interface RootRouteChildren {
   EspaceAdministrationActualitesRoute: typeof EspaceAdministrationActualitesRoute
   EspaceAdministrationAnnoncesRoute: typeof EspaceAdministrationAnnoncesRoute
   EspaceAdministrationComptesRoute: typeof EspaceAdministrationComptesRoute
-  EspaceAdministrationEnseignantsRoute: typeof EspaceAdministrationEnseignantsRoute
   EspaceAdministrationEtudiantsRoute: typeof EspaceAdministrationEtudiantsRoute
   EspaceAdministrationFormationsRoute: typeof EspaceAdministrationFormationsRoute
   EspaceAdministrationTableauDeBordRoute: typeof EspaceAdministrationTableauDeBordRoute
@@ -465,13 +451,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EspaceAdministrationComptesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/espace-administration/enseignants': {
-      id: '/espace-administration/enseignants'
-      path: '/espace-administration/enseignants'
-      fullPath: '/espace-administration/enseignants'
-      preLoaderRoute: typeof EspaceAdministrationEnseignantsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/espace-administration/etudiants': {
       id: '/espace-administration/etudiants'
       path: '/espace-administration/etudiants'
@@ -539,7 +518,6 @@ const rootRouteChildren: RootRouteChildren = {
   EspaceAdministrationActualitesRoute: EspaceAdministrationActualitesRoute,
   EspaceAdministrationAnnoncesRoute: EspaceAdministrationAnnoncesRoute,
   EspaceAdministrationComptesRoute: EspaceAdministrationComptesRoute,
-  EspaceAdministrationEnseignantsRoute: EspaceAdministrationEnseignantsRoute,
   EspaceAdministrationEtudiantsRoute: EspaceAdministrationEtudiantsRoute,
   EspaceAdministrationFormationsRoute: EspaceAdministrationFormationsRoute,
   EspaceAdministrationTableauDeBordRoute:

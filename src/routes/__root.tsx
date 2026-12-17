@@ -139,9 +139,7 @@ function RootComponent() {
   // Les espaces privés sont des interfaces distinctes : ils n'affichent pas l'en-tête ni le pied du site vitrine.
   const isPrivateSpace = useLocation({
     select: (l) =>
-      l.pathname.startsWith("/espace-etudiant") ||
-      l.pathname.startsWith("/espace-enseignant") ||
-      l.pathname.startsWith("/espace-administration"),
+      l.pathname.startsWith("/espace-etudiant") || l.pathname.startsWith("/espace-administration"),
   });
 
   return (

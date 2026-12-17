@@ -113,8 +113,8 @@ function EcolePage() {
             <img
               src={pedagogieImg}
               alt={t(
-                "Une enseignante présente un schéma à un amphithéâtre d'étudiants attentifs.",
-                "A teacher presents a diagram to an amphitheater of attentive students.",
+                "Un schéma de données est présenté à un amphithéâtre d'étudiants attentifs.",
+                "A data diagram is presented to an attentive amphitheater of students.",
               )}
               loading="lazy"
               width={1200}

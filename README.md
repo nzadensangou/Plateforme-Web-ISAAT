@@ -4,7 +4,7 @@ Plateforme institutionnelle pour l'ISSAT (Cameroun), construite avec TanStack St
 
 ## Description
 
-Ce projet transforme l'ancien prototype « École M Science Pathways » en une plateforme complète pour l'Institut Supérieur des Sciences Appliquées et de Technologie (ISSAT), établissement d'enseignement supérieur au Cameroun.
+Ce projet est une plateforme institutionnelle pour l'Institut Supérieur des Sciences Appliquées et de Technologie (ISSAT), établissement d'enseignement supérieur au Cameroun.
 
 ### Structure du projet
 
@@ -32,7 +32,6 @@ Ce projet transforme l'ancien prototype « École M Science Pathways » en une p
 - `/espace-administration` — Page de redirection vers la connexion
 - `/espace-administration/tableau-de-bord` — Dashboard admin (KPIs, alertes, actions rapides)
 - `/espace-administration/etudiants` — Gestion des étudiants (filtres, tableau, actions)
-- `/espace-administration/enseignants` — Gestion des enseignants (filtres, matières, charge horaire)
 - `/espace-administration/formations` — Gestion des programmes (niveaux, cours, débouchés)
 - `/espace-administration/actualites` — Gestion des actualités (workflow publication)
 - `/espace-administration/annonces` — Envoi d'annonces multi-canaux (email, notification, SMS)
@@ -40,15 +39,12 @@ Ce projet transforme l'ancien prototype « École M Science Pathways » en une p
 
 ### Authentification (démo)
 
-La connexion utilise `sessionStorage` sans backend réel. Trois comptes démo sont disponibles :
+La connexion utilise `sessionStorage` sans backend réel. Deux comptes démo sont disponibles :
 
-| Rôle           | Email                 | Mot de passe | Redirection                              |
-| -------------- | --------------------- | ------------ | ---------------------------------------- |
-| Étudiant       | `etudiant@issat.cm`   | `demo123`    | `/espace-etudiant/tableau-de-bord`       |
-| Enseignant     | `enseignant@issat.cm` | `demo123`    | `/espace-administration/tableau-de-bord` |
-| Administration | `admin@issat.cm`      | `demo123`    | `/espace-administration/tableau-de-bord` |
-
-> **Note** : Le rôle "Enseignant" redirige vers l'espace administration car le personnel administratif gère la saisie des notes.
+| Rôle           | Email               | Mot de passe | Redirection                              |
+| -------------- | ------------------- | ------------ | ---------------------------------------- |
+| Étudiant       | `etudiant@issat.cm` | `demo123`    | `/espace-etudiant/tableau-de-bord`       |
+| Administration | `admin@issat.cm`    | `demo123`    | `/espace-administration/tableau-de-bord` |
 
 ### Contenu
 
@@ -120,7 +116,6 @@ src/
 │   ├── espace-administration.index.tsx      # Redirection admin
 │   ├── espace-administration.tableau-de-bord.tsx  # Dashboard admin
 │   ├── espace-administration.etudiants.tsx       # Gestion étudiants
-│   ├── espace-administration.enseignants.tsx     # Gestion enseignants
 │   ├── espace-administration.formations.tsx      # Gestion formations
 │   ├── espace-administration.actualites.tsx      # Gestion actualités
 │   ├── espace-administration.annonces.tsx        # Gestion annonces

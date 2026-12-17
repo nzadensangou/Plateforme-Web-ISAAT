@@ -90,7 +90,7 @@ const MOCK_ACTUALITES = [
     excerpt: "Présentation des travaux récents sur l'explicabilité des modèles.",
     image: "/assets/recherche.jpg",
     imageAlt: "Chercheur présentant des résultats.",
-    body: ["Ouvert aux étudiants de master et aux enseignants.", "Inscription recommandée."],
+    body: ["Ouvert aux étudiants de master et aux chercheurs.", "Inscription recommandée."],
     statut: "Publié" as const,
     auteur: "Laboratoire L2D",
     dateCreation: "2027-01-25",

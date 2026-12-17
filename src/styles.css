@@ -86,7 +86,7 @@
 
 :root {
   --radius: 0.25rem;
-  /* Papier ivoire + encre minuit + lumière ambre : identité École M */
+  /* Papier ivoire + encre minuit + lumière ambre : identité ISSAT */
   --background: oklch(0.985 0.006 85);
   --foreground: oklch(0.21 0.045 262);
   --card: oklch(1 0 0);

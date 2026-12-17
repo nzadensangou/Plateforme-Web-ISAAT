@@ -374,8 +374,8 @@ function CaracteristiquesPage() {
             <li className="flex items-start gap-3">
               <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 bg-brand rounded-full" />
               {t(
-                "Espace administration : tableau de bord, gestion étudiants, enseignants, formations, actualités, annonces, comptes (données fictives)",
-                "Admin space: dashboard, student management, teachers, programs, news, announcements, accounts (fictional data)",
+                "Espace administration : tableau de bord, gestion des étudiants, formations, actualités, annonces et comptes (données fictives)",
+                "Admin space: dashboard, student, program, news, announcement and account management (fictional data)",
               )}
             </li>
           </ul>
@@ -450,15 +450,6 @@ function CaracteristiquesPage() {
               </dd>
             </div>
             <div>
-              <dt className="font-semibold">{t("Enseignant", "Teacher")}</dt>
-              <dd className="mt-2 text-muted-foreground">
-                {t(
-                  "Prévu dans l'architecture (rôle non encore implémenté dans l'authentification de démo). L'espace enseignant n'est pas accessible dans le prototype actuel.",
-                  "Planned in the architecture (role not yet implemented in demo authentication). The teacher space is not accessible in the current prototype.",
-                )}
-              </dd>
-            </div>
-            <div>
               <dt className="font-semibold">{t("Administration", "Administration")}</dt>
               <dd className="mt-2 text-muted-foreground">
                 {t("Accès :", "Access:")}{" "}
@@ -474,8 +465,8 @@ function CaracteristiquesPage() {
                 <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">demo-admin</code>
                 <br />
                 {t(
-                  "Fonctionnalités : tableau de bord, gestion étudiants, enseignants, formations, actualités, annonces, comptes (données fictives)",
-                  "Features: dashboard, student management, teachers, programs, news, announcements, accounts (fictional data)",
+                  "Fonctionnalités : tableau de bord, gestion des étudiants, formations, actualités, annonces et comptes (données fictives)",
+                  "Features: dashboard, student, program, news, announcement and account management (fictional data)",
                 )}
               </dd>
             </div>
@@ -489,8 +480,8 @@ function CaracteristiquesPage() {
             {t(") et des permissions propres à chaque rôle. ", ") and role-specific permissions. ")}
             <strong>{t("État actuel :", "Current state:")}</strong>{" "}
             {t(
-              "seuls les rôles « étudiant » et « administration » sont fonctionnels dans la démo ; le rôle « enseignant » est prévu mais non implémenté.",
-              'only the "student" and "administration" roles are functional in the demo; the "teacher" role is planned but not implemented.',
+              "les rôles « étudiant » et « administration » sont fonctionnels dans la démo.",
+              'the "student" and "administration" roles are available in the demo.',
             )}
           </p>
 

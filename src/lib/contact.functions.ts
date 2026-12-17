@@ -25,7 +25,7 @@ export const submitContact = createServerFn({ method: "POST" })
     const apiKey = process.env["LOVABLE_API_KEY"];
     await notifyOwner(
       {
-        subject: "Nouveau message depuis le formulaire de contact École M",
+        subject: "Nouveau message depuis le formulaire de contact ISSAT",
         text: [
           `Nom : ${data.fullName}`,
           `E-mail : ${data.email}`,
