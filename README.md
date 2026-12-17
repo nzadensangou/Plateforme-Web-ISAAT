@@ -1,137 +1,147 @@
-# Plateforme-Web-ISAAT
+# ISSAT — Institut Supérieur des Sciences Appliquées et de Technologie
 
-Plateforme web unifiée et bilingue pour une école supérieure : une vitrine publique pour informer, et un espace sécurisé où l'étudiant consulte son emploi du temps et ses notes.
+Plateforme institutionnelle pour l'ISSAT (Cameroun), construite avec TanStack Start (React 19 + SSR), TanStack Router, TanStack Query, Tailwind CSS v4 et shadcn/ui.
 
-Projet de l'unité d'enseignement **IHM** — École Nationale Supérieure Polytechnique de Yaoundé, département de génie informatique, 4GI, groupe 5.
-Maître d'ouvrage : **Pr. BATCHAKUI** — année académique 2026 / 2027.
+## Description
 
-## Contexte
+Ce projet transforme l'ancien prototype « École M Science Pathways » en une plateforme complète pour l'Institut Supérieur des Sciences Appliquées et de Technologie (ISSAT), établissement d'enseignement supérieur au Cameroun.
 
-Au Cameroun, les informations sur les écoles supérieures (concours, filières, frais) sont souvent dispersées, tardives ou enfermées dans des PDF lourds. Dans l'établissement, les emplois du temps et les notes passent par des canaux éparpillés.
+### Structure du projet
 
-La plateforme répond à trois besoins :
+**Site vitrine public (10 pages) :**
 
-- centraliser l'information ;
-- valoriser l'offre de formation et rendre les conditions d'admission compréhensibles ;
-- donner à chaque étudiant un accès simple à son emploi du temps et à ses notes.
+- `/` — Accueil avec hero, formations en vedette, actualités, témoignages, CTA
+- `/ecole` — Présentation de l'institut (vision, mission, valeurs, approche pédagogique, chiffres clés)
+- `/formations` — Catalogue des filières (Data Science, Cybersécurité, IA, Génie Logiciel, etc.)
+- `/formations/:slug` — Détail d'une filière (niveaux, enseignements, débouchés, admission)
+- `/admissions` — Procédure, calendrier, conditions, FAQ, formulaire de pré-inscription
+- `/actualites` — Liste des actualités et événements
+- `/actualites/:slug` — Détail d'une actualité/événement
+- `/vie-etudiante` — Campus, associations, services, logement, restauration, santé
+- `/recherche` — Recherche et innovation (laboratoires, projets, publications, partenariats)
+- `/contact` — Coordonnées, formulaire de contact, plan d'accès
 
-## Profils et fonctionnalités
+**Espace étudiant (authentifié) :**
 
-Le site est une **vitrine** : il informe, il ne gère pas la scolarité. Il comporte trois profils.
+- `/espace-etudiant` — Page de redirection vers la connexion
+- `/connexion` — Page de connexion centralisée avec comptes démo
+- `/espace-etudiant/tableau-de-bord` — Dashboard étudiant (emploi du temps, notes, documents, actualités)
 
-| Profil | Accès | Fonctionnalités |
-|---|---|---|
-| Visiteurs, parents, futurs bacheliers | Libre | Présentation de l'école, formations par département, conditions d'admission et frais, informations pour s'inscrire, publications (actualités, communiqués, événements, offres, informations), FAQ, recherche, choix de la langue |
-| Étudiants | Connecté (compte propre au site) | Consultation de ses notes, emploi du temps de sa formation (PDF), changement du mot de passe, et tout ce que font les visiteurs |
-| Administration | Connecté, un seul rôle administrateur | Gestion des publications (brouillon ou publié), de la FAQ, des départements et formations, des comptes étudiants, mise à jour du PDF d'emploi du temps de chaque formation, et tout ce que font les visiteurs |
+**Espace administration (authentifié) :**
 
-Précisions :
+- `/espace-administration` — Page de redirection vers la connexion
+- `/espace-administration/tableau-de-bord` — Dashboard admin (KPIs, alertes, actions rapides)
+- `/espace-administration/etudiants` — Gestion des étudiants (filtres, tableau, actions)
+- `/espace-administration/enseignants` — Gestion des enseignants (filtres, matières, charge horaire)
+- `/espace-administration/formations` — Gestion des programmes (niveaux, cours, débouchés)
+- `/espace-administration/actualites` — Gestion des actualités (workflow publication)
+- `/espace-administration/annonces` — Envoi d'annonces multi-canaux (email, notification, SMS)
+- `/espace-administration/comptes` — Gestion des comptes utilisateurs (rôles, statuts, réinitialisation)
 
-- **Notes :** elles viennent d'un autre système. Le site ne les stocke pas : il interroge ce système avec le matricule de l'étudiant et affiche le résultat. Personne ne saisit ni ne valide de note sur le site.
-- **Publications :** une seule notion, distinguée par un champ `type` (actualité, communiqué, événement, offre, information). L'administrateur choisit le type pour séparer les rubriques.
-- **Inscription :** le site donne les informations pour s'inscrire. Il n'inscrit ni ne préinscrit personne.
-- **Comptes :** seuls les étudiants et l'administration ont un compte. L'administrateur crée les comptes étudiants, il n'y a pas d'auto-inscription. Les enseignants, les alumni et les entreprises n'en ont pas.
+### Authentification (démo)
 
-## Modèle métier
+La connexion utilise `sessionStorage` sans backend réel. Trois comptes démo sont disponibles :
 
-Le diagramme de classes est dans `diagrammes/classe_metier/`. Il compte 8 classes :
+| Rôle           | Email                 | Mot de passe | Redirection                              |
+| -------------- | --------------------- | ------------ | ---------------------------------------- |
+| Étudiant       | `etudiant@issat.cm`   | `demo123`    | `/espace-etudiant/tableau-de-bord`       |
+| Enseignant     | `enseignant@issat.cm` | `demo123`    | `/espace-administration/tableau-de-bord` |
+| Administration | `admin@issat.cm`      | `demo123`    | `/espace-administration/tableau-de-bord` |
 
-| Classe | Rôle |
-|---|---|
-| `Utilisateur` (abstraite) | Compte : nom, prénom, email, mot de passe haché, langue préférée, actif |
-| `Etudiant` | Utilisateur identifié par son matricule, inscrit à une formation |
-| `Administrateur` | Utilisateur qui publie et met à jour les contenus |
-| `Departement` | Regroupe des formations |
-| `Formation` | Fiche : niveau, durée, langue, programme, conditions d'admission, frais |
-| `EmploiDuTemps` | PDF de la formation et sa date de mise à jour |
-| `Publication` | Contenu publié : titre, contenu, date, type, état |
-| `FAQ` | Question, réponse, thème |
+> **Note** : Le rôle "Enseignant" redirige vers l'espace administration car le personnel administratif gère la saisie des notes.
 
-L'établissement étant unique, ses informations (nom, adresse, contacts) sont dans un fichier de configuration modifié par l'équipe, et non une classe.
+### Contenu
 
-Les 18 cas d'utilisation sont recensés dans `diagrammes/cas_dutilisation/liste-des-cas-d-utilisation.md` et dessinés dans `diagrammes/cas_dutilisation/diagramme_cas_dutilisation.drawio.svg`.
+Tout le contenu est **provisoire et fictif**, clairement identifié comme tel via des bannières « Données provisoires » sur chaque page. Les coordonnées, chiffres, témoignages, actualités et programmes sont des exemples pour la démonstration.
 
-## Technologies
+## Stack technique
 
-| Besoin | Outil |
-|---|---|
-| Front-end | React, TypeScript, Vite, Tailwind CSS |
-| Back-end (API) | Spring Boot |
-| Base de données | PostgreSQL, Flyway |
-| Authentification et rôles | Spring Security, JWT |
-| Conteneurs | Docker, Docker Compose |
-| Intégration et déploiement | à confirmer (GitLab CI/CD ou GitHub Actions) |
-| Conception | Figma, draw.io |
-| Vérification | Vitest, JUnit, Playwright, Lighthouse, WAVE |
+- **Framework** : TanStack Start (React 19 + SSR)
+- **Routing** : TanStack Router (file-based, type-safe)
+- **État serveur** : TanStack Query
+- **Styling** : Tailwind CSS v4 + shadcn/ui (Radix UI primitives)
+- **Validation** : Zod
+- **Langage** : TypeScript
+- **Build** : Vite
+- **Qualité** : ESLint + Prettier
 
-## Exigences de qualité
+## Développement local
 
-- **Rapidité :** pages de moins de 1,5 Mo, ouvertes en moins de 3 secondes en 3G.
-- **Mobile d'abord :** conception pensée pour le téléphone, Android en priorité.
-- **Ergonomie :** tâches principales en 3 clics au plus.
-- **Accessibilité :** WCAG 2.2 niveau AA.
-- **Sécurité :** HTTPS, mots de passe protégés, accès limités selon le rôle.
-- **Notes :** affichées uniquement à l'étudiant concerné, jamais conservées par le site.
-- **Conservation des données :** sauvegarde quotidienne selon la règle 3-2-1, remise en service en moins de 4 heures.
-- **Disponibilité :** 99 % visée.
-
-## Hors périmètre de la version 1
-
-Paiement en ligne, application mobile native, visioconférence et plateforme de cours complète. Les assistants ACNO-Public et ACNO-Interne sont prévus pour la V2.
-
-Écartés du site, car il ne fait que présenter et consulter :
-
-- saisie et validation des notes (elles viennent d'un autre système, interrogé en lecture seule) ;
-- préinscription et inscription en ligne ;
-- formulaire de contact avec suivi des requêtes ;
-- newsletter ;
-- annuaire des alumni et témoignages ;
-- page des entreprises partenaires et leur espace ;
-- laboratoires de recherche ;
-- bibliothèque de documents téléchargeables ;
-- comptes pour les enseignants, les alumni et les entreprises.
-
-## Organisation du dépôt
-
-```text
-├── .agents/    historique des décisions et des interventions des agents
-├── diagrammes/ classes métier, cas d'utilisation, séquences, états-transitions
-├── docs/       cahier des charges, UML, base de données, maquettes, API, tests, rapports
-├── frontend/   application React
-├── backend/    API Spring Boot
-├── infra/      Nginx, scripts de sauvegarde
-└── tests/      tests de charge
+```bash
+# Prérequis : Node.js 20+ (via nvm recommandé)
+git clone <this-repository-url>
+cd issat-platform
+npm install
+npm run dev
 ```
 
-> Le projet est en phase de mise en place : le code n'est pas encore écrit.
+Le serveur de développement démarre sur `http://localhost:3000`.
 
-## Planning
+### Scripts disponibles
 
-| Phase | Dates |
-|---|---|
-| Cahier des charges | 04/12 – 06/12/2026 |
-| Analyse et modélisation UML | 07/12 – 10/12/2026 |
-| Base de données et maquettes | 11/12 – 14/12/2026 |
-| Mise en place de l'environnement | 15/12 – 16/12/2026 |
-| Authentification et rôles | 17/12 – 20/12/2026 |
-| Module visiteur | 21/12 – 23/12/2026 |
-| Module étudiant | 24/12 – 28/12/2026 |
-| Module administrateur | 29/12 – 31/12/2026 |
-| Tests | 01/01 – 02/01/2027 |
-| Corrections et remise | 03/01/2027 |
+```bash
+npm run dev        # Serveur de développement (SSR)
+npm run build      # Build de production
+npm run start      # Prévisualisation du build de production
+npm run lint       # ESLint
+npm run format     # Prettier (formatage)
+npm run typecheck  # Vérification TypeScript
+```
 
-## Équipe (groupe 5)
+## Architecture des dossiers
 
-1. TCHOULI DAGWO Allan Dolcy — chef de groupe
-2. MVOGO EKAM Paul Salomon
-3. KONGNI TCHINDA Jude Roland
-4. KENGUE JIOTSOP Abel Tite
-5. TCHASSEM KAMWA Randy Aaron
-6. DJOKAM MFOMO Charles
-7. TECLE Victoire Ngog Franck
-8. KOTCHAP TINGA Blessing
-9. FONKEU SADEU Wilfried
-10. TONLEU TSAFACK Etienne Cesar
-11. NGUELE André Jonathan
-12. NSANGOU NZADE Christian
-13. TAZI TCHOFFO Dimitri Joel
+```
+src/
+├── components/
+│   ├── site/           # Composants du site (Header, Footer, Logo, primitives, cards)
+│   └── ui/             # Composants shadcn/ui (Button, Input, Dialog, etc.)
+├── data/
+│   └── content.ts      # Contenu centralisé (SCHOOL, NEWS, PROGRAMMES, TESTIMONIALS, etc.)
+├── integrations/
+│   └── supabase/       # Configuration Supabase (auth, client, types) - non utilisé en démo
+├── lib/
+│   ├── demo-auth.ts    # Authentification démo (sessionStorage)
+│   └── seo.ts          # Utilitaires SEO (pageMeta)
+├── routes/             # Routes TanStack Router (file-based)
+│   ├── __root.tsx      # Layout racine + SEO global + détection espaces privés
+│   ├── index.tsx       # Accueil
+│   ├── ecole.tsx       # Présentation institut
+│   ├── formations.index.tsx      # Catalogue formations
+│   ├── formations.$slug.tsx      # Détail formation
+│   ├── admissions.tsx  # Admissions
+│   ├── actualites.index.tsx      # Liste actualités
+│   ├── actualites.$slug.tsx      # Détail actualité
+│   ├── vie-etudiante.tsx         # Vie étudiante
+│   ├── recherche.tsx   # Recherche/innovation
+│   ├── contact.tsx     # Contact
+│   ├── connexion.tsx   # Connexion centralisée
+│   ├── espace-etudiant.index.tsx      # Redirection étudiant
+│   ├── espace-etudiant.tableau-de-bord.tsx  # Dashboard étudiant
+│   ├── espace-administration.index.tsx      # Redirection admin
+│   ├── espace-administration.tableau-de-bord.tsx  # Dashboard admin
+│   ├── espace-administration.etudiants.tsx       # Gestion étudiants
+│   ├── espace-administration.enseignants.tsx     # Gestion enseignants
+│   ├── espace-administration.formations.tsx      # Gestion formations
+│   ├── espace-administration.actualites.tsx      # Gestion actualités
+│   ├── espace-administration.annonces.tsx        # Gestion annonces
+│   └── espace-administration.comptes.tsx         # Gestion comptes
+└── routeTree.gen.ts    # Généré automatiquement par TanStack Router
+```
+
+## Footer & Réseaux sociaux
+
+Le footer inclut :
+
+- Copyright : « © 2025 ISSAT — Institut Supérieur des Sciences Appliquées et de Technologie. Tous droits réservés. »
+- Navigation « L'institut » (Accueil, École, Formations, Admissions, Vie étudiante, Recherche, Contact)
+- 3 placeholders réseaux sociaux (Facebook, WhatsApp, Instagram) avec `href="#"` et `aria-disabled="true"` (non cliquables en démo)
+
+## Déploiement
+
+Le projet est connecté à [Lovable](https://lovable.dev). Les commits poussés sur la branche `main` se synchronisent automatiquement avec l'éditeur Lovable.
+
+**⚠️ Important** : Ne pas réécrire l'historique git publié (pas de force push, rebase, amend ou squash sur des commits déjà pushés) car cela réécrirait l'historique côté Lovable et ferait perdre l'historique du projet à l'utilisateur.
+
+## Licence
+
+Projet de démonstration — contenu fictif à des fins de prototype uniquement.
