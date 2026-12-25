@@ -42,12 +42,12 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <Container className="flex h-[4.25rem] items-center justify-between gap-4 pl-2 sm:pl-4 lg:pl-6">
+      <Container className="flex min-h-[4.25rem] items-center justify-between gap-x-4 pl-2 sm:pl-4 lg:px-6 min-[1440px]:grid min-[1440px]:max-w-none min-[1440px]:grid-cols-[minmax(191px,1fr)_auto_minmax(310px,2fr)] min-[1440px]:gap-x-3">
         {/* Left: Logo */}
         <Link
           to="/"
           aria-label={t("ISSAT, retour à l'accueil", "ISSAT, back to home")}
-          className="shrink-0"
+          className="shrink-0 min-[1440px]:justify-self-start"
         >
           <Logo />
         </Link>
@@ -55,9 +55,9 @@ export function SiteHeader() {
         {/* Center: Navigation */}
         <nav
           aria-label={t("Navigation principale", "Main navigation")}
-          className="hidden lg:block flex-1 flex justify-center ml-12"
+          className="hidden shrink-0 min-[1440px]:flex"
         >
-          <ul className="flex items-center gap-5 xl:gap-8">
+          <ul className="flex items-center gap-5 min-[1440px]:gap-8">
             <li>
               <Link
                 to="/"
@@ -82,12 +82,12 @@ export function SiteHeader() {
         </nav>
 
         {/* Right: Actions - Desktop order: Search → FR/EN → Candidater → Se connecter */}
-        <div className="flex items-center gap-2 lg:gap-3 shrink-0">
+        <div className="flex shrink-0 items-center gap-2 min-[1440px]:justify-self-end min-[1440px]:gap-1.5">
           {/* Search (desktop) */}
           <Button
             variant="ghost"
             size="icon"
-            className="hidden size-11 lg:flex"
+            className="hidden size-8 min-[1440px]:flex"
             aria-label={t("Rechercher sur le site", "Search the site")}
             onClick={() => setSearchOpen(true)}
           >
@@ -97,7 +97,7 @@ export function SiteHeader() {
           {/* Language Selector */}
           <Select value={language} onValueChange={setLanguage}>
             <SelectTrigger
-              className="h-10 w-auto min-w-[72px] bg-transparent border-border/50 hover:border-border px-2"
+              className="h-10 w-auto min-w-[72px] bg-transparent border-border/50 hover:border-border px-2 min-[1440px]:min-w-14 min-[1440px]:gap-1"
               aria-label={t("Sélectionner la langue", "Select language")}
             >
               <SelectValue placeholder="FR" className="text-sm font-medium justify-center" />
@@ -109,14 +109,14 @@ export function SiteHeader() {
           </Select>
 
           {/* Candidater */}
-          <Button asChild variant="brand" className="hidden h-10 px-5 font-semibold sm:inline-flex">
+          <Button asChild variant="brand" className="hidden h-10 px-5 font-semibold sm:inline-flex min-[1440px]:px-3 min-[1440px]:text-xs">
             <Link to="/admissions">{t("Candidater", "Apply")}</Link>
           </Button>
 
           {/* Se connecter */}
           <Button
             variant="outline"
-            className="hidden h-10 gap-2 border-border px-3 lg:inline-flex"
+            className="hidden h-10 gap-2 border-border px-3 min-[1440px]:inline-flex min-[1440px]:gap-1.5 min-[1440px]:px-2 min-[1440px]:text-xs"
             asChild
           >
             <Link to="/connexion">
@@ -127,7 +127,7 @@ export function SiteHeader() {
           {/* Mobile Menu */}
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" className="h-10 gap-2 border-border px-3 lg:hidden">
+              <Button variant="outline" className="h-10 gap-2 border-border px-3 min-[1440px]:hidden">
                 <Menu aria-hidden="true" className="size-5" /> {t("Menu", "Menu")}
               </Button>
             </SheetTrigger>
@@ -184,7 +184,7 @@ export function SiteHeader() {
           <Button
             variant="ghost"
             size="icon"
-            className="size-11 lg:hidden"
+            className="size-11 min-[1440px]:hidden"
             aria-label={t("Rechercher sur le site", "Search the site")}
             onClick={() => setSearchOpen(true)}
           >

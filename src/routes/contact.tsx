@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { ContactForm } from "@/components/site/ContactForm";
 import { Container, DemoNotice, PageHero } from "@/components/site/primitives";
-import { SCHOOL } from "@/data/content";
+import { CONTACT, SCHOOL } from "@/data/content";
 import { pageMeta } from "@/lib/seo";
 import { useLanguage } from "@/lib/language-context";
 
@@ -69,21 +69,31 @@ function ContactPage() {
                 <Phone aria-hidden="true" className="mt-1 size-5 shrink-0 text-brand-ink" />
                 <div>
                   <p className="font-semibold">{t("Téléphone", "Phone")}</p>
-                  <a href={SCHOOL.phoneHref} className={linkClass}>
-                    {SCHOOL.phone}
-                  </a>
+                  {CONTACT.phone ? (
+                    <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} className={linkClass}>
+                      {CONTACT.phone}
+                    </a>
+                  ) : (
+                    <p className="text-muted-foreground italic">{t("À renseigner", "To be provided")}</p>
+                  )}
                 </div>
               </li>
               <li className="flex gap-4">
                 <Mail aria-hidden="true" className="mt-1 size-5 shrink-0 text-brand-ink" />
                 <div>
                   <p className="font-semibold">{t("E-mail", "E-mail")}</p>
-                  <a href={`mailto:${SCHOOL.email}`} className={`${linkClass} break-all`}>
-                    {SCHOOL.email}
-                  </a>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {t("Admissions :", "Admissions:")} {SCHOOL.admissionsEmail}
-                  </p>
+                  {CONTACT.email ? (
+                    <a href={`mailto:${CONTACT.email}`} className={`${linkClass} break-all`}>
+                      {CONTACT.email}
+                    </a>
+                  ) : (
+                    <p className="text-muted-foreground italic">{t("À renseigner", "To be provided")}</p>
+                  )}
+                  {CONTACT.admissionsEmail ? (
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {t("Admissions :", "Admissions:")} {CONTACT.admissionsEmail}
+                    </p>
+                  ) : null}
                 </div>
               </li>
               <li className="flex gap-4">
@@ -96,8 +106,8 @@ function ContactPage() {
             </ul>
             <DemoNotice className="mt-10">
               {t(
-                "Coordonnées fictives : l'adresse, le téléphone et les e-mails ne correspondent à aucun établissement réel.",
-                "Fictional contact details: the address, phone and emails do not correspond to any real institution.",
+                "Coordonnées officielles à renseigner par l'administration de l'ISSAT. En attendant, utilisez le formulaire de contact.",
+                "Official contact details to be provided by the ISSAT administration. Meanwhile, please use the contact form.",
               )}
             </DemoNotice>
           </aside>

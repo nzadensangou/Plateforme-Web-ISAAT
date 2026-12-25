@@ -43,7 +43,6 @@ function FormationsPage() {
 
   useEffect(() => {
     if (window.sessionStorage.getItem(DEMO_SESSION_KEY)) setReady(true);
-    else void navigate({ to: "/espace-administration", replace: true });
   }, [navigate]);
 
   if (!ready) {
@@ -60,25 +59,7 @@ function FormationsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-secondary">
-      <header className="border-b border-border bg-background">
-        <Container className="flex min-h-16 flex-wrap items-center justify-between gap-3 py-3">
-          <Link
-            to="/espace-administration/tableau-de-bord"
-            aria-label={t("Retour au tableau de bord", "Back to dashboard")}
-          >
-            <Logo />
-          </Link>
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:block text-sm font-medium">
-              {t("Administration · Formations", "Administration · Programs")}
-            </span>
-            <Button variant="outline" className="h-11 border-foreground/40" onClick={logout}>
-              <LogOut aria-hidden="true" /> {t("Se déconnecter", "Log out")}
-            </Button>
-          </div>
-        </Container>
-      </header>
+    <div className="bg-secondary">
 
       <Container className="py-10 lg:py-14">
         <DemoNotice>

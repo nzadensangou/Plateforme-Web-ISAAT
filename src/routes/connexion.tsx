@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
-import { Eye, EyeOff, LogIn, Lock, GraduationCap, Briefcase, User } from "lucide-react";
+import { BookOpen, Eye, EyeOff, LogIn, Lock, GraduationCap, Briefcase, User } from "lucide-react";
 import { useState, FormEvent } from "react";
 import { toast } from "sonner";
 
@@ -16,7 +16,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { DEMO_ACCOUNTS, DEMO_SESSION_KEY, checkDemoLogin, getRedirectPath } from "@/lib/demo-auth";
+import {
+  DEMO_ACCOUNTS,
+  DEMO_SESSION_KEY,
+  checkDemoLogin,
+  resolveDestination,
+} from "@/lib/demo-auth";
 import { pageMeta } from "@/lib/seo";
 import { useLanguage } from "@/lib/language-context";
 
@@ -24,8 +29,8 @@ export const Route = createFileRoute("/connexion")({
   validateSearch: z.object({ redirect: z.string().optional() }),
   head: () => ({
     meta: pageMeta(
-      "Connexion — ISSAT",
-      "Access your student or administration space. Demo credentials provided.",
+      "Connexion",
+      "Page de connexion commune aux espaces étudiant, enseignant et administration de l'ISSAT. Comptes de démonstration fournis.",
     ),
   }),
   component: ConnexionPage,
@@ -33,6 +38,7 @@ export const Route = createFileRoute("/connexion")({
 
 const roleIcons = {
   etudiant: GraduationCap,
+  enseignant: BookOpen,
   administration: Briefcase,
 };
 
@@ -52,6 +58,7 @@ function ConnexionPage() {
 
   const roleLabels = {
     etudiant: t("Étudiant", "Student"),
+    enseignant: t("Enseignant", "Teacher"),
     administration: t("Administration", "Administration"),
   };
 
@@ -60,9 +67,13 @@ function ConnexionPage() {
       "Emploi du temps, notes, documents, inscriptions",
       "Schedule, grades, documents, registrations",
     ),
+    enseignant: t(
+      "Enseignements, listes d'étudiants, saisie des notes, ressources",
+      "Courses, student lists, grade entry, resources",
+    ),
     administration: t(
-      "Gestion étudiants, formations, scolarité, notes",
-      "Student management, programs, academics, grades",
+      "Gestion des étudiants, enseignants, formations, admissions, actualités",
+      "Students, teachers, programs, admissions and news management",
     ),
   };
 
@@ -100,8 +111,7 @@ function ConnexionPage() {
       description: `${t("Connexion en tant que", "Logged in as")} ${roleLabels[account?.role ?? "etudiant"]}`,
     });
 
-    const destination =
-      redirect ?? (account ? getRedirectPath(account.role) : "/espace-etudiant/tableau-de-bord");
+    const destination = resolveDestination(account?.role ?? "etudiant", redirect);
     void navigate({ to: destination, replace: true });
   };
 
@@ -112,8 +122,8 @@ function ConnexionPage() {
         eyebrow={t("Espace personnel", "Personal space")}
         title={t("Accédez à votre espace ISSAT", "Access your ISSAT space")}
         lead={t(
-          "Étudiants et personnel administratif : connectez-vous pour accéder à vos services.",
-          "Students and administrative staff: log in to access your services.",
+          "Étudiants, enseignants et personnel administratif : un seul point d'entrée. Votre espace s'ouvre automatiquement selon votre compte.",
+          "Students, teachers and administrative staff: a single entry point. Your space opens automatically based on your account.",
         )}
       />
 
@@ -204,8 +214,8 @@ function ConnexionPage() {
 
             <DemoNotice className="mt-8">
               {t(
-                "Ces comptes sont fictifs et ne correspondent à aucune personne réelle. Ils servent uniquement à démontrer les fonctionnalités des deux espaces.",
-                "These accounts are fictional and do not correspond to any real person. They are only used to demonstrate the features of the two spaces.",
+                "Ces comptes sont fictifs et ne correspondent à aucune personne réelle. Ils servent uniquement à démontrer les fonctionnalités des espaces.",
+                "These accounts are fictional and do not correspond to any real person. They are only used to demonstrate the features of the spaces.",
               )}
             </DemoNotice>
           </div>
@@ -248,7 +258,7 @@ function ConnexionPage() {
                         id="identifiant"
                         type="email"
                         autoComplete="email"
-                        placeholder="votre.identifiant@issat.cm"
+                        placeholder="votre.identifiant@issat.example"
                         value={identifiant}
                         onChange={(e) => {
                           setIdentifiant(e.target.value);
@@ -375,8 +385,8 @@ function ConnexionPage() {
 
             <DemoNotice className="mt-6">
               {t(
-                "Espace de démonstration : aucune donnée réelle n'est stockée. La session expire à la fermeture du navigateur.",
-                "Demo space: no real data is stored. The session expires when the browser is closed.",
+                "Connexion de démonstration : il ne s'agit pas d'une authentification sécurisée et aucune donnée réelle n'est stockée. La session se termine à la fermeture de l'onglet.",
+                "Demo sign-in: this is not secure authentication and no real data is stored. The session ends when the tab is closed.",
               )}
             </DemoNotice>
           </div>

@@ -48,7 +48,7 @@ export const Route = createFileRoute("/espace-administration/annonces")({
     meta: [
       ...pageMeta(
         "Espace administration : gestion des annonces",
-        "Sending announcements and notifications to ISSAT students and administrative staff.",
+        "Sending announcements and notifications to ISSAT students, teachers and staff.",
       ),
       { name: "robots", content: "noindex" },
     ],
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/espace-administration/annonces")({
   component: AnnoncesPage,
 });
 
-const destinataires = ["Tous", "Étudiants", "Administration"] as const;
+const destinataires = ["Tous", "Étudiants", "Enseignants", "Administration"] as const;
 const canaux = ["Tous", "Email", "Notification in-app", "SMS"] as const;
 
 const MOCK_ANNONCES = [
@@ -71,6 +71,18 @@ const MOCK_ANNONCES = [
     dateEnvoi: "25/09/2027 09:00",
     lu: 756,
     total: 847,
+  },
+  {
+    id: "ANN002",
+    titre: "Réunion pédagogique - préparation rentrée",
+    contenu:
+      "Tous les enseignants sont convoqués pour la réunion de rentrée le 29 septembre à 10h en amphithéâtre Turing. Ordre du jour : nouveaux programmes, répartition des cours, projets transversaux.",
+    destinataire: "Enseignants",
+    canal: "Email",
+    statut: "Envoyé",
+    dateEnvoi: "20/09/2027 14:30",
+    lu: 38,
+    total: 42,
   },
   {
     id: "ANN003",
@@ -115,7 +127,6 @@ function AnnoncesPage() {
 
   useEffect(() => {
     if (window.sessionStorage.getItem(DEMO_SESSION_KEY)) setReady(true);
-    else void navigate({ to: "/espace-administration", replace: true });
   }, [navigate]);
 
   if (!ready) {
@@ -170,6 +181,8 @@ function AnnoncesPage() {
     switch (dest) {
       case "Étudiants":
         return <GraduationCap className="size-3" aria-hidden="true" />;
+      case "Enseignants":
+        return <Users className="size-3" aria-hidden="true" />;
       case "Administration":
         return <Briefcase className="size-3" aria-hidden="true" />;
       default:
@@ -178,25 +191,7 @@ function AnnoncesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-secondary">
-      <header className="border-b border-border bg-background">
-        <Container className="flex min-h-16 flex-wrap items-center justify-between gap-3 py-3">
-          <Link
-            to="/espace-administration/tableau-de-bord"
-            aria-label={t("Retour au tableau de bord", "Back to dashboard")}
-          >
-            <Logo />
-          </Link>
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:block text-sm font-medium">
-              {t("Administration · Annonces", "Administration · Announcements")}
-            </span>
-            <Button variant="outline" className="h-11 border-foreground/40" onClick={logout}>
-              <LogOut aria-hidden="true" /> {t("Se déconnecter", "Log out")}
-            </Button>
-          </div>
-        </Container>
-      </header>
+    <div className="bg-secondary">
 
       <Container className="py-10 lg:py-14">
         <DemoNotice>

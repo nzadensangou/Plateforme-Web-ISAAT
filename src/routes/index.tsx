@@ -203,8 +203,8 @@ function Index() {
             <img
               src={pedagogieImg}
               alt={t(
-                "Un schéma de données est présenté à un amphithéâtre d'étudiants attentifs.",
-                "A data diagram is presented to an attentive amphitheater of students.",
+                "Une enseignante présente un schéma à un amphithéâtre d'étudiants attentifs.",
+                "A teacher presents a diagram to an amphitheater of attentive students.",
               )}
               loading="lazy"
               width={1200}

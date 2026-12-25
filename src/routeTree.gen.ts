@@ -16,6 +16,8 @@ import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ConnexionRouteImport } from './routes/connexion'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EcoleRouteImport } from './routes/ecole'
+import { Route as EspaceAdministrationRouteImport } from './routes/espace-administration'
+import { Route as EspaceEtudiantRouteImport } from './routes/espace-etudiant'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as RechercheRouteImport } from './routes/recherche'
 import { Route as VieEtudianteRouteImport } from './routes/vie-etudiante'
@@ -25,6 +27,7 @@ import { Route as EspaceAdministrationIndexRouteImport } from './routes/espace-a
 import { Route as EspaceAdministrationActualitesRouteImport } from './routes/espace-administration.actualites'
 import { Route as EspaceAdministrationAnnoncesRouteImport } from './routes/espace-administration.annonces'
 import { Route as EspaceAdministrationComptesRouteImport } from './routes/espace-administration.comptes'
+import { Route as EspaceAdministrationEnseignantsRouteImport } from './routes/espace-administration.enseignants'
 import { Route as EspaceAdministrationEtudiantsRouteImport } from './routes/espace-administration.etudiants'
 import { Route as EspaceAdministrationFormationsRouteImport } from './routes/espace-administration.formations'
 import { Route as EspaceAdministrationTableauDeBordRouteImport } from './routes/espace-administration.tableau-de-bord'
@@ -68,6 +71,16 @@ const EcoleRoute = EcoleRouteImport.update({
   path: '/ecole',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EspaceAdministrationRoute = EspaceAdministrationRouteImport.update({
+  id: '/espace-administration',
+  path: '/espace-administration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EspaceEtudiantRoute = EspaceEtudiantRouteImport.update({
+  id: '/espace-etudiant',
+  path: '/espace-etudiant',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
   id: '/mentions-legales',
   path: '/mentions-legales',
@@ -95,56 +108,62 @@ const ActualitesSlugRoute = ActualitesSlugRouteImport.update({
 } as any)
 const EspaceAdministrationIndexRoute =
   EspaceAdministrationIndexRouteImport.update({
-    id: '/espace-administration/',
-    path: '/espace-administration/',
-    getParentRoute: () => rootRouteImport,
+    id: '/',
+    path: '/',
+    getParentRoute: () => EspaceAdministrationRoute,
   } as any)
 const EspaceAdministrationActualitesRoute =
   EspaceAdministrationActualitesRouteImport.update({
-    id: '/espace-administration/actualites',
-    path: '/espace-administration/actualites',
-    getParentRoute: () => rootRouteImport,
+    id: '/actualites',
+    path: '/actualites',
+    getParentRoute: () => EspaceAdministrationRoute,
   } as any)
 const EspaceAdministrationAnnoncesRoute =
   EspaceAdministrationAnnoncesRouteImport.update({
-    id: '/espace-administration/annonces',
-    path: '/espace-administration/annonces',
-    getParentRoute: () => rootRouteImport,
+    id: '/annonces',
+    path: '/annonces',
+    getParentRoute: () => EspaceAdministrationRoute,
   } as any)
 const EspaceAdministrationComptesRoute =
   EspaceAdministrationComptesRouteImport.update({
-    id: '/espace-administration/comptes',
-    path: '/espace-administration/comptes',
-    getParentRoute: () => rootRouteImport,
+    id: '/comptes',
+    path: '/comptes',
+    getParentRoute: () => EspaceAdministrationRoute,
+  } as any)
+const EspaceAdministrationEnseignantsRoute =
+  EspaceAdministrationEnseignantsRouteImport.update({
+    id: '/enseignants',
+    path: '/enseignants',
+    getParentRoute: () => EspaceAdministrationRoute,
   } as any)
 const EspaceAdministrationEtudiantsRoute =
   EspaceAdministrationEtudiantsRouteImport.update({
-    id: '/espace-administration/etudiants',
-    path: '/espace-administration/etudiants',
-    getParentRoute: () => rootRouteImport,
+    id: '/etudiants',
+    path: '/etudiants',
+    getParentRoute: () => EspaceAdministrationRoute,
   } as any)
 const EspaceAdministrationFormationsRoute =
   EspaceAdministrationFormationsRouteImport.update({
-    id: '/espace-administration/formations',
-    path: '/espace-administration/formations',
-    getParentRoute: () => rootRouteImport,
+    id: '/formations',
+    path: '/formations',
+    getParentRoute: () => EspaceAdministrationRoute,
   } as any)
 const EspaceAdministrationTableauDeBordRoute =
   EspaceAdministrationTableauDeBordRouteImport.update({
-    id: '/espace-administration/tableau-de-bord',
-    path: '/espace-administration/tableau-de-bord',
-    getParentRoute: () => rootRouteImport,
+    id: '/tableau-de-bord',
+    path: '/tableau-de-bord',
+    getParentRoute: () => EspaceAdministrationRoute,
   } as any)
 const EspaceEtudiantIndexRoute = EspaceEtudiantIndexRouteImport.update({
-  id: '/espace-etudiant/',
-  path: '/espace-etudiant/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => EspaceEtudiantRoute,
 } as any)
 const EspaceEtudiantTableauDeBordRoute =
   EspaceEtudiantTableauDeBordRouteImport.update({
-    id: '/espace-etudiant/tableau-de-bord',
-    path: '/espace-etudiant/tableau-de-bord',
-    getParentRoute: () => rootRouteImport,
+    id: '/tableau-de-bord',
+    path: '/tableau-de-bord',
+    getParentRoute: () => EspaceEtudiantRoute,
   } as any)
 const FormationsIndexRoute = FormationsIndexRouteImport.update({
   id: '/formations/',
@@ -165,6 +184,8 @@ export interface FileRoutesByFullPath {
   '/connexion': typeof ConnexionRoute
   '/contact': typeof ContactRoute
   '/ecole': typeof EcoleRoute
+  '/espace-administration': typeof EspaceAdministrationRouteWithChildren
+  '/espace-etudiant': typeof EspaceEtudiantRouteWithChildren
   '/mentions-legales': typeof MentionsLegalesRoute
   '/recherche': typeof RechercheRoute
   '/vie-etudiante': typeof VieEtudianteRoute
@@ -172,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/espace-administration/actualites': typeof EspaceAdministrationActualitesRoute
   '/espace-administration/annonces': typeof EspaceAdministrationAnnoncesRoute
   '/espace-administration/comptes': typeof EspaceAdministrationComptesRoute
+  '/espace-administration/enseignants': typeof EspaceAdministrationEnseignantsRoute
   '/espace-administration/etudiants': typeof EspaceAdministrationEtudiantsRoute
   '/espace-administration/formations': typeof EspaceAdministrationFormationsRoute
   '/espace-administration/tableau-de-bord': typeof EspaceAdministrationTableauDeBordRoute
@@ -197,6 +219,7 @@ export interface FileRoutesByTo {
   '/espace-administration/actualites': typeof EspaceAdministrationActualitesRoute
   '/espace-administration/annonces': typeof EspaceAdministrationAnnoncesRoute
   '/espace-administration/comptes': typeof EspaceAdministrationComptesRoute
+  '/espace-administration/enseignants': typeof EspaceAdministrationEnseignantsRoute
   '/espace-administration/etudiants': typeof EspaceAdministrationEtudiantsRoute
   '/espace-administration/formations': typeof EspaceAdministrationFormationsRoute
   '/espace-administration/tableau-de-bord': typeof EspaceAdministrationTableauDeBordRoute
@@ -216,6 +239,8 @@ export interface FileRoutesById {
   '/connexion': typeof ConnexionRoute
   '/contact': typeof ContactRoute
   '/ecole': typeof EcoleRoute
+  '/espace-administration': typeof EspaceAdministrationRouteWithChildren
+  '/espace-etudiant': typeof EspaceEtudiantRouteWithChildren
   '/mentions-legales': typeof MentionsLegalesRoute
   '/recherche': typeof RechercheRoute
   '/vie-etudiante': typeof VieEtudianteRoute
@@ -223,6 +248,7 @@ export interface FileRoutesById {
   '/espace-administration/actualites': typeof EspaceAdministrationActualitesRoute
   '/espace-administration/annonces': typeof EspaceAdministrationAnnoncesRoute
   '/espace-administration/comptes': typeof EspaceAdministrationComptesRoute
+  '/espace-administration/enseignants': typeof EspaceAdministrationEnseignantsRoute
   '/espace-administration/etudiants': typeof EspaceAdministrationEtudiantsRoute
   '/espace-administration/formations': typeof EspaceAdministrationFormationsRoute
   '/espace-administration/tableau-de-bord': typeof EspaceAdministrationTableauDeBordRoute
@@ -243,6 +269,8 @@ export interface FileRouteTypes {
     | '/connexion'
     | '/contact'
     | '/ecole'
+    | '/espace-administration'
+    | '/espace-etudiant'
     | '/mentions-legales'
     | '/recherche'
     | '/vie-etudiante'
@@ -250,6 +278,7 @@ export interface FileRouteTypes {
     | '/espace-administration/actualites'
     | '/espace-administration/annonces'
     | '/espace-administration/comptes'
+    | '/espace-administration/enseignants'
     | '/espace-administration/etudiants'
     | '/espace-administration/formations'
     | '/espace-administration/tableau-de-bord'
@@ -275,6 +304,7 @@ export interface FileRouteTypes {
     | '/espace-administration/actualites'
     | '/espace-administration/annonces'
     | '/espace-administration/comptes'
+    | '/espace-administration/enseignants'
     | '/espace-administration/etudiants'
     | '/espace-administration/formations'
     | '/espace-administration/tableau-de-bord'
@@ -293,6 +323,8 @@ export interface FileRouteTypes {
     | '/connexion'
     | '/contact'
     | '/ecole'
+    | '/espace-administration'
+    | '/espace-etudiant'
     | '/mentions-legales'
     | '/recherche'
     | '/vie-etudiante'
@@ -300,6 +332,7 @@ export interface FileRouteTypes {
     | '/espace-administration/actualites'
     | '/espace-administration/annonces'
     | '/espace-administration/comptes'
+    | '/espace-administration/enseignants'
     | '/espace-administration/etudiants'
     | '/espace-administration/formations'
     | '/espace-administration/tableau-de-bord'
@@ -319,21 +352,14 @@ export interface RootRouteChildren {
   ConnexionRoute: typeof ConnexionRoute
   ContactRoute: typeof ContactRoute
   EcoleRoute: typeof EcoleRoute
+  EspaceAdministrationRoute: typeof EspaceAdministrationRouteWithChildren
+  EspaceEtudiantRoute: typeof EspaceEtudiantRouteWithChildren
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   RechercheRoute: typeof RechercheRoute
   VieEtudianteRoute: typeof VieEtudianteRoute
   ActualitesSlugRoute: typeof ActualitesSlugRoute
-  EspaceAdministrationActualitesRoute: typeof EspaceAdministrationActualitesRoute
-  EspaceAdministrationAnnoncesRoute: typeof EspaceAdministrationAnnoncesRoute
-  EspaceAdministrationComptesRoute: typeof EspaceAdministrationComptesRoute
-  EspaceAdministrationEtudiantsRoute: typeof EspaceAdministrationEtudiantsRoute
-  EspaceAdministrationFormationsRoute: typeof EspaceAdministrationFormationsRoute
-  EspaceAdministrationTableauDeBordRoute: typeof EspaceAdministrationTableauDeBordRoute
-  EspaceEtudiantTableauDeBordRoute: typeof EspaceEtudiantTableauDeBordRoute
   FormationsSlugRoute: typeof FormationsSlugRoute
   ActualitesIndexRoute: typeof ActualitesIndexRoute
-  EspaceAdministrationIndexRoute: typeof EspaceAdministrationIndexRoute
-  EspaceEtudiantIndexRoute: typeof EspaceEtudiantIndexRoute
   FormationsIndexRoute: typeof FormationsIndexRoute
 }
 
@@ -388,6 +414,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EcoleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/espace-administration': {
+      id: '/espace-administration'
+      path: '/espace-administration'
+      fullPath: '/espace-administration'
+      preLoaderRoute: typeof EspaceAdministrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/espace-etudiant': {
+      id: '/espace-etudiant'
+      path: '/espace-etudiant'
+      fullPath: '/espace-etudiant'
+      preLoaderRoute: typeof EspaceEtudiantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mentions-legales': {
       id: '/mentions-legales'
       path: '/mentions-legales'
@@ -425,66 +465,73 @@ declare module '@tanstack/react-router' {
     }
     '/espace-administration/': {
       id: '/espace-administration/'
-      path: '/espace-administration'
+      path: '/'
       fullPath: '/espace-administration/'
       preLoaderRoute: typeof EspaceAdministrationIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EspaceAdministrationRoute
     }
     '/espace-administration/actualites': {
       id: '/espace-administration/actualites'
-      path: '/espace-administration/actualites'
+      path: '/actualites'
       fullPath: '/espace-administration/actualites'
       preLoaderRoute: typeof EspaceAdministrationActualitesRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EspaceAdministrationRoute
     }
     '/espace-administration/annonces': {
       id: '/espace-administration/annonces'
-      path: '/espace-administration/annonces'
+      path: '/annonces'
       fullPath: '/espace-administration/annonces'
       preLoaderRoute: typeof EspaceAdministrationAnnoncesRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EspaceAdministrationRoute
     }
     '/espace-administration/comptes': {
       id: '/espace-administration/comptes'
-      path: '/espace-administration/comptes'
+      path: '/comptes'
       fullPath: '/espace-administration/comptes'
       preLoaderRoute: typeof EspaceAdministrationComptesRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EspaceAdministrationRoute
+    }
+    '/espace-administration/enseignants': {
+      id: '/espace-administration/enseignants'
+      path: '/enseignants'
+      fullPath: '/espace-administration/enseignants'
+      preLoaderRoute: typeof EspaceAdministrationEnseignantsRouteImport
+      parentRoute: typeof EspaceAdministrationRoute
     }
     '/espace-administration/etudiants': {
       id: '/espace-administration/etudiants'
-      path: '/espace-administration/etudiants'
+      path: '/etudiants'
       fullPath: '/espace-administration/etudiants'
       preLoaderRoute: typeof EspaceAdministrationEtudiantsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EspaceAdministrationRoute
     }
     '/espace-administration/formations': {
       id: '/espace-administration/formations'
-      path: '/espace-administration/formations'
+      path: '/formations'
       fullPath: '/espace-administration/formations'
       preLoaderRoute: typeof EspaceAdministrationFormationsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EspaceAdministrationRoute
     }
     '/espace-administration/tableau-de-bord': {
       id: '/espace-administration/tableau-de-bord'
-      path: '/espace-administration/tableau-de-bord'
+      path: '/tableau-de-bord'
       fullPath: '/espace-administration/tableau-de-bord'
       preLoaderRoute: typeof EspaceAdministrationTableauDeBordRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EspaceAdministrationRoute
     }
     '/espace-etudiant/': {
       id: '/espace-etudiant/'
-      path: '/espace-etudiant'
+      path: '/'
       fullPath: '/espace-etudiant/'
       preLoaderRoute: typeof EspaceEtudiantIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EspaceEtudiantRoute
     }
     '/espace-etudiant/tableau-de-bord': {
       id: '/espace-etudiant/tableau-de-bord'
-      path: '/espace-etudiant/tableau-de-bord'
+      path: '/tableau-de-bord'
       fullPath: '/espace-etudiant/tableau-de-bord'
       preLoaderRoute: typeof EspaceEtudiantTableauDeBordRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EspaceEtudiantRoute
     }
     '/formations/': {
       id: '/formations/'
@@ -503,6 +550,46 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface EspaceAdministrationRouteChildren {
+  EspaceAdministrationActualitesRoute: typeof EspaceAdministrationActualitesRoute
+  EspaceAdministrationAnnoncesRoute: typeof EspaceAdministrationAnnoncesRoute
+  EspaceAdministrationComptesRoute: typeof EspaceAdministrationComptesRoute
+  EspaceAdministrationEnseignantsRoute: typeof EspaceAdministrationEnseignantsRoute
+  EspaceAdministrationEtudiantsRoute: typeof EspaceAdministrationEtudiantsRoute
+  EspaceAdministrationFormationsRoute: typeof EspaceAdministrationFormationsRoute
+  EspaceAdministrationTableauDeBordRoute: typeof EspaceAdministrationTableauDeBordRoute
+  EspaceAdministrationIndexRoute: typeof EspaceAdministrationIndexRoute
+}
+
+const EspaceAdministrationRouteChildren: EspaceAdministrationRouteChildren = {
+  EspaceAdministrationActualitesRoute: EspaceAdministrationActualitesRoute,
+  EspaceAdministrationAnnoncesRoute: EspaceAdministrationAnnoncesRoute,
+  EspaceAdministrationComptesRoute: EspaceAdministrationComptesRoute,
+  EspaceAdministrationEnseignantsRoute: EspaceAdministrationEnseignantsRoute,
+  EspaceAdministrationEtudiantsRoute: EspaceAdministrationEtudiantsRoute,
+  EspaceAdministrationFormationsRoute: EspaceAdministrationFormationsRoute,
+  EspaceAdministrationTableauDeBordRoute:
+    EspaceAdministrationTableauDeBordRoute,
+  EspaceAdministrationIndexRoute: EspaceAdministrationIndexRoute,
+}
+
+const EspaceAdministrationRouteWithChildren =
+  EspaceAdministrationRoute._addFileChildren(EspaceAdministrationRouteChildren)
+
+interface EspaceEtudiantRouteChildren {
+  EspaceEtudiantTableauDeBordRoute: typeof EspaceEtudiantTableauDeBordRoute
+  EspaceEtudiantIndexRoute: typeof EspaceEtudiantIndexRoute
+}
+
+const EspaceEtudiantRouteChildren: EspaceEtudiantRouteChildren = {
+  EspaceEtudiantTableauDeBordRoute: EspaceEtudiantTableauDeBordRoute,
+  EspaceEtudiantIndexRoute: EspaceEtudiantIndexRoute,
+}
+
+const EspaceEtudiantRouteWithChildren = EspaceEtudiantRoute._addFileChildren(
+  EspaceEtudiantRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdmissionsRoute: AdmissionsRoute,
@@ -511,22 +598,14 @@ const rootRouteChildren: RootRouteChildren = {
   ConnexionRoute: ConnexionRoute,
   ContactRoute: ContactRoute,
   EcoleRoute: EcoleRoute,
+  EspaceAdministrationRoute: EspaceAdministrationRouteWithChildren,
+  EspaceEtudiantRoute: EspaceEtudiantRouteWithChildren,
   MentionsLegalesRoute: MentionsLegalesRoute,
   RechercheRoute: RechercheRoute,
   VieEtudianteRoute: VieEtudianteRoute,
   ActualitesSlugRoute: ActualitesSlugRoute,
-  EspaceAdministrationActualitesRoute: EspaceAdministrationActualitesRoute,
-  EspaceAdministrationAnnoncesRoute: EspaceAdministrationAnnoncesRoute,
-  EspaceAdministrationComptesRoute: EspaceAdministrationComptesRoute,
-  EspaceAdministrationEtudiantsRoute: EspaceAdministrationEtudiantsRoute,
-  EspaceAdministrationFormationsRoute: EspaceAdministrationFormationsRoute,
-  EspaceAdministrationTableauDeBordRoute:
-    EspaceAdministrationTableauDeBordRoute,
-  EspaceEtudiantTableauDeBordRoute: EspaceEtudiantTableauDeBordRoute,
   FormationsSlugRoute: FormationsSlugRoute,
   ActualitesIndexRoute: ActualitesIndexRoute,
-  EspaceAdministrationIndexRoute: EspaceAdministrationIndexRoute,
-  EspaceEtudiantIndexRoute: EspaceEtudiantIndexRoute,
   FormationsIndexRoute: FormationsIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -19,7 +19,13 @@ import { Logo } from "@/components/site/Logo";
 import { Container, DemoNotice } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { DEMO_ADMIN, DEMO_STUDENT, DEMO_GRADES, PROGRAMMES, NEWS } from "@/data/content";
+import {
+  DEMO_ADMIN,
+  DEMO_STUDENT,
+  DEMO_GRADES,
+  PROGRAMMES,
+  NEWS,
+} from "@/data/content";
 import { DEMO_SESSION_KEY } from "@/lib/demo-auth";
 import { pageMeta } from "@/lib/seo";
 import { useLanguage } from "@/lib/language-context";
@@ -47,7 +53,6 @@ function DashboardPage() {
 
   useEffect(() => {
     if (window.sessionStorage.getItem(DEMO_SESSION_KEY)) setReady(true);
-    else void navigate({ to: "/espace-administration", replace: true });
   }, [navigate]);
 
   if (!ready) {
@@ -65,6 +70,7 @@ function DashboardPage() {
 
   // Stats
   const totalEtudiants = DEMO_ADMIN.statistiques.etudiantsInscrits;
+  const totalEnseignants = DEMO_ADMIN.statistiques.enseignants;
   const totalFormations = DEMO_ADMIN.statistiques.formations;
   const inscriptionsEnCours = DEMO_ADMIN.statistiques.inscriptionsEnCours;
 
@@ -98,6 +104,12 @@ function DashboardPage() {
       description: t("Modifier les programmes", "Edit programs"),
     },
     {
+      label: t("Enseignants", "Teachers"),
+      href: "/espace-administration/enseignants",
+      icon: GraduationCap,
+      description: t("Gérer le corps enseignant", "Manage teaching staff"),
+    },
+    {
       label: t("Paramètres", "Settings"),
       href: "/espace-administration/comptes",
       icon: Settings,
@@ -106,25 +118,7 @@ function DashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-secondary">
-      <header className="border-b border-border bg-background">
-        <Container className="flex min-h-16 flex-wrap items-center justify-between gap-3 py-3">
-          <Link to="/" aria-label={t("ISSAT, retour au site", "ISSAT, back to site")}>
-            <Logo />
-          </Link>
-          <div className="flex items-center gap-3">
-            <p className="hidden text-right text-sm sm:block">
-              <span className="block font-semibold">
-                {DEMO_ADMIN.prenom} {DEMO_ADMIN.nom}
-              </span>
-              <span className="text-muted-foreground">{DEMO_ADMIN.service}</span>
-            </p>
-            <Button variant="outline" className="h-11 border-foreground/40" onClick={logout}>
-              <LogOut aria-hidden="true" /> {t("Se déconnecter", "Log out")}
-            </Button>
-          </div>
-        </Container>
-      </header>
+    <div className="bg-secondary">
 
       <Container className="py-10 lg:py-14">
         <DemoNotice>
@@ -160,7 +154,7 @@ function DashboardPage() {
           <h2 id="stats-title" className="sr-only">
             {t("Statistiques clés", "Key statistics")}
           </h2>
-          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className={statCardClass}>
               <dt className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Users aria-hidden="true" className="size-4 text-brand-ink" />{" "}
@@ -172,6 +166,16 @@ function DashboardPage() {
               <dd className="mt-1 flex items-center gap-1 text-sm text-green-600">
                 <TrendingUp className="size-3" aria-hidden="true" />{" "}
                 {t("+12% vs 2025", "+12% vs 2025")}
+              </dd>
+            </div>
+            <div className={statCardClass}>
+              <dt className="flex items-center gap-2 text-sm text-muted-foreground">
+                <GraduationCap aria-hidden="true" className="size-4 text-brand-ink" />{" "}
+                {t("Enseignants", "Teachers")}
+              </dt>
+              <dd className="mt-2 font-display text-3xl font-medium">{totalEnseignants}</dd>
+              <dd className="mt-1 text-sm text-muted-foreground">
+                {t("Dont 8 vacataires", "Including 8 adjuncts")}
               </dd>
             </div>
             <div className={statCardClass}>

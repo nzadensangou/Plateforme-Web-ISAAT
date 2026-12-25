@@ -47,7 +47,7 @@ const MOCK_ETUDIANTS = [
     id: "20261147",
     nom: "Mbarga",
     prenom: "Nadège",
-    email: "nadege.mbarga@etu.issat.cm",
+    email: "nadege.mbarga@etu.issat.example",
     filiere: "Data Science",
     niveau: "Master 1",
     groupe: "B",
@@ -58,7 +58,7 @@ const MOCK_ETUDIANTS = [
     id: "20260892",
     nom: "Kouam",
     prenom: "Samuel",
-    email: "samuel.kouam@etu.issat.cm",
+    email: "samuel.kouam@etu.issat.example",
     filiere: "Sécurité informatique",
     niveau: "Licence 3",
     groupe: "A",
@@ -69,7 +69,7 @@ const MOCK_ETUDIANTS = [
     id: "20261534",
     nom: "Ndiaye",
     prenom: "Aïcha",
-    email: "aicha.ndiaye@etu.issat.cm",
+    email: "aicha.ndiaye@etu.issat.example",
     filiere: "Data Science",
     niveau: "Master 2",
     groupe: "A",
@@ -80,7 +80,7 @@ const MOCK_ETUDIANTS = [
     id: "20250412",
     nom: "Fotso",
     prenom: "Brice",
-    email: "brice.fotso@etu.issat.cm",
+    email: "brice.fotso@etu.issat.example",
     filiere: "Sécurité informatique",
     niveau: "Master 2",
     groupe: "B",
@@ -91,7 +91,7 @@ const MOCK_ETUDIANTS = [
     id: "20250789",
     nom: "Ngono",
     prenom: "Marie",
-    email: "marie.ngono@etu.issat.cm",
+    email: "marie.ngono@etu.issat.example",
     filiere: "Data Science",
     niveau: "Licence 2",
     groupe: "A",
@@ -102,7 +102,7 @@ const MOCK_ETUDIANTS = [
     id: "20241156",
     nom: "Essomba",
     prenom: "Paul",
-    email: "paul.essomba@etu.issat.cm",
+    email: "paul.essomba@etu.issat.example",
     filiere: "Sécurité informatique",
     niveau: "Licence 3",
     groupe: "B",
@@ -113,7 +113,7 @@ const MOCK_ETUDIANTS = [
     id: "20240234",
     nom: "Atangana",
     prenom: "Grace",
-    email: "grace.atangana@etu.issat.cm",
+    email: "grace.atangana@etu.issat.example",
     filiere: "Data Science",
     niveau: "Master 1",
     groupe: "A",
@@ -124,7 +124,7 @@ const MOCK_ETUDIANTS = [
     id: "20230567",
     nom: "Mballa",
     prenom: "Jean",
-    email: "jean.mballa@etu.issat.cm",
+    email: "jean.mballa@etu.issat.example",
     filiere: "Sécurité informatique",
     niveau: "Master 2",
     groupe: "A",
@@ -148,7 +148,6 @@ function EtudiantsPage() {
 
   useEffect(() => {
     if (window.sessionStorage.getItem(DEMO_SESSION_KEY)) setReady(true);
-    else void navigate({ to: "/espace-administration", replace: true });
   }, [navigate]);
 
   if (!ready) {
@@ -187,25 +186,7 @@ function EtudiantsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-secondary">
-      <header className="border-b border-border bg-background">
-        <Container className="flex min-h-16 flex-wrap items-center justify-between gap-3 py-3">
-          <Link
-            to="/espace-administration/tableau-de-bord"
-            aria-label={t("Retour au tableau de bord", "Back to dashboard")}
-          >
-            <Logo />
-          </Link>
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:block text-sm font-medium">
-              {t("Administration · Étudiants", "Administration · Students")}
-            </span>
-            <Button variant="outline" className="h-11 border-foreground/40" onClick={logout}>
-              <LogOut aria-hidden="true" /> {t("Se déconnecter", "Log out")}
-            </Button>
-          </div>
-        </Container>
-      </header>
+    <div className="bg-secondary">
 
       <Container className="py-10 lg:py-14">
         <DemoNotice>

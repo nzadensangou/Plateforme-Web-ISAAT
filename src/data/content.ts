@@ -1,6 +1,7 @@
 /**
- * Contenu éditorial de démonstration du site ISSAT.
- * Formations, chiffres, laboratoires, témoignages et coordonnées sont fictifs.
+ * Contenu éditorial du site de l'ISSAT.
+ * Contenu provisoire : formations, chiffres, laboratoires, témoignages et actualités
+ * sont des contenus de démonstration à confirmer par l'administration de l'ISSAT.
  */
 import campusImg from "@/assets/campus.jpg";
 import cyberImg from "@/assets/cybersecurite.jpg";
@@ -14,29 +15,41 @@ export const SCHOOL = {
   name: "ISSAT",
   baseline: "Institut Supérieur des Sciences Appliquées et de Technologie",
   baselineEn: "Higher Institute of Applied Sciences and Technology",
-  location: "Yaoundé, Cameroun",
-  locationEn: "Yaoundé, Cameroon",
+  location: "Cameroun",
+  locationEn: "Cameroon",
   slogan: "Comprendre le monde. Sécuriser demain.",
   sloganEn: "Understand the world. Secure tomorrow.",
-  // Coordonnées fictives : aucune ne correspond à un établissement ou à un abonné réel.
-  addressLine: "Campus ISSAT, avenue des Sciences",
-  addressLineEn: "ISSAT campus, Avenue des Sciences",
-  city: "BP 0000 Yaoundé, Cameroun",
-  cityEn: "P.O. Box 0000 Yaoundé, Cameroon",
-  phone: "+237 6 00 00 00 00",
-  phoneHref: "tel:+237600000000",
-  whatsappHref: "https://wa.me/237600000000",
-  email: "contact@issat.cm",
-  admissionsEmail: "admissions@issat.cm",
-  hours: "Du lundi au vendredi, de 8 h à 16 h",
-  hoursEn: "Monday to Friday, 8 am to 4 pm",
+  // Adresse et horaires non confirmés : à renseigner par l'administration de l'ISSAT.
+  addressLine: "Adresse à renseigner",
+  addressLineEn: "Address to be provided",
+  city: "Cameroun",
+  cityEn: "Cameroon",
+  hours: "Horaires d'accueil à renseigner",
+  hoursEn: "Opening hours to be provided",
 } as const;
 
+/**
+ * Coordonnées et réseaux sociaux officiels de l'ISSAT.
+ * Laisser vide tant que la valeur n'est pas confirmée : le site affiche alors « à renseigner »
+ * et n'active aucun lien. Ne jamais saisir une valeur supposée.
+ */
+export const CONTACT: Record<
+  "phone" | "email" | "admissionsEmail" | "facebook" | "whatsapp" | "instagram",
+  string
+> = {
+  phone: "",
+  email: "",
+  admissionsEmail: "",
+  facebook: "", // URL de la page Facebook officielle
+  whatsapp: "", // URL de la chaîne WhatsApp officielle
+  instagram: "", // URL du compte Instagram officiel
+};
+
 export const NAV_ITEMS = [
-  { to: "/ecole", label: "L'école", labelEn: "About" },
+  { to: "/ecole", label: "L'Institut", labelEn: "The Institute" },
   { to: "/formations", label: "Formations", labelEn: "Programs" },
   { to: "/admissions", label: "Admissions", labelEn: "Admissions" },
-  { to: "/recherche", label: "Recherche", labelEn: "Research" },
+  { to: "/recherche", label: "Recherche et innovation", labelEn: "Research & innovation" },
   { to: "/vie-etudiante", label: "Vie étudiante", labelEn: "Student life" },
   { to: "/actualites", label: "Actualités", labelEn: "News" },
   { to: "/contact", label: "Contact", labelEn: "Contact" },
@@ -382,8 +395,8 @@ export const PEDAGOGY = [
   {
     title: "Des promotions à taille humaine",
     titleEn: "Small, supportive cohorts",
-    text: "Des groupes restreints en travaux dirigés et un accompagnement pédagogique personnalisé.",
-    textEn: "Small tutorial groups and personalised academic support.",
+    text: "Des groupes restreints en travaux dirigés et un enseignant référent pour chaque étudiant.",
+    textEn: "Small tutorial groups and a faculty adviser for every student.",
   },
   {
     title: "La recherche dès le master",
@@ -454,9 +467,8 @@ export const ADMISSION_REQUIREMENTS = [
     levelEn: "Master's 1",
     diploma: "Licence ou Bachelor's degree (180 crédits) en sciences ou en informatique.",
     diplomaEn: "A bachelor's degree (180 credits) in science or computing.",
-    route: "Étude de dossier, puis entretien avec l'équipe des admissions. Pas d'épreuve écrite.",
-    routeEn:
-      "Application review followed by an interview with the admissions team. No written test.",
+    route: "Étude de dossier, puis entretien avec deux enseignants. Pas d'épreuve écrite.",
+    routeEn: "Application review followed by an interview with two lecturers. No written test.",
     profile: "Bases solides en programmation et en mathématiques appliquées.",
     profileEn: "A solid foundation in programming and applied mathematics.",
     documents: "Relevés de notes de licence, CV, lettre de motivation.",
@@ -492,8 +504,8 @@ export const ADMISSION_CALENDAR = [
     dateEn: "February 6, 2027",
     title: "Journée portes ouvertes",
     titleEn: "Open day",
-    text: "Rencontres avec l'équipe de l'ISSAT et les étudiants.",
-    textEn: "Meet ISSAT staff and students.",
+    text: "Rencontres avec les enseignants et les étudiants.",
+    textEn: "Meet lecturers and students.",
   },
   {
     date: "28 mai 2027",
@@ -897,12 +909,12 @@ export const NEWS: NewsItem[] = [
       "Des équipes d'étudiants travaillent de nuit autour de tables couvertes d'ordinateurs et de notes.",
     imageAltEn: "Student teams work through the night at tables covered with computers and notes.",
     body: [
-      "La Nuit du Code a réuni 18 équipes mixtes, de la première année de licence au master 2, autour de défis proposés par l'équipe de l'ISSAT et les associations.",
+      "La Nuit du Code a réuni 18 équipes mixtes, de la première année de licence au master 2, autour de défis proposés par les enseignants et les associations.",
       "Le projet retenu par le jury étudiant propose un tableau de bord qui aide à repérer les connexions inhabituelles sur un réseau de démonstration.",
       "Les projets seront présentés au public lors de la journée portes ouvertes du 6 février 2027.",
     ],
     bodyEn: [
-      "Nuit du Code brought together 18 mixed teams, from first-year Bachelor's students to Master's 2 students, to tackle challenges set by ISSAT staff and student societies.",
+      "Nuit du Code brought together 18 mixed teams, from first-year Bachelor's students to Master's 2 students, to tackle challenges set by lecturers and student societies.",
       "The project selected by the student jury proposes a dashboard to help identify unusual connections on a demo network.",
       "The projects will be presented to the public at the open day on February 6, 2027.",
     ],
@@ -943,14 +955,13 @@ export const NEWS: NewsItem[] = [
     dateLabel: "21 janvier 2027",
     time: "18 h 30 – 20 h",
     timeEn: "6:30–8 pm",
-    place: "Amphithéâtre Turing, campus ISSAT",
+    place: "Amphithéâtre Turing, campus de l'ISSAT",
     placeEn: "Turing Auditorium, ISSAT campus",
     excerpt:
       "Une soirée ouverte à tous pour comprendre ce que l'on peut attendre d'un modèle explicable.",
     image: pedagogieImg,
-    imageAlt:
-      "Un schéma de modèle d'intelligence artificielle est présenté à un amphithéâtre d'étudiants.",
-    imageAltEn: "An AI model diagram is presented to an auditorium of students.",
+    imageAlt: "Une enseignante présente un schéma à un amphithéâtre d'étudiants attentifs.",
+    imageAltEn: "A lecturer presents a diagram to an attentive auditorium of students.",
     body: [
       "Les chercheurs du Laboratoire Données & Décision présentent, sans prérequis technique, les méthodes qui permettent d'interpréter les décisions d'un modèle et leurs limites.",
       "La conférence sera suivie d'un temps d'échange avec le public. Entrée libre, dans la limite des places disponibles.",
@@ -963,17 +974,17 @@ export const NEWS: NewsItem[] = [
   {
     slug: "journee-portes-ouvertes",
     titleEn: "Open day",
-    excerptEn: "Campus tours, lab demonstrations and conversations with ISSAT staff and students.",
+    excerptEn: "Campus tours, lab demonstrations and conversations with lecturers and students.",
     type: "evenement",
     title: "Journée portes ouvertes",
     date: "2027-02-06",
     dateLabel: "6 février 2027",
     time: "10 h – 17 h",
     timeEn: "10 am–5 pm",
-    place: "Campus ISSAT, avenue des Sciences, Yaoundé",
-    placeEn: "ISSAT campus, Avenue des Sciences, Yaoundé",
+    place: "Campus de l'ISSAT",
+    placeEn: "ISSAT campus",
     excerpt:
-      "Visites du campus, démonstrations en laboratoire et échanges avec l'équipe de l'ISSAT et les étudiants.",
+      "Visites du campus, démonstrations en laboratoire et échanges avec les enseignants et les étudiants.",
     image: openDayImg,
     imageAlt: "Un étudiant accueille une lycéenne et son père dans le hall vitré de l'école.",
     imageAltEn:
@@ -997,7 +1008,7 @@ export const NEWS: NewsItem[] = [
     dateLabel: "11 mars 2027",
     time: "9 h 30 – 16 h 30",
     timeEn: "9:30 am–4:30 pm",
-    place: "Atrium, campus ISSAT",
+    place: "Atrium, campus de l'ISSAT",
     placeEn: "Atrium, ISSAT campus",
     excerpt: "Une journée de rencontres entre les étudiants et les organisations qui recrutent.",
     image: campusImg,
@@ -1090,10 +1101,11 @@ export const DEMO_DOCUMENTS = [
 export const DEMO_ADMIN = {
   nom: "Administrateur",
   prenom: "ISSAT",
-  email: "admin@issat.cm",
+  email: "admin@issat.example",
   service: "Direction des études",
   statistiques: {
     etudiantsInscrits: 847,
+    enseignants: 42,
     formations: 2,
     inscriptionsEnCours: 156,
   },

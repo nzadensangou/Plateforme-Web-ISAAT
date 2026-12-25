@@ -45,3 +45,16 @@ describe("connexion de démonstration", () => {
     expect(result.errors.motDePasse).toBeDefined();
   });
 });
+
+describe("accès aux espaces privés", () => {
+  it("réserve chaque espace à son rôle", async () => {
+    const { canAccess, resolveDestination } = await import("@/lib/demo-auth");
+    expect(canAccess("etudiant", "/espace-etudiant/tableau-de-bord")).toBe(true);
+    expect(canAccess("etudiant", "/espace-administration/etudiants")).toBe(false);
+    expect(canAccess("etudiant", "/espace-enseignant/notes")).toBe(false);
+    expect(canAccess("administration", "/espace-administration/etudiants")).toBe(true);
+    expect(resolveDestination("etudiant", "/espace-administration/comptes")).toBe(
+      "/espace-etudiant/tableau-de-bord",
+    );
+  });
+});

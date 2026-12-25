@@ -1,16 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { Clock, Mail, MapPin, Phone, Facebook, MessageSquare, Instagram } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
-import { NAV_ITEMS, PROGRAMMES, SCHOOL } from "@/data/content";
+import { CONTACT, NAV_ITEMS, PROGRAMMES, SCHOOL } from "@/data/content";
 
 import { Logo } from "./Logo";
+import { SocialLinks } from "./SocialLinks";
 import { Container, DemoNotice } from "./primitives";
 import { useLanguage } from "@/lib/language-context";
 
 const linkClass =
   "text-ink-muted underline-offset-4 transition-colors hover:text-ink-foreground hover:underline";
 const headingClass = "font-mono text-xs uppercase tracking-[0.18em] text-ink-foreground";
-const socialLinkClass = "text-ink-muted transition-colors hover:text-brand";
 
 export function SiteFooter() {
   const { t } = useLanguage();
@@ -35,32 +35,7 @@ export function SiteFooter() {
               "Two tracks, from bachelor to master 2: Data Science and Cybersecurity.",
             )}
           </p>
-          <div className="mt-6 flex gap-4" aria-label={t("Réseaux sociaux", "Social networks")}>
-            <a
-              href="#"
-              className={socialLinkClass}
-              aria-label={t("Facebook (lien provisoire)", "Facebook (placeholder link)")}
-              aria-disabled="true"
-            >
-              <Facebook aria-hidden="true" className="size-5" />
-            </a>
-            <a
-              href="#"
-              className={socialLinkClass}
-              aria-label={t("WhatsApp (lien provisoire)", "WhatsApp (placeholder link)")}
-              aria-disabled="true"
-            >
-              <MessageSquare aria-hidden="true" className="size-5" />
-            </a>
-            <a
-              href="#"
-              className={socialLinkClass}
-              aria-label={t("Instagram (lien provisoire)", "Instagram (placeholder link)")}
-              aria-disabled="true"
-            >
-              <Instagram aria-hidden="true" className="size-5" />
-            </a>
-          </div>
+          <SocialLinks />
         </div>
 
         <nav aria-label={t("Formations", "Programs")}>
@@ -119,19 +94,23 @@ export function SiteFooter() {
             </li>
             <li className="flex gap-3">
               <Phone aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
-              <a href={SCHOOL.phoneHref} className={linkClass}>
-                {SCHOOL.phone}
-              </a>
+              {CONTACT.phone ? (
+                <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} className={linkClass}>
+                  {CONTACT.phone}
+                </a>
+              ) : (
+                <span className="italic">{t("Téléphone à renseigner", "Phone to be provided")}</span>
+              )}
             </li>
             <li className="flex gap-3">
               <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
-              <a
-                href={`mailto:${SCHOOL.email}`}
-                className={`${linkClass} break-all`}
-                aria-disabled={SCHOOL.email.includes("issat.cm")}
-              >
-                {SCHOOL.email}
-              </a>
+              {CONTACT.email ? (
+                <a href={`mailto:${CONTACT.email}`} className={`${linkClass} break-all`}>
+                  {CONTACT.email}
+                </a>
+              ) : (
+                <span className="italic">{t("E-mail à renseigner", "E-mail to be provided")}</span>
+              )}
             </li>
             <li className="flex gap-3">
               <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
