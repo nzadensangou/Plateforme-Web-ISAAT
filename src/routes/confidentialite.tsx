@@ -116,8 +116,8 @@ function ConfidentialitePage() {
 
           <DemoNotice className="mt-6">
             {t(
-              "Aucune autre donnée personnelle n'est collectée activement par le site. Les données techniques standards (adresse IP, type de navigateur, pages visitées) peuvent être traitées par l'hébergeur (Lovable) et les services tiers qu'il utilise.",
-              "No other personal data is actively collected by the site. Standard technical data (IP address, browser type, visited pages) may be processed by the host (Lovable) and the third-party services it uses.",
+              "Aucune autre donnée personnelle n'est collectée activement par le site. Les données techniques standards (adresse IP, type de navigateur, pages visitées) peuvent être traitées par l'hébergeur et les services tiers qu'il utilise.",
+              "No other personal data is actively collected by the site. Standard technical data (IP address, browser type, visited pages) may be processed by the hosting provider and the third-party services it uses.",
             )}
           </DemoNotice>
 
@@ -242,7 +242,7 @@ function ConfidentialitePage() {
             </li>
             <li className="flex items-start gap-3">
               <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 bg-brand rounded-full" />
-              <strong>Lovable</strong> :{" "}
+              <strong>{t("Prestataire d'hébergement", "Hosting provider")}</strong> :{" "}
               {t(
                 "plateforme de déploiement et d'hébergement de l'application",
                 "application deployment and hosting platform",
@@ -250,7 +250,10 @@ function ConfidentialitePage() {
             </li>
             <li className="flex items-start gap-3">
               <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 bg-brand rounded-full" />
-              <strong>Lovable Email (notifyOwner)</strong> :{" "}
+              <strong>
+                {t("Service de notification par e-mail", "Email notification service")}
+              </strong>{" "}
+              :{" "}
               {t(
                 "service d'envoi de notification par e-mail au destinataire du formulaire (voir ",
                 "email notification service to the form recipient (see ",
@@ -389,8 +392,8 @@ function ConfidentialitePage() {
               <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 bg-brand rounded-full" />
               <strong>{t("Cookies tiers :", "Third-party cookies:")}</strong>{" "}
               {t(
-                "l'hébergeur Lovable et Supabase peuvent déposer leurs propres cookies pour la gestion de session, la sécurité et l'analytics de leur infrastructure",
-                "the host Lovable and Supabase may set their own cookies for session management, security, and their infrastructure analytics",
+                "l'hébergeur et Supabase peuvent déposer leurs propres cookies pour la gestion de session, la sécurité et l'analytics de leur infrastructure",
+                "the hosting provider and Supabase may set their own cookies for session management, security, and their infrastructure analytics",
               )}
             </li>
             <li className="flex items-start gap-3">

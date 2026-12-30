@@ -220,7 +220,7 @@ function CaracteristiquesPage() {
                   <li>
                     {t("Session stockée dans", "Session stored in")}{" "}
                     <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">
-                      localStorage
+                      sessionStorage
                     </code>{" "}
                     ({t("clé", "key")}{" "}
                     <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">
@@ -245,12 +245,7 @@ function CaracteristiquesPage() {
               <dd className="mt-2 text-muted-foreground">
                 <ul className="space-y-1 list-disc list-inside">
                   <li>
-                    <strong>Lovable</strong> (
-                    {t(
-                      "plateforme de développement et déploiement",
-                      "development and deployment platform",
-                    )}
-                    )
+                    <strong>{t("Plateforme de déploiement", "Deployment platform")}</strong>
                   </li>
                   <li>
                     {t(
@@ -260,8 +255,8 @@ function CaracteristiquesPage() {
                   </li>
                   <li>
                     {t(
-                      "Variables d'environnement gérées par Lovable (secrets)",
-                      "Environment variables managed by Lovable (secrets)",
+                      "Variables d'environnement configurées pour le déploiement",
+                      "Environment variables configured for deployment",
                     )}
                   </li>
                 </ul>
@@ -353,8 +348,8 @@ function CaracteristiquesPage() {
             <li className="flex items-start gap-3">
               <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 bg-brand rounded-full" />
               {t(
-                "Formulaire de contact avec validation (Zod), envoi via Server Function, stockage Supabase, notification e-mail (Lovable)",
-                "Contact form with validation (Zod), submission via Server Function, Supabase storage, email notification (Lovable)",
+                "Formulaire de contact avec validation (Zod), envoi via Server Function, stockage Supabase, notification e-mail",
+                "Contact form with validation (Zod), submission via Server Function, Supabase storage, email notification",
               )}
             </li>
             <li className="flex items-start gap-3">

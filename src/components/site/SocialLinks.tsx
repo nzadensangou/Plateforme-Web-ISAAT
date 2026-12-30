@@ -1,7 +1,6 @@
 import { Facebook, Instagram } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 
-import { CONTACT } from "@/data/content";
 import { useLanguage } from "@/lib/language-context";
 
 function WhatsAppIcon(props: SVGProps<SVGSVGElement>) {
@@ -14,19 +13,37 @@ function WhatsAppIcon(props: SVGProps<SVGSVGElement>) {
 
 type Network = {
   name: string;
-  label: string;
-  labelEn: string;
-  url: string;
+  account: string;
+  accountEn: string;
+  loginUrl: string;
   Icon: ComponentType<SVGProps<SVGSVGElement>>;
 };
 
-/** Réseaux sociaux officiels : un lien n'est actif que si son URL est renseignée dans CONTACT. */
+/** Comptes fictifs de démonstration : les liens ouvrent les pages de connexion des plateformes. */
 export function SocialLinks() {
   const { t } = useLanguage();
   const networks: Network[] = [
-    { name: "Facebook", label: "Page officielle", labelEn: "Official page", url: CONTACT.facebook, Icon: Facebook },
-    { name: "WhatsApp", label: "Chaîne officielle", labelEn: "Official channel", url: CONTACT.whatsapp, Icon: WhatsAppIcon },
-    { name: "Instagram", label: "Compte officiel", labelEn: "Official account", url: CONTACT.instagram, Icon: Instagram },
+    {
+      name: "Facebook",
+      account: "ISSAT Sciences (démo)",
+      accountEn: "ISSAT Sciences (demo)",
+      loginUrl: "https://www.facebook.com/login/",
+      Icon: Facebook,
+    },
+    {
+      name: "WhatsApp",
+      account: "ISSAT Infos (démo)",
+      accountEn: "ISSAT News (demo)",
+      loginUrl: "https://web.whatsapp.com/",
+      Icon: WhatsAppIcon,
+    },
+    {
+      name: "Instagram",
+      account: "@issat_campus_demo",
+      accountEn: "@issat_campus_demo",
+      loginUrl: "https://www.instagram.com/accounts/login/",
+      Icon: Instagram,
+    },
   ];
   const rowClass = "flex min-h-11 items-center gap-3 text-sm";
 
@@ -36,39 +53,30 @@ export function SocialLinks() {
         id="reseaux-sociaux"
         className="font-mono text-xs uppercase tracking-[0.18em] text-ink-foreground"
       >
-        {t("Suivre l'ISSAT", "Follow ISSAT")}
+        {t("Réseaux sociaux de démonstration", "Demo social media accounts")}
       </h2>
       <ul className="mt-3">
-        {networks.map(({ name, label, labelEn, url, Icon }) => {
+        {networks.map(({ name, account, accountEn, loginUrl, Icon }) => {
           const text = (
             <>
               <Icon aria-hidden="true" className="size-5 shrink-0 text-brand" />
               <span>
                 <span className="font-semibold text-ink-foreground">{name}</span>
-                <span className="text-ink-muted"> · {t(label, labelEn)}</span>
+                <span className="text-ink-muted"> · {t(account, accountEn)}</span>
               </span>
             </>
           );
           return (
             <li key={name}>
-              {url ? (
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${rowClass} underline-offset-4 hover:underline`}
-                >
-                  {text}
-                  <span className="sr-only">{t("(nouvel onglet)", "(new tab)")}</span>
-                </a>
-              ) : (
-                <p className={rowClass}>
-                  {text}
-                  <span className="border border-ink-border px-1.5 py-0.5 text-xs text-ink-muted">
-                    {t("lien à renseigner", "link to be provided")}
-                  </span>
-                </p>
-              )}
+              <a
+                href={loginUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${rowClass} underline-offset-4 hover:underline`}
+              >
+                {text}
+                <span className="sr-only">{t("(nouvel onglet)", "(new tab)")}</span>
+              </a>
             </li>
           );
         })}

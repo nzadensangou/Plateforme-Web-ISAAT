@@ -8,7 +8,7 @@ Ce projet est une plateforme institutionnelle pour l'Institut Supérieur des Sci
 
 ### Structure du projet
 
-**Site vitrine public (10 pages) :**
+**Site vitrine public (11 pages) :**
 
 - `/` — Accueil avec hero, formations en vedette, actualités, témoignages, CTA
 - `/ecole` — Présentation de l'institut (vision, mission, valeurs, approche pédagogique, chiffres clés)
@@ -20,31 +20,41 @@ Ce projet est une plateforme institutionnelle pour l'Institut Supérieur des Sci
 - `/vie-etudiante` — Campus, associations, services, logement, restauration, santé
 - `/recherche` — Recherche et innovation (laboratoires, projets, publications, partenariats)
 - `/contact` — Coordonnées, formulaire de contact, plan d'accès
+- `/partenaires` — Offres de stage et partenaires (6 offres fictives, 6 partenaires fictifs, bannière démo)
 
-**Espace étudiant (authentifié) :**
+**Espace étudiant (démo, sans authentification réelle) :**
 
 - `/espace-etudiant` — Page de redirection vers la connexion
 - `/connexion` — Page de connexion centralisée avec comptes démo
 - `/espace-etudiant/tableau-de-bord` — Dashboard étudiant (emploi du temps, notes, documents, actualités)
 
-**Espace administration (authentifié) :**
+**Espace administration (démo, données fictives) :**
 
 - `/espace-administration` — Page de redirection vers la connexion
 - `/espace-administration/tableau-de-bord` — Dashboard admin (KPIs, alertes, actions rapides)
-- `/espace-administration/etudiants` — Gestion des étudiants (filtres, tableau, actions)
-- `/espace-administration/formations` — Gestion des programmes (niveaux, cours, débouchés)
-- `/espace-administration/actualites` — Gestion des actualités (workflow publication)
-- `/espace-administration/annonces` — Envoi d'annonces multi-canaux (email, notification, SMS)
-- `/espace-administration/comptes` — Gestion des comptes utilisateurs (rôles, statuts, réinitialisation)
+- `/espace-administration/etudiants` — Consultation et filtres sur une liste fictive d'étudiants
+- `/espace-administration/enseignants` — Consultation et filtres sur une liste fictive d'enseignants
+- `/espace-administration/formations` — Consultation des programmes fictifs (niveaux, cours, débouchés)
+- `/espace-administration/actualites` — Consultation et simulation du workflow de publication
+- `/espace-administration/annonces` — Simulation de création d'annonce (aucun envoi réel)
+- `/espace-administration/comptes` — Consultation de comptes fictifs (rôles et statuts)
+
+Les actions des espaces privés sont des démonstrations côté interface : elles ne créent,
+ne modifient ni ne suppriment de données persistantes.
 
 ### Authentification (démo)
 
 La connexion utilise `sessionStorage` sans backend réel. Deux comptes démo sont disponibles :
 
-| Rôle           | Email               | Mot de passe | Redirection                              |
-| -------------- | ------------------- | ------------ | ---------------------------------------- |
-| Étudiant       | `etudiant@issat.cm` | `demo123`    | `/espace-etudiant/tableau-de-bord`       |
-| Administration | `admin@issat.cm`    | `demo123`    | `/espace-administration/tableau-de-bord` |
+| Rôle           | Email                             | Mot de passe | Redirection                              |
+| -------------- | --------------------------------- | ------------ | ---------------------------------------- |
+| Étudiant       | `nadege.mbarga@etu.issat.example` | `demo-2026`  | `/espace-etudiant/tableau-de-bord`       |
+| Administration | `admin@issat.example`             | `demo-admin` | `/espace-administration/tableau-de-bord` |
+
+Les sessions sont conservées dans `sessionStorage` et disparaissent à la fermeture de l'onglet.
+Cette authentification de démonstration n'est ni sécurisée ni reliée aux comptes Supabase.
+Le rôle enseignant est prévu dans l'architecture, mais aucun compte ni espace enseignant n'est
+accessible dans le prototype.
 
 ### Contenu
 
@@ -92,9 +102,10 @@ src/
 │   ├── site/           # Composants du site (Header, Footer, Logo, primitives, cards)
 │   └── ui/             # Composants shadcn/ui (Button, Input, Dialog, etc.)
 ├── data/
-│   └── content.ts      # Contenu centralisé (SCHOOL, NEWS, PROGRAMMES, TESTIMONIALS, etc.)
+│   ├── content.ts      # Contenu centralisé (SCHOOL, NEWS, PROGRAMMES, TESTIMONIALS, etc.)
+│   └── demo-espaces.ts # Données fictives des espaces privés
 ├── integrations/
-│   └── supabase/       # Configuration Supabase (auth, client, types) - non utilisé en démo
+│   └── supabase/       # Connexion Supabase utilisée par le formulaire de contact
 ├── lib/
 │   ├── demo-auth.ts    # Authentification démo (sessionStorage)
 │   └── seo.ts          # Utilitaires SEO (pageMeta)
@@ -110,6 +121,7 @@ src/
 │   ├── vie-etudiante.tsx         # Vie étudiante
 │   ├── recherche.tsx   # Recherche/innovation
 │   ├── contact.tsx     # Contact
+│   ├── partenaires.tsx # Offres de stage et partenaires
 │   ├── connexion.tsx   # Connexion centralisée
 │   ├── espace-etudiant.index.tsx      # Redirection étudiant
 │   ├── espace-etudiant.tableau-de-bord.tsx  # Dashboard étudiant
@@ -127,9 +139,9 @@ src/
 
 Le footer inclut :
 
-- Copyright : « © 2025 ISSAT — Institut Supérieur des Sciences Appliquées et de Technologie. Tous droits réservés. »
-- Navigation « L'institut » (Accueil, École, Formations, Admissions, Vie étudiante, Recherche, Contact)
-- 3 placeholders réseaux sociaux (Facebook, WhatsApp, Instagram) avec `href="#"` et `aria-disabled="true"` (non cliquables en démo)
+- Copyright : « © 2026 ISSAT. »
+- Liens vers les pages publiques et les pages légales
+- Trois noms de comptes fictifs pour Facebook, WhatsApp et Instagram, qui ouvrent les pages de connexion des plateformes (ce ne sont pas des comptes officiels de l'ISSAT)
 
 ## Licence
 

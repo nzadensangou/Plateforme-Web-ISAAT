@@ -42,92 +42,27 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <Container className="flex min-h-[4.25rem] items-center justify-between gap-x-4 pl-2 sm:pl-4 lg:px-6 min-[1440px]:grid min-[1440px]:max-w-none min-[1440px]:grid-cols-[minmax(191px,1fr)_auto_minmax(310px,2fr)] min-[1440px]:gap-x-3">
-        {/* Left: Logo */}
+      {/* Mobile layout: logo left, menu button right */}
+      <div className="flex min-h-[4.25rem] items-center justify-between gap-x-4 px-4 lg:hidden">
         <Link
           to="/"
           aria-label={t("ISSAT, retour à l'accueil", "ISSAT, back to home")}
-          className="shrink-0 min-[1440px]:justify-self-start"
+          className="shrink-0"
         >
           <Logo />
         </Link>
-
-        {/* Center: Navigation */}
-        <nav
-          aria-label={t("Navigation principale", "Main navigation")}
-          className="hidden shrink-0 min-[1440px]:flex"
-        >
-          <ul className="flex items-center gap-5 min-[1440px]:gap-8">
-            <li>
-              <Link
-                to="/"
-                className={navLinkClass}
-                data-status={isActive("/") ? "active" : undefined}
-              >
-                {t("Accueil", "Home")}
-              </Link>
-            </li>
-            {NAV_ITEMS.map((item) => (
-              <li key={item.to}>
-                <Link
-                  to={item.to}
-                  className={navLinkClass}
-                  data-status={isActive(item.to) ? "active" : undefined}
-                >
-                  {t(item.label, item.labelEn)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Right: Actions - Desktop order: Search → FR/EN → Candidater → Se connecter */}
-        <div className="flex shrink-0 items-center gap-2 min-[1440px]:justify-self-end min-[1440px]:gap-1.5">
-          {/* Search (desktop) */}
+        <div className="flex items-center gap-2">
           <Button
             variant="ghost"
             size="icon"
-            className="hidden size-8 min-[1440px]:flex"
             aria-label={t("Rechercher sur le site", "Search the site")}
             onClick={() => setSearchOpen(true)}
           >
             <Search aria-hidden="true" className="size-5" />
           </Button>
-
-          {/* Language Selector */}
-          <Select value={language} onValueChange={setLanguage}>
-            <SelectTrigger
-              className="h-10 w-auto min-w-[72px] bg-transparent border-border/50 hover:border-border px-2 min-[1440px]:min-w-14 min-[1440px]:gap-1"
-              aria-label={t("Sélectionner la langue", "Select language")}
-            >
-              <SelectValue placeholder="FR" className="text-sm font-medium justify-center" />
-            </SelectTrigger>
-            <SelectContent side="bottom" align="end" className="w-32">
-              <SelectItem value="fr">FR</SelectItem>
-              <SelectItem value="en">EN</SelectItem>
-            </SelectContent>
-          </Select>
-
-          {/* Candidater */}
-          <Button asChild variant="brand" className="hidden h-10 px-5 font-semibold sm:inline-flex min-[1440px]:px-3 min-[1440px]:text-xs">
-            <Link to="/admissions">{t("Candidater", "Apply")}</Link>
-          </Button>
-
-          {/* Se connecter */}
-          <Button
-            variant="outline"
-            className="hidden h-10 gap-2 border-border px-3 min-[1440px]:inline-flex min-[1440px]:gap-1.5 min-[1440px]:px-2 min-[1440px]:text-xs"
-            asChild
-          >
-            <Link to="/connexion">
-              <LogIn aria-hidden="true" className="size-4" /> {t("Se connecter", "Sign in")}
-            </Link>
-          </Button>
-
-          {/* Mobile Menu */}
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" className="h-10 gap-2 border-border px-3 min-[1440px]:hidden">
+              <Button variant="outline" className="h-10 gap-2 border-border px-3">
                 <Menu aria-hidden="true" className="size-5" /> {t("Menu", "Menu")}
               </Button>
             </SheetTrigger>
@@ -171,7 +106,7 @@ export function SiteHeader() {
                     {t("Candidater", "Apply")}
                   </Link>
                 </Button>
-                <Button asChild variant="outline" size="xl" className="border-foreground/30">
+                <Button asChild variant="brand" size="xl" className="font-semibold">
                   <Link to="/connexion" onClick={closeMenu}>
                     <LogIn aria-hidden="true" /> {t("Se connecter", "Sign in")}
                   </Link>
@@ -179,19 +114,84 @@ export function SiteHeader() {
               </div>
             </SheetContent>
           </Sheet>
-
-          {/* Search (mobile) - inside mobile menu area, but we also need accessible search on mobile */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-11 min-[1440px]:hidden"
-            aria-label={t("Rechercher sur le site", "Search the site")}
-            onClick={() => setSearchOpen(true)}
-          >
-            <Search aria-hidden="true" className="size-5" />
-          </Button>
         </div>
-      </Container>
+      </div>
+
+      {/* Desktop layout (lg+): logo at viewport left, centered container for nav+actions */}
+      <div className="hidden lg:block relative min-h-[4.25rem]">
+        {/* Logo at viewport left edge */}
+        <Link
+          to="/"
+          aria-label={t("ISSAT, retour à l'accueil", "ISSAT, back to home")}
+          className="absolute left-0 top-1/2 -translate-y-1/2 pl-6"
+        >
+          <Logo />
+        </Link>
+
+        {/* Centered container aligning with body content (max-w-7xl) */}
+        <Container className="flex min-h-[4.25rem] items-center justify-between gap-x-4">
+          {/* Navigation - aligned with body content left edge */}
+          <nav aria-label={t("Navigation principale", "Main navigation")} className="flex flex-1">
+            <ul className="flex items-center justify-start gap-8">
+              <li>
+                <Link
+                  to="/"
+                  className={navLinkClass}
+                  data-status={isActive("/") ? "active" : undefined}
+                >
+                  {t("Accueil", "Home")}
+                </Link>
+              </li>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className={navLinkClass}
+                    data-status={isActive(item.to) ? "active" : undefined}
+                  >
+                    {t(item.label, item.labelEn)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Right: Actions - aligned with body content right edge */}
+          <div className="flex shrink-0 items-center gap-1.5">
+            {/* Search (desktop) */}
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={t("Rechercher sur le site", "Search the site")}
+              onClick={() => setSearchOpen(true)}
+              className="ml-20"
+            >
+              <Search aria-hidden="true" className="size-5" />
+            </Button>
+
+            {/* Language Selector */}
+            <Select value={language} onValueChange={setLanguage}>
+              <SelectTrigger
+                className="h-10 w-auto min-w-[72px] bg-transparent border-border/50 hover:border-border px-2 min-w-14 gap-1"
+                aria-label={t("Sélectionner la langue", "Select language")}
+              >
+                <SelectValue placeholder="FR" className="text-sm font-medium justify-center" />
+              </SelectTrigger>
+              <SelectContent side="bottom" align="end" className="w-32">
+                <SelectItem value="fr">FR</SelectItem>
+                <SelectItem value="en">EN</SelectItem>
+              </SelectContent>
+            </Select>
+
+            {/* Se connecter */}
+            <Button variant="brand" className="h-10 gap-1.5 px-2 text-xs" asChild>
+              <Link to="/connexion">
+                <LogIn aria-hidden="true" className="size-4" /> {t("Se connecter", "Sign in")}
+              </Link>
+            </Button>
+          </div>
+        </Container>
+      </div>
 
       <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </header>

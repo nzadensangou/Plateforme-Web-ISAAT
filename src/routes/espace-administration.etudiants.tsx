@@ -187,7 +187,6 @@ function EtudiantsPage() {
 
   return (
     <div className="bg-secondary">
-
       <Container className="py-10 lg:py-14">
         <DemoNotice>
           {t(
@@ -207,10 +206,6 @@ function EtudiantsPage() {
               {MOCK_ETUDIANTS.length}
             </p>
           </div>
-          <Button variant="brand" size="lg" className="gap-2" aria-disabled="true">
-            <Plus className="size-4" aria-hidden="true" />{" "}
-            {t("Nouvel étudiant (démo)", "New student (demo)")}
-          </Button>
         </div>
 
         {/* Filtres et recherche */}

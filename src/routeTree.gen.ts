@@ -19,6 +19,7 @@ import { Route as EcoleRouteImport } from './routes/ecole'
 import { Route as EspaceAdministrationRouteImport } from './routes/espace-administration'
 import { Route as EspaceEtudiantRouteImport } from './routes/espace-etudiant'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as PartenairesRouteImport } from './routes/partenaires'
 import { Route as RechercheRouteImport } from './routes/recherche'
 import { Route as VieEtudianteRouteImport } from './routes/vie-etudiante'
 import { Route as ActualitesIndexRouteImport } from './routes/actualites.index'
@@ -84,6 +85,11 @@ const EspaceEtudiantRoute = EspaceEtudiantRouteImport.update({
 const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
   id: '/mentions-legales',
   path: '/mentions-legales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartenairesRoute = PartenairesRouteImport.update({
+  id: '/partenaires',
+  path: '/partenaires',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RechercheRoute = RechercheRouteImport.update({
@@ -187,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/espace-administration': typeof EspaceAdministrationRouteWithChildren
   '/espace-etudiant': typeof EspaceEtudiantRouteWithChildren
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/partenaires': typeof PartenairesRoute
   '/recherche': typeof RechercheRoute
   '/vie-etudiante': typeof VieEtudianteRoute
   '/actualites/$slug': typeof ActualitesSlugRoute
@@ -213,6 +220,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/ecole': typeof EcoleRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/partenaires': typeof PartenairesRoute
   '/recherche': typeof RechercheRoute
   '/vie-etudiante': typeof VieEtudianteRoute
   '/actualites/$slug': typeof ActualitesSlugRoute
@@ -242,6 +250,7 @@ export interface FileRoutesById {
   '/espace-administration': typeof EspaceAdministrationRouteWithChildren
   '/espace-etudiant': typeof EspaceEtudiantRouteWithChildren
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/partenaires': typeof PartenairesRoute
   '/recherche': typeof RechercheRoute
   '/vie-etudiante': typeof VieEtudianteRoute
   '/actualites/$slug': typeof ActualitesSlugRoute
@@ -272,6 +281,7 @@ export interface FileRouteTypes {
     | '/espace-administration'
     | '/espace-etudiant'
     | '/mentions-legales'
+    | '/partenaires'
     | '/recherche'
     | '/vie-etudiante'
     | '/actualites/$slug'
@@ -298,6 +308,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/ecole'
     | '/mentions-legales'
+    | '/partenaires'
     | '/recherche'
     | '/vie-etudiante'
     | '/actualites/$slug'
@@ -326,6 +337,7 @@ export interface FileRouteTypes {
     | '/espace-administration'
     | '/espace-etudiant'
     | '/mentions-legales'
+    | '/partenaires'
     | '/recherche'
     | '/vie-etudiante'
     | '/actualites/$slug'
@@ -355,6 +367,7 @@ export interface RootRouteChildren {
   EspaceAdministrationRoute: typeof EspaceAdministrationRouteWithChildren
   EspaceEtudiantRoute: typeof EspaceEtudiantRouteWithChildren
   MentionsLegalesRoute: typeof MentionsLegalesRoute
+  PartenairesRoute: typeof PartenairesRoute
   RechercheRoute: typeof RechercheRoute
   VieEtudianteRoute: typeof VieEtudianteRoute
   ActualitesSlugRoute: typeof ActualitesSlugRoute
@@ -433,6 +446,13 @@ declare module '@tanstack/react-router' {
       path: '/mentions-legales'
       fullPath: '/mentions-legales'
       preLoaderRoute: typeof MentionsLegalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partenaires': {
+      id: '/partenaires'
+      path: '/partenaires'
+      fullPath: '/partenaires'
+      preLoaderRoute: typeof PartenairesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/recherche': {
@@ -601,6 +621,7 @@ const rootRouteChildren: RootRouteChildren = {
   EspaceAdministrationRoute: EspaceAdministrationRouteWithChildren,
   EspaceEtudiantRoute: EspaceEtudiantRouteWithChildren,
   MentionsLegalesRoute: MentionsLegalesRoute,
+  PartenairesRoute: PartenairesRoute,
   RechercheRoute: RechercheRoute,
   VieEtudianteRoute: VieEtudianteRoute,
   ActualitesSlugRoute: ActualitesSlugRoute,

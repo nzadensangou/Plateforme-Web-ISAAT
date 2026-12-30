@@ -54,7 +54,6 @@ function DashboardPage() {
 
   return (
     <div className="bg-secondary">
-
       <Container className="py-10 lg:py-14">
         <DemoNotice>
           {t(

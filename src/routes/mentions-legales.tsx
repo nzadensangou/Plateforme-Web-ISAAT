@@ -121,23 +121,9 @@ function MentionsLegalesPage() {
           />
           <p className="mt-6 text-base leading-relaxed text-muted-foreground">
             {t(
-              "Le projet est déployé sur <strong>Lovable</strong> (plateforme de développement d'applications web). Les modalités d'hébergement sont celles fournies par Lovable pour les projets déployés via leur plateforme.",
-              "The project is deployed on <strong>Lovable</strong> (web application development platform). Hosting terms are those provided by Lovable for projects deployed via their platform.",
+              "Le projet est hébergé par un prestataire technique. Les modalités applicables dépendent du service utilisé pour son déploiement.",
+              "The project is hosted by a technical provider. Applicable terms depend on the service used to deploy it.",
             )}
-          </p>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            {t(
-              "Pour toute information technique détaillée sur l'infrastructure d'hébergement, se reporter à la documentation de Lovable : ",
-              "For detailed technical information about the hosting infrastructure, refer to the Lovable documentation: ",
-            )}
-            <a
-              href="https://lovable.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline text-brand-ink hover:text-brand"
-            >
-              lovable.dev
-            </a>
           </p>
 
           {/* 2.5 Propriété intellectuelle */}

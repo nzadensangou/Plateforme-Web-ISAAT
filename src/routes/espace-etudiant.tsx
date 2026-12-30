@@ -9,7 +9,12 @@ export const Route = createFileRoute("/espace-etudiant")({
 });
 
 const NAV: SpaceNavItem[] = [
-  { to: "/espace-etudiant/tableau-de-bord", label: "Tableau de bord", labelEn: "Dashboard", icon: LayoutDashboard },
+  {
+    to: "/espace-etudiant/tableau-de-bord",
+    label: "Tableau de bord",
+    labelEn: "Dashboard",
+    icon: LayoutDashboard,
+  },
 ];
 
 function StudentSpace() {

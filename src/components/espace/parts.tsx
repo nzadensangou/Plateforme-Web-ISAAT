@@ -58,7 +58,15 @@ export function ScheduleList({ slots }: { slots: readonly Slot[] }) {
 }
 
 /** Carte de synthèse d'un tableau de bord. */
-export function StatCard({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
+export function StatCard({
+  label,
+  value,
+  hint,
+}: {
+  label: string;
+  value: ReactNode;
+  hint?: string;
+}) {
   return (
     <div className={panelClass}>
       <dt className="text-sm text-muted-foreground">{label}</dt>

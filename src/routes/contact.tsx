@@ -74,7 +74,9 @@ function ContactPage() {
                       {CONTACT.phone}
                     </a>
                   ) : (
-                    <p className="text-muted-foreground italic">{t("À renseigner", "To be provided")}</p>
+                    <p className="text-muted-foreground italic">
+                      {t("À renseigner", "To be provided")}
+                    </p>
                   )}
                 </div>
               </li>
@@ -87,7 +89,9 @@ function ContactPage() {
                       {CONTACT.email}
                     </a>
                   ) : (
-                    <p className="text-muted-foreground italic">{t("À renseigner", "To be provided")}</p>
+                    <p className="text-muted-foreground italic">
+                      {t("À renseigner", "To be provided")}
+                    </p>
                   )}
                   {CONTACT.admissionsEmail ? (
                     <p className="mt-1 text-sm text-muted-foreground">

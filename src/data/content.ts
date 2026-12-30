@@ -28,21 +28,11 @@ export const SCHOOL = {
   hoursEn: "Opening hours to be provided",
 } as const;
 
-/**
- * Coordonnées et réseaux sociaux officiels de l'ISSAT.
- * Laisser vide tant que la valeur n'est pas confirmée : le site affiche alors « à renseigner »
- * et n'active aucun lien. Ne jamais saisir une valeur supposée.
- */
-export const CONTACT: Record<
-  "phone" | "email" | "admissionsEmail" | "facebook" | "whatsapp" | "instagram",
-  string
-> = {
+/** Coordonnées officielles de l'ISSAT. Ne pas saisir de valeur supposée. */
+export const CONTACT: Record<"phone" | "email" | "admissionsEmail", string> = {
   phone: "",
   email: "",
   admissionsEmail: "",
-  facebook: "", // URL de la page Facebook officielle
-  whatsapp: "", // URL de la chaîne WhatsApp officielle
-  instagram: "", // URL du compte Instagram officiel
 };
 
 export const NAV_ITEMS = [
@@ -53,6 +43,11 @@ export const NAV_ITEMS = [
   { to: "/vie-etudiante", label: "Vie étudiante", labelEn: "Student life" },
   { to: "/actualites", label: "Actualités", labelEn: "News" },
   { to: "/contact", label: "Contact", labelEn: "Contact" },
+  {
+    to: "/partenaires",
+    label: "Offres de stage et partenaires",
+    labelEn: "Internship offers & partners",
+  },
 ] as const;
 
 /* ------------------------------------------------------------------ Formations */
@@ -1107,23 +1102,5 @@ export const DEMO_ADMIN = {
     etudiantsInscrits: 847,
     enseignants: 42,
     formations: 2,
-    inscriptionsEnCours: 156,
   },
-  alertes: [
-    {
-      type: "inscription",
-      message: "12 dossiers d'inscription en attente de validation",
-      priorite: "haute",
-    },
-    {
-      type: "paiement",
-      message: "23 étudiants avec retard de paiement scolarité",
-      priorite: "moyenne",
-    },
-    {
-      type: "emploi_du_temps",
-      message: "Conflit de salle détecté pour le Master 1 Sécurité",
-      priorite: "haute",
-    },
-  ],
 } as const;

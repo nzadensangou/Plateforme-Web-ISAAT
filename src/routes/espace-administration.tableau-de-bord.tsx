@@ -4,10 +4,8 @@ import {
   GraduationCap,
   BookOpen,
   Newspaper,
-  AlertTriangle,
   LogOut,
   TrendingUp,
-  FileText,
   Plus,
   Settings,
   Eye,
@@ -19,13 +17,7 @@ import { Logo } from "@/components/site/Logo";
 import { Container, DemoNotice } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  DEMO_ADMIN,
-  DEMO_STUDENT,
-  DEMO_GRADES,
-  PROGRAMMES,
-  NEWS,
-} from "@/data/content";
+import { DEMO_ADMIN, DEMO_STUDENT, DEMO_GRADES, PROGRAMMES, NEWS } from "@/data/content";
 import { DEMO_SESSION_KEY } from "@/lib/demo-auth";
 import { pageMeta } from "@/lib/seo";
 import { useLanguage } from "@/lib/language-context";
@@ -35,7 +27,7 @@ export const Route = createFileRoute("/espace-administration/tableau-de-bord")({
     meta: [
       ...pageMeta(
         "Espace administration : tableau de bord",
-        "ISSAT admin dashboard: statistics, alerts, quick actions.",
+        "ISSAT admin dashboard: statistics and quick actions.",
       ),
       { name: "robots", content: "noindex" },
     ],
@@ -72,25 +64,9 @@ function DashboardPage() {
   const totalEtudiants = DEMO_ADMIN.statistiques.etudiantsInscrits;
   const totalEnseignants = DEMO_ADMIN.statistiques.enseignants;
   const totalFormations = DEMO_ADMIN.statistiques.formations;
-  const inscriptionsEnCours = DEMO_ADMIN.statistiques.inscriptionsEnCours;
-
-  // Recent alerts
-  const alertes = DEMO_ADMIN.alertes;
 
   // Quick actions
   const quickActions = [
-    {
-      label: t("Nouvel étudiant", "New student"),
-      href: "/espace-administration/etudiants",
-      icon: Users,
-      description: t("Inscrire un étudiant", "Register a student"),
-    },
-    {
-      label: t("Saisir des notes", "Enter grades"),
-      href: "/espace-administration/etudiants",
-      icon: FileText,
-      description: t("Gérer les notes", "Manage grades"),
-    },
     {
       label: t("Publier actualité", "Publish news"),
       href: "/espace-administration/actualites",
@@ -119,12 +95,11 @@ function DashboardPage() {
 
   return (
     <div className="bg-secondary">
-
       <Container className="py-10 lg:py-14">
         <DemoNotice>
           {t(
-            "Espace administration de démonstration ISSAT : les données, statistiques et alertes sont fictives.",
-            "ISSAT admin demo space: data, statistics and alerts are fictional.",
+            "Espace administration de démonstration ISSAT : les données et statistiques sont fictives.",
+            "ISSAT admin demo space: data and statistics are fictional.",
           )}
         </DemoNotice>
 
@@ -136,11 +111,6 @@ function DashboardPage() {
             <p className="mt-2 text-muted-foreground">{DEMO_ADMIN.service} · ISSAT</p>
           </div>
           <nav aria-label={t("Actions rapides", "Quick actions")} className="flex flex-wrap gap-2">
-            <Button asChild variant="outline" size="sm" className="gap-2">
-              <Link to="/espace-administration/etudiants">
-                <Plus className="size-4" aria-hidden="true" /> {t("Nouvel étudiant", "New student")}
-              </Link>
-            </Button>
             <Button asChild variant="outline" size="sm" className="gap-2">
               <Link to="/espace-administration/actualites">
                 <Plus className="size-4" aria-hidden="true" /> {t("Nouvelle actualité", "New news")}
@@ -154,7 +124,7 @@ function DashboardPage() {
           <h2 id="stats-title" className="sr-only">
             {t("Statistiques clés", "Key statistics")}
           </h2>
-          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className={statCardClass}>
               <dt className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Users aria-hidden="true" className="size-4 text-brand-ink" />{" "}
@@ -188,69 +158,8 @@ function DashboardPage() {
                 {t("2 filières × 3 niveaux", "2 tracks × 3 levels")}
               </dd>
             </div>
-            <div className={statCardClass}>
-              <dt className="flex items-center gap-2 text-sm text-muted-foreground">
-                <FileText aria-hidden="true" className="size-4 text-brand-ink" />{" "}
-                {t("Inscriptions en cours", "Ongoing registrations")}
-              </dt>
-              <dd className="mt-2 font-display text-3xl font-medium">{inscriptionsEnCours}</dd>
-              <dd className="mt-1 text-sm text-muted-foreground">
-                {t("Pour la rentrée 2027", "For the 2027 intake")}
-              </dd>
-            </div>
           </dl>
         </section>
-
-        {/* Alerts */}
-        {alertes.length > 0 && (
-          <section aria-labelledby="alertes-title" className="mt-8">
-            <div className="flex items-center justify-between">
-              <h2
-                id="alertes-title"
-                className="flex items-center gap-2 font-display text-2xl font-medium"
-              >
-                <AlertTriangle aria-hidden="true" className="size-6 text-amber-600" />{" "}
-                {t("Alertes nécessitant une action", "Alerts requiring action")}
-              </h2>
-              <Button asChild variant="ghost" size="sm">
-                <Link to="/espace-administration/etudiants">
-                  {t("Voir tout", "View all")}{" "}
-                  <ArrowRight className="size-4 ml-1" aria-hidden="true" />
-                </Link>
-              </Button>
-            </div>
-            <ul className="mt-4 space-y-3" role="list">
-              {alertes.map((alerte, index) => (
-                <li
-                  key={index}
-                  className="border border-border bg-card p-4 rounded-lg flex items-start gap-4"
-                >
-                  <div
-                    className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${
-                      alerte.priorite === "haute"
-                        ? "bg-destructive/10 text-destructive"
-                        : "bg-amber/10 text-amber-700"
-                    }`}
-                  >
-                    <AlertTriangle aria-hidden="true" className="size-5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-medium">{alerte.message}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {t("Priorité :", "Priority:")}{" "}
-                      <span className="font-semibold capitalize">{alerte.priorite}</span> ·{" "}
-                      {t("Type :", "Type:")}{" "}
-                      <span className="font-semibold">{alerte.type.replace("_", " ")}</span>
-                    </p>
-                  </div>
-                  <Button asChild variant="outline" size="sm" className="shrink-0">
-                    <Link to="/espace-administration/etudiants">{t("Traiter", "Handle")}</Link>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
 
         {/* Quick Actions */}
         <section aria-labelledby="actions-title" className="mt-8">

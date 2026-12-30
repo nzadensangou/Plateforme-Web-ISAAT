@@ -222,7 +222,7 @@ function ConnexionPage() {
 
           {/* Right: Login form */}
           <div className="lg:col-span-7">
-            <Card className="border-border">
+            <Card className="border-border mt-60">
               <CardHeader className="pb-4">
                 <CardTitle className="font-display text-2xl">
                   {t("Se connecter", "Log in")}

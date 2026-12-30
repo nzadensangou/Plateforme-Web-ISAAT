@@ -50,7 +50,8 @@ export function SpaceShell({
   useEffect(() => {
     const current = readDemoSession();
     setSession(current);
-    if (!current) void navigate({ to: "/connexion", search: { redirect: pathname }, replace: true });
+    if (!current)
+      void navigate({ to: "/connexion", search: { redirect: pathname }, replace: true });
   }, [navigate, pathname]);
 
   const logout = () => {
@@ -74,7 +75,10 @@ export function SpaceShell({
       <header className="border-b border-border bg-background">
         <Container className="flex min-h-16 flex-wrap items-center justify-between gap-3 py-3">
           <div className="flex items-center gap-4">
-            <Link to="/" aria-label={t("ISSAT, retour au site public", "ISSAT, back to public site")}>
+            <Link
+              to="/"
+              aria-label={t("ISSAT, retour au site public", "ISSAT, back to public site")}
+            >
               <Logo />
             </Link>
             <span className="hidden border-l border-border pl-4 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground md:inline">
@@ -86,7 +90,9 @@ export function SpaceShell({
               <span className="block font-semibold">
                 {session.prenom} {session.nom}
               </span>
-              <span className="text-muted-foreground">{t("Compte de démonstration", "Demo account")}</span>
+              <span className="text-muted-foreground">
+                {t("Compte de démonstration", "Demo account")}
+              </span>
             </p>
             <Button variant="outline" className="h-11 border-foreground/40" onClick={logout}>
               <LogOut aria-hidden="true" /> {t("Se déconnecter", "Sign out")}
@@ -115,7 +121,10 @@ export function SpaceShell({
         <Outlet />
       ) : (
         <Container className="py-16">
-          <div role="alert" className="mx-auto max-w-lg border border-border bg-card p-8 text-center">
+          <div
+            role="alert"
+            className="mx-auto max-w-lg border border-border bg-card p-8 text-center"
+          >
             <ShieldAlert aria-hidden="true" className="mx-auto size-10 text-destructive" />
             <h1 className="mt-4 font-display text-3xl font-medium">
               {t("Accès réservé", "Restricted access")}
@@ -128,7 +137,9 @@ export function SpaceShell({
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Button asChild>
-                <Link to={getRedirectPath(session.role)}>{t("Aller à mon espace", "Go to my space")}</Link>
+                <Link to={getRedirectPath(session.role)}>
+                  {t("Aller à mon espace", "Go to my space")}
+                </Link>
               </Button>
               <Button variant="outline" onClick={logout}>
                 {t("Changer de compte", "Switch account")}

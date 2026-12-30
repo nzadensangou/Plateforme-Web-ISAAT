@@ -48,7 +48,7 @@ export const Route = createFileRoute("/espace-administration/comptes")({
     meta: [
       ...pageMeta(
         "Espace administration : gestion des comptes",
-        "ISSAT user account management: students, teachers, administrators.",
+        "ISSAT user account management: students and administrators.",
       ),
       { name: "robots", content: "noindex" },
     ],
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/espace-administration/comptes")({
   component: ComptesPage,
 });
 
-const roles = ["Tous", "Étudiant", "Enseignant", "Administrateur"] as const;
+const roles = ["Tous", "Étudiant", "Administrateur"] as const;
 const statutsCompte = ["Tous", "Actif", "Inactif", "En attente", "Suspendu"] as const;
 
 interface Compte {
@@ -64,11 +64,10 @@ interface Compte {
   email: string;
   nom: string;
   prenom: string;
-  role: "Étudiant" | "Enseignant" | "Administrateur";
+  role: "Étudiant" | "Administrateur";
   statut: string;
   derniereConnexion: string;
   compteEtu?: string;
-  matieres?: string;
   service?: string;
 }
 
@@ -125,46 +124,6 @@ const MOCK_COMPTES: Compte[] = [
   },
   {
     id: "CPT006",
-    email: "jean.fotso@issat.example",
-    nom: "Fotso",
-    prenom: "Jean",
-    role: "Enseignant",
-    statut: "Actif",
-    derniereConnexion: "13/12/2026 17:00",
-    matieres: "Apprentissage automatique, Python",
-  },
-  {
-    id: "CPT007",
-    email: "alice.nkomo@issat.example",
-    nom: "Nkomo",
-    prenom: "Alice",
-    role: "Enseignant",
-    statut: "Actif",
-    derniereConnexion: "12/12/2026 11:30",
-    matieres: "Algèbre, Analyse, Statistique",
-  },
-  {
-    id: "CPT008",
-    email: "pierre.mballa@issat.example",
-    nom: "Mballa",
-    prenom: "Pierre",
-    role: "Enseignant",
-    statut: "Actif",
-    derniereConnexion: "14/12/2026 08:00",
-    matieres: "Sécurité réseaux, Cryptographie",
-  },
-  {
-    id: "CPT009",
-    email: "sophie.kouam@issat.example",
-    nom: "Kouam",
-    prenom: "Sophie",
-    role: "Enseignant",
-    statut: "Actif",
-    derniereConnexion: "11/12/2026 09:15",
-    matieres: "Ingénierie données, Calcul distribué",
-  },
-  {
-    id: "CPT010",
     email: "admin@issat.example",
     nom: "Administrateur",
     prenom: "ISSAT",
@@ -172,26 +131,6 @@ const MOCK_COMPTES: Compte[] = [
     statut: "Actif",
     derniereConnexion: "14/12/2026 07:45",
     service: "Direction des études",
-  },
-  {
-    id: "CPT011",
-    email: "scolarite@issat.example",
-    nom: "Service",
-    prenom: "Scolarité",
-    role: "Administrateur",
-    statut: "Actif",
-    derniereConnexion: "14/12/2026 08:15",
-    service: "Scolarité",
-  },
-  {
-    id: "CPT012",
-    email: "compta@issat.example",
-    nom: "Service",
-    prenom: "Comptabilité",
-    role: "Administrateur",
-    statut: "Inactif",
-    derniereConnexion: "01/11/2026 12:00",
-    service: "Comptabilité",
   },
 ];
 
@@ -231,6 +170,7 @@ function ComptesPage() {
     const matchStatut = filtreStatut === "Tous" || c.statut === filtreStatut;
     return matchSearch && matchRole && matchStatut;
   });
+  const rolesDisponibles = editingCompte ? [editingCompte.role] : ["Étudiant"];
 
   const getStatutBadge = (statut: string) => {
     const variants: Record<string, string> = {
@@ -246,7 +186,6 @@ function ComptesPage() {
   const getRoleBadge = (role: string) => {
     const variants: Record<string, string> = {
       Étudiant: "bg-blue-100 text-blue-700",
-      Enseignant: "bg-purple-100 text-purple-700",
       Administrateur: "bg-orange-100 text-orange-700",
     };
     return variants[role] || "bg-gray-100 text-gray-700";
@@ -256,8 +195,6 @@ function ComptesPage() {
     switch (role) {
       case "Étudiant":
         return <GraduationCap className="size-3" aria-hidden="true" />;
-      case "Enseignant":
-        return <Users className="size-3" aria-hidden="true" />;
       case "Administrateur":
         return <Shield className="size-3" aria-hidden="true" />;
       default:
@@ -310,7 +247,6 @@ function ComptesPage() {
 
   return (
     <div className="bg-secondary">
-
       <Container className="py-10 lg:py-14">
         <DemoNotice>
           {t(
@@ -332,7 +268,8 @@ function ComptesPage() {
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
               <Button variant="brand" size="lg" className="gap-2">
-                <Plus className="size-4" aria-hidden="true" /> {t("Nouveau compte", "New account")}
+                <Plus className="size-4" aria-hidden="true" />{" "}
+                {t("Nouveau compte étudiant", "New student account")}
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-lg">
@@ -340,7 +277,7 @@ function ComptesPage() {
                 <DialogTitle>
                   {editingCompte
                     ? t("Modifier le compte", "Edit account")
-                    : t("Créer un nouveau compte", "Create new account")}
+                    : t("Créer un compte étudiant", "Create student account")}
                 </DialogTitle>
               </DialogHeader>
               <form
@@ -400,7 +337,7 @@ function ComptesPage() {
                         <SelectValue placeholder={t("Rôle", "Role")} />
                       </SelectTrigger>
                       <SelectContent>
-                        {["Étudiant", "Enseignant", "Administrateur"].map((r) => (
+                        {rolesDisponibles.map((r) => (
                           <SelectItem key={r} value={r}>
                             {t(r, r)}
                           </SelectItem>
@@ -583,11 +520,6 @@ function ComptesPage() {
                             {t("N° étudiant :", "Student ID:")} {compte.compteEtu}
                           </span>
                         )}
-                        {"matieres" in compte && compte.matieres && (
-                          <span>
-                            {t("Matières :", "Subjects:")} {compte.matieres}
-                          </span>
-                        )}
                         {"service" in compte && compte.service && (
                           <span>
                             {t("Service :", "Department:")} {compte.service}
@@ -673,7 +605,7 @@ function ComptesPage() {
           <h3 id="resume-title" className="font-display text-xl font-medium">
             {t("Répartition par rôle", "Distribution by role")}
           </h3>
-          <dl className="mt-4 grid gap-4 sm:grid-cols-3">
+          <dl className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="border border-border bg-card p-4 rounded-lg">
               <dt className="flex items-center gap-2 text-sm text-muted-foreground">
                 <GraduationCap aria-hidden="true" className="size-4 text-blue-600" />{" "}
@@ -684,19 +616,6 @@ function ComptesPage() {
               </dd>
               <dd className="mt-1 text-sm text-muted-foreground">
                 {MOCK_COMPTES.filter((c) => c.role === "Étudiant" && c.statut === "Actif").length}{" "}
-                {t("actifs", "active")}
-              </dd>
-            </div>
-            <div className="border border-border bg-card p-4 rounded-lg">
-              <dt className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Users aria-hidden="true" className="size-4 text-purple-600" />{" "}
-                {t("Enseignants", "Teachers")}
-              </dt>
-              <dd className="mt-1 font-display text-3xl font-medium">
-                {MOCK_COMPTES.filter((c) => c.role === "Enseignant").length}
-              </dd>
-              <dd className="mt-1 text-sm text-muted-foreground">
-                {MOCK_COMPTES.filter((c) => c.role === "Enseignant" && c.statut === "Actif").length}{" "}
                 {t("actifs", "active")}
               </dd>
             </div>

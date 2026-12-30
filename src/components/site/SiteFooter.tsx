@@ -16,7 +16,7 @@ export function SiteFooter() {
   const { t } = useLanguage();
   return (
     <footer className="border-t border-ink-border bg-ink text-ink-foreground">
-      <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <Container className="grid gap-12 py-16 md:grid-cols-2 2xl:max-w-[88rem] 2xl:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Link
             to="/"
@@ -99,7 +99,9 @@ export function SiteFooter() {
                   {CONTACT.phone}
                 </a>
               ) : (
-                <span className="italic">{t("Téléphone à renseigner", "Phone to be provided")}</span>
+                <span className="italic">
+                  {t("Téléphone à renseigner", "Phone to be provided")}
+                </span>
               )}
             </li>
             <li className="flex gap-3">
