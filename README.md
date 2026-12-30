@@ -131,12 +131,6 @@ Le footer inclut :
 - Navigation « L'institut » (Accueil, École, Formations, Admissions, Vie étudiante, Recherche, Contact)
 - 3 placeholders réseaux sociaux (Facebook, WhatsApp, Instagram) avec `href="#"` et `aria-disabled="true"` (non cliquables en démo)
 
-## Déploiement
-
-Le projet est connecté à [Lovable](https://lovable.dev). Les commits poussés sur la branche `main` se synchronisent automatiquement avec l'éditeur Lovable.
-
-**⚠️ Important** : Ne pas réécrire l'historique git publié (pas de force push, rebase, amend ou squash sur des commits déjà pushés) car cela réécrirait l'historique côté Lovable et ferait perdre l'historique du projet à l'utilisateur.
-
 ## Licence
 
 Projet de démonstration — contenu fictif à des fins de prototype uniquement.
